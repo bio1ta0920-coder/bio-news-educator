@@ -4666,5 +4666,32 @@
       "page_file": "2026-11-30-5.html",
       "subject": "감염병·백신"
     }
+  ],
+  "2026-12-01": [
+    {
+      "title": "Vitamin B12 may be far more important for healthy aging than we thought",
+      "page_file": "2026-12-01-1.html",
+      "subject": "영양학·대사"
+    },
+    {
+      "title": "Scientists discover a microscopic “dragon ball” inside a mysterious deep-sea creature",
+      "page_file": "2026-12-01-2.html",
+      "subject": "생태학·환경과학"
+    },
+    {
+      "title": "Ancient skulls challenge decades of thinking about human evolution",
+      "page_file": "2026-12-01-3.html",
+      "subject": "진화·고생물학"
+    },
+    {
+      "title": "항생제·포식성 세균 함께 쓰니… 6시간 만에 내성 대장균 급감",
+      "page_file": "2026-12-01-4.html",
+      "subject": "감염병·백신"
+    },
+    {
+      "title": "Revolutionary multi-organ chip reveals how cancer spreads through the human body",
+      "page_file": "2026-12-01-5.html",
+      "subject": "암·종양학"
+    }
   ]
 }
