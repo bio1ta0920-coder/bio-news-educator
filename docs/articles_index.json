@@ -4693,5 +4693,32 @@
       "page_file": "2026-12-01-5.html",
       "subject": "암·종양학"
     }
+  ],
+  "2026-12-03": [
+    {
+      "title": "The hack that super-tough tardigrades use to survive total dehydration",
+      "page_file": "2026-12-03-1.html",
+      "subject": "세포생물학·이미징"
+    },
+    {
+      "title": "Popular artificial sweetener contains a chemical that can break apart human DNA",
+      "page_file": "2026-12-03-2.html",
+      "subject": "영양학·대사"
+    },
+    {
+      "title": "New pill lowers stubborn high blood pressure and may protect the kidneys",
+      "page_file": "2026-12-03-3.html",
+      "subject": "내분비·대사질환"
+    },
+    {
+      "title": "How rainforest swallows savannah",
+      "page_file": "2026-12-03-4.html",
+      "subject": "생태학·환경과학"
+    },
+    {
+      "title": "A common vitamin could help fight fatty liver disease at its roots",
+      "page_file": "2026-12-03-5.html",
+      "subject": "내분비·대사질환"
+    }
   ]
 }
