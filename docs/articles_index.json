@@ -4774,5 +4774,32 @@
       "page_file": "2026-12-05-5.html",
       "subject": "면역학·면역치료"
     }
+  ],
+  "2026-12-06": [
+    {
+      "title": "Microbes remain stable in a changing Arctic",
+      "page_file": "2026-12-06-1.html",
+      "subject": "생태학·환경과학"
+    },
+    {
+      "title": "Scientists discover a hidden backup power system inside the heart",
+      "page_file": "2026-12-06-2.html",
+      "subject": "세포생물학·이미징"
+    },
+    {
+      "title": "Pangenome filtering and Asgard contributions to eukaryotes",
+      "page_file": "2026-12-06-3.html",
+      "subject": "진화·고생물학"
+    },
+    {
+      "title": "Eagles hunting human-sized baboons could rewrite the story of our evolution",
+      "page_file": "2026-12-06-4.html",
+      "subject": "진화·고생물학"
+    },
+    {
+      "title": "\"유전자 통째로 갈아 끼우는 시대 온다\"",
+      "page_file": "2026-12-06-5.html",
+      "subject": "유전자편집·유전자치료"
+    }
   ]
 }
