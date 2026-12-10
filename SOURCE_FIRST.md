@@ -34,7 +34,16 @@
 | `overlap` (겹침 검사 결과) | ○ | ○ | — |
 | `reason` (카드가 된 까닭) | — | — | ○ |
 
-사이트에서 그릴 때 주의: `fact_check.verified_claims`·`uncertain_claims`는 목록이지만 `fact_check.requires_verification`은 **문장 한 덩이(문자열)**다. 목록으로 돌리면 글자 하나씩 쪼개진다. `career_exploration`·`related_study_topics`·`student_record_tip`·`teacher_note`·`concept_map`도 문자열이다.
+사이트에서 그릴 때 주의 — 칸마다 생김새가 다르다. 문자열을 목록으로 돌리면 글자 하나씩 쪼개지고, 묶음을 그대로 찍으면 `{'q_index': 0, …}` 같은 코드가 화면에 나온다.
+
+| 생김새 | 칸 |
+|---|---|
+| 문장 한 덩이 (문자열) | `title`, `what_happened`, `why_it_matters`, `bio_field`, `fact_check.requires_verification`, `related_study_topics`, `teacher_note`, `concept_map`(줄바꿈 살려서) |
+| 문장들의 목록 | `fact_check.verified_claims`, `fact_check.uncertain_claims`, `inquiry_questions`, `achievement_standards.standards`, `student_checklist.key_points`·`common_misconceptions`, `student_record_tip.deepening_ideas` |
+| 묶음의 목록 (풀어 써야 함) | `key_concepts`{term, definition}, `question_design`{q_index, why_good, weak_version}, `inquiry_answers`{q_index, approach, needs, extend}, `ethical_issues.perspectives`{stance, reasoning}, `achievement_standards.cross_subject`{subject, course, connection}, `career_exploration.related_jobs`{job, description} |
+| 묶음 하나 | `achievement_standards`, `ethical_issues`, `career_exploration`{related_jobs, university_departments}, `student_record_tip`{angle, deepening_ideas, sample_reflection}, `student_checklist`{key_points, common_misconceptions, self_check}, `attribution`, `press`, `overlap` |
+
+`question_design`과 `inquiry_answers`의 `q_index`는 몇 번째 질문인지 잇는 번호일 뿐이다. 화면에 보이면 안 되고, 질문 옆에 짝지어 붙이는 데만 쓴다. 사람이 읽는 꼴로 푸는 보기: `tools/make_compare.py`.
 
 없어진 칸: `article_summary`, `industry_connection`, `future_prospects`, `historical_story`. 새 칸: `question_design[]` = {q_index, why_good, weak_version} — 질문 옆에 "왜 좋은 질문인지"와 "흔한 덜 좋은 질문"을 나란히 보여 줄 수 있다. `attribution.notice`를 글마다 보여 준다("원자료를 한국어로 풀어 쓴 글입니다…").
 
