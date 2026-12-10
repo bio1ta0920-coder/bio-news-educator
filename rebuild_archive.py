@@ -294,6 +294,7 @@ def cmd_view() -> None:
                     f"<p><b>사실 확인</b></p><ul>{facts}</ul><p><b>핵심 개념</b></p><ul>{concepts}</ul>"
                     f"<p><b>탐구 질문</b></p><ol>{qs}</ol>"
                     +
+                    f"<p><b>기업 생태계</b> {E((c.get('industry_map') or {}).get('ecosystem',''))}</p>"
                     f"<p><b>윤리 질문</b> {E((c.get('ethical_issues') or {}).get('discussion_question',''))}</p></details>")
             src = (f"<p class=src>원자료: {E(att.get('journal_or_publisher',''))} 「{E(att.get('title',''))}」 "
                    f"<a href='{E(att.get('url',''))}'>원자료 읽으러 가기</a><br>이용 조건: {E(att.get('license',''))}<br>{E(att.get('notice',''))}</p>")

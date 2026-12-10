@@ -7,6 +7,7 @@
 
     data["tags"] = {"concepts": [...], "field": "...", "areas": [...], "jobs": [...]}
 
+`orgs`는 기관·회사 이름이다 — 학생이 여러 글에서 같은 이름을 다시 만나 스며들게 하려고 따로 모은다.
 `concepts`는 글을 쓴 쪽이 `concept_tags`로 직접 적어 주면 그것을 쓰고,
 없으면 `key_concepts`의 개념어에서 만든다.
 """
@@ -64,11 +65,14 @@ def attach_tags(data: dict) -> dict:
             areas.append(str(cs["subject"]).strip())
     jobs = [normalize_tag(j.get("job", "")) for j in car.get("related_jobs") or []
             if isinstance(j, dict)]
+    ind = data.get("industry_map") or {}
+    orgs = [normalize_tag(o) for o in ind.get("organizations") or [] if isinstance(o, str)]
     data["tags"] = {
         "concepts": concept_tags(data),
         "field": data.get("bio_field", ""),
         "areas": _uniq(areas),
         "jobs": _uniq(jobs),
+        "orgs": _uniq(orgs),
     }
     data.pop("concept_tags", None)
     return data

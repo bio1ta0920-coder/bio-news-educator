@@ -63,7 +63,8 @@ URL_SCRAPERS = [
     *({"name": f"정책브리핑-{word}", "lang": "ko", "list_url": _KOREA_PRESS + quote(word),
        "base_url": "https://www.korea.kr", "article_link_pattern": "pressReleaseView.do",
        "paid_marker": None, "type": "korea_press"}
-      for word in ("유전자", "감염병", "백신", "임상시험", "세포치료", "의약품 허가")),
+      for word in ("유전자", "감염병", "백신", "임상시험", "세포치료", "의약품 허가",
+                   "바이오헬스", "신약개발", "바이오산업", "연구개발 투자")),
     {
         "name": "한국바이오협회",
         "lang": "ko",

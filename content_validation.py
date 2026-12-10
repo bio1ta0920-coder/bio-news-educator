@@ -73,6 +73,10 @@ def validate_source_lesson(data, press_title="", root_title=""):
         raise ValueError("why_it_matters가 너무 깁니다")
     if len(data["science_story"]) < 200:
         raise ValueError("과학 이야기(science_story)가 너무 짧습니다")
+    ind = data.get("industry_map")
+    if not isinstance(ind, dict) or not str(ind.get("who_made_it", "")).strip() \
+            or not str(ind.get("ecosystem", "")).strip():
+        raise ValueError("기업 생태계(industry_map) 누락: who_made_it·ecosystem은 채워야 합니다")
     for key in ("key_concepts", "inquiry_questions", "inquiry_answers", "question_design"):
         if not isinstance(data.get(key), list) or not data[key]:
             raise ValueError(f"교육자료 필수 항목 누락: {key}")

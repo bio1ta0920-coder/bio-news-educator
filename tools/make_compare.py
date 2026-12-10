@@ -78,6 +78,7 @@ def render_new(ID, c):
     eth = c.get("ethical_issues") or {}
     car = c.get("career_exploration") or {}
     tip = c.get("student_record_tip") or {}
+    ind = c.get("industry_map") or {}
     chk = c.get("student_checklist") or {}
 
     qs = ""
@@ -123,6 +124,11 @@ def render_new(ID, c):
                       [("description", ""), ("works_with", "함께 일하는 사람")])
                 + sub("어떻게 맞물리나", p(car.get("teamwork", "")))
                 + sub("관련 학과", p(car.get("university_departments", ""))))
+        + block("기업 생태계 — 어디서 일하게 되나",
+                sub("누가 했나", p(ind.get("who_made_it", "")))
+                + sub("맞물리는 자리", p(ind.get("ecosystem", "")))
+                + (sub("돈과 규모", p(ind.get("money_and_scale", ""))) if ind.get("money_and_scale") else "")
+                + (sub("국책 사업", p(ind.get("national_programs", ""))) if ind.get("national_programs") else ""))
         + block("더 공부할 것", ul(c.get("related_study_topics")))
         + block("학생부 쓰기 팁", sub("방향", p(tip.get("angle", "")))
                 + sub("더 깊이 가려면", ul(tip.get("deepening_ideas")))
@@ -148,6 +154,9 @@ def render_old(o):
         f"<h2>{E(o.get('title',''))}</h2>"
         f"<p class=src>기사: <a href='{E(o.get('url',''))}'>{E(o.get('url',''))}</a></p>"
         + block("요약 (article_summary)", p(o.get("summary", "")))
+        + block("기업 (industry)", sub("개요", p((o.get("industry") or {}).get("overview", "")))
+                + sub("회사", p((o.get("industry") or {}).get("companies", "")))
+                + sub("시장", p((o.get("industry") or {}).get("market_insight", ""))))
         + block("과학 이야기 (historical_story)", p(o.get("historical_story", "")))
         + block("사실 확인", ul(fc.get("verified")) + ul(fc.get("uncertain")))
         + block("교과 연결", p(cur.get("primary_subject", "")) + ul(cur.get("standards")))
