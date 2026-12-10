@@ -102,7 +102,12 @@ def render_new(ID, c):
         + block("탐구 질문", f"<ol class=q>{qs}</ol>")
         + block("윤리 쟁점", p(eth.get("main_issue", "")) + ul(eth.get("perspectives"))
                 + sub("토론 질문", p(eth.get("discussion_question", ""))))
-        + block("진로", ul(car.get("related_jobs"))
+        + block("진로", "<ul>" + "".join(
+            f"<li><b>{E(str(j.get('job','')))}</b> — {E(str(j.get('description','')))}"
+            + (f"<div class=sub><span class=lab>함께 일하는 사람</span>{E(str(j['works_with']))}</div>"
+               if j.get("works_with") else "") + "</li>"
+            for j in (car.get("related_jobs") or []) if isinstance(j, dict)) + "</ul>"
+                + sub("어떻게 맞물리나", p(car.get("teamwork", "")))
                 + sub("관련 학과", p(car.get("university_departments", ""))))
         + block("더 공부할 것", ul(c.get("related_study_topics")))
         + block("학생부 쓰기 팁", sub("방향", p(tip.get("angle", "")))

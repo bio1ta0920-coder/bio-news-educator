@@ -40,8 +40,8 @@
 |---|---|
 | 문장 한 덩이 (문자열) | `title`, `what_happened`, `why_it_matters`, `bio_field`, `fact_check.requires_verification`, `related_study_topics`, `teacher_note`, `concept_map`(줄바꿈 살려서) |
 | 문장들의 목록 | `fact_check.verified_claims`, `fact_check.uncertain_claims`, `inquiry_questions`, `achievement_standards.standards`, `student_checklist.key_points`·`common_misconceptions`, `student_record_tip.deepening_ideas` |
-| 묶음의 목록 (풀어 써야 함) | `key_concepts`{term, definition}, `question_design`{q_index, why_good, weak_version}, `inquiry_answers`{q_index, approach, needs, extend}, `ethical_issues.perspectives`{stance, reasoning}, `achievement_standards.cross_subject`{subject, course, connection}, `career_exploration.related_jobs`{job, description} |
-| 묶음 하나 | `achievement_standards`, `ethical_issues`, `career_exploration`{related_jobs, university_departments}, `student_record_tip`{angle, deepening_ideas, sample_reflection}, `student_checklist`{key_points, common_misconceptions, self_check}, `attribution`, `press`, `overlap` |
+| 묶음의 목록 (풀어 써야 함) | `key_concepts`{term, definition}, `question_design`{q_index, why_good, weak_version}, `inquiry_answers`{q_index, approach, needs, extend}, `ethical_issues.perspectives`{stance, reasoning}, `achievement_standards.cross_subject`{subject, course, connection}, `career_exploration.related_jobs`{job, description, works_with} |
+| 묶음 하나 | `achievement_standards`, `ethical_issues`, `career_exploration`{related_jobs, teamwork, university_departments}, `student_record_tip`{angle, deepening_ideas, sample_reflection}, `student_checklist`{key_points, common_misconceptions, self_check}, `attribution`, `press`, `overlap` |
 
 `question_design`과 `inquiry_answers`의 `q_index`는 몇 번째 질문인지 잇는 번호일 뿐이다. 화면에 보이면 안 되고, 질문 옆에 짝지어 붙이는 데만 쓴다. 사람이 읽는 꼴로 푸는 보기: `tools/make_compare.py`.
 
@@ -55,6 +55,11 @@
 - 앞: "탐구 질문 1: 관찰·측정 가능한 기초 수준 / 2: 비교·분석 / 3: 설계·적용 / 4: 사회·윤리 / 5: 비판적 사고" — 단계 이름만 있어 "~에 대해 조사해 보자" 꼴 나열이 나왔다(예: 기존 2026-12-09-5의 "…단계별로 어떻게 설명되는가?").
 - 뒤(`QUESTION_GUIDE`): 좋은 질문의 세 조건(답을 찾아 나설 수 있다 / 무엇을 비교·측정할지 보인다 / 까닭을 따지게 한다), 질문마다 다른 생각의 움직임(변인 나누기·비교 기준·규모 바꾸기·반례·원자료의 한계·다른 맥락), 금지 꼴(조사해 보자·알아보자·장단점은?·예/아니오·다시 읽으면 답 나오는 질문), 그리고 `question_design`에 '왜 좋은 질문인지'와 '덜 좋은 질문'을 나란히 적게 함. 검사기가 물음표 없는 질문·나열형 표현·`why_good` 누락을 막는다.
 - 견본 비교: 덜 좋은 "유전자검사의 장단점을 조사해 보자" → 좋은 "증상이 늦게 나타나는 질환과 어릴 때 나타나는 질환을 같은 기준으로 판단해도 될까?" (왜: 기준 하나를 떼어 변인처럼 비교하게 함).
+
+## 진로 지침 — 앞뒤 비교 (Founder 의견 2026-12-10)
+- 앞: 양식에 "관련 대학 학과 2~3개와 연결 이유"만 있고 지침이 없었다. 그래서 의사·대학 연구자·의예과·약학과만 되풀이됐다(예: 2026-06-01-3의 류마티스내과 의사 / 임상시험 통계 전문가 / 면역학 연구자).
+- 뒤(`CAREER_GUIDE`): 직업 4~6개 가운데 **절반 이상은 의사·대학 연구자가 아닌 직업**(임상병리사·간호사·방사선사·의료기기 개발자·임상시험 코디네이터·인허가 담당·실험동물 수의사·메디컬 라이터 등), 직업마다 `works_with`("누구의 일을 받아 누구에게 넘기는지"), 새 칸 `teamwork`(검체 채취 → 검사 → 판독 → 설명 → 기록 → 분석 → 심사처럼 사람으로 잇는 흐름), 학과는 4~6개로 보건계열·공학·통계까지.
+- 뜻: "의사가 되면 이런 사람들과 함께 일하겠구나"를 느끼게 하고, 생각지도 못한 자리를 보여 준다. 연봉·취업률·'유망하다'는 말은 금지.
 
 ## 겹침 검사 선의 근거
 공백·문장부호를 뺀 글자로 잰다. 칸마다 가장 긴 연속 일치 < 30자, 글 전체 12자 조각 가운데 원자료에도 있는 비율 ≤ 0.15.
