@@ -289,12 +289,14 @@ def cmd_view() -> None:
             story = "".join(f"<p>{E(x)}</p>" for x in str(c.get("science_story", "")).split("\n") if x.strip())
             body = (f"<p class=why2><b>왜 눈여겨볼까</b> {E(c.get('why_it_matters',''))}</p>"
                     f"<details open><summary>과학 이야기</summary>{story}</details>"
+                    f"<details><summary>기업 생태계 — 어디서 일하게 되나</summary>"
+                    f"<p>{E((c.get('industry_map') or {}).get('who_made_it',''))}</p>"
+                    f"<p>{E((c.get('industry_map') or {}).get('ecosystem',''))}</p>"
+                    f"<p>{E((c.get('industry_map') or {}).get('money_and_scale',''))}</p></details>"
                     f"<details><summary>펼쳐 보기 (교과 연결·탐구 질문)</summary>"
                     f"<p><b>교과</b> {E((c.get('achievement_standards') or {}).get('primary_subject',''))}</p>"
                     f"<p><b>사실 확인</b></p><ul>{facts}</ul><p><b>핵심 개념</b></p><ul>{concepts}</ul>"
                     f"<p><b>탐구 질문</b></p><ol>{qs}</ol>"
-                    +
-                    f"<p><b>기업 생태계</b> {E((c.get('industry_map') or {}).get('ecosystem',''))}</p>"
                     f"<p><b>윤리 질문</b> {E((c.get('ethical_issues') or {}).get('discussion_question',''))}</p></details>")
             src = (f"<p class=src>원자료: {E(att.get('journal_or_publisher',''))} 「{E(att.get('title',''))}」 "
                    f"<a href='{E(att.get('url',''))}'>원자료 읽으러 가기</a><br>이용 조건: {E(att.get('license',''))}<br>{E(att.get('notice',''))}</p>")

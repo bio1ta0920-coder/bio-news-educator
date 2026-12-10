@@ -49,6 +49,14 @@ def block(label, body):
     return f"<h4>{E(label)}</h4>{body}" if body else ""
 
 
+def folded(label, body, hint=""):
+    """제목만 보이고 눌러야 펼쳐지는 칸. 글이 길어 학생이 지치지 않게."""
+    if not body:
+        return ""
+    tail = f" <span class=hint>{E(hint)}</span>" if hint else ""
+    return f"<details class=fold><summary><b>{E(label)}</b>{tail}</summary>{body}</details>"
+
+
 def pre(text):
     return f"<pre>{E(str(text))}</pre>" if text else ""
 
@@ -124,16 +132,17 @@ def render_new(ID, c):
                       [("description", ""), ("works_with", "함께 일하는 사람")])
                 + sub("어떻게 맞물리나", p(car.get("teamwork", "")))
                 + sub("관련 학과", p(car.get("university_departments", ""))))
-        + block("기업 생태계 — 어디서 일하게 되나",
+        + folded("기업 생태계 — 어디서 일하게 되나", 
                 sub("누가 했나", p(ind.get("who_made_it", "")))
                 + sub("맞물리는 자리", p(ind.get("ecosystem", "")))
                 + (sub("돈과 규모", p(ind.get("money_and_scale", ""))) if ind.get("money_and_scale") else "")
-                + (sub("국책 사업", p(ind.get("national_programs", ""))) if ind.get("national_programs") else ""))
+                + (sub("국책 사업", p(ind.get("national_programs", ""))) if ind.get("national_programs") else ""),
+                hint="눌러서 펼쳐 보기")
         + block("더 공부할 것", ul(c.get("related_study_topics")))
         + block("학생부 쓰기 팁", sub("방향", p(tip.get("angle", "")))
                 + sub("더 깊이 가려면", ul(tip.get("deepening_ideas")))
                 + sub("예시 문장", p(tip.get("sample_reflection", ""))))
-        + block("선생님께", ul(c.get("teacher_note")))
+        + block("남에게 설명한다면", ul(c.get("teacher_note")))
         + block("확인 목록", sub("꼭 기억할 것", ul(chk.get("key_points")))
                 + sub("헷갈리기 쉬운 것", ul(chk.get("common_misconceptions")))
                 + sub("스스로 확인", p(chk.get("self_check", ""))))
@@ -172,7 +181,7 @@ def render_old(o):
         + block("학생부 쓰기 팁", sub("방향", p(tip.get("angle", "")))
                 + sub("더 깊이 가려면", ul(tip.get("deepening_ideas"))))
         + block("개념 지도", pre(o.get("concept_map", "")))
-        + block("선생님께", p(o.get("teacher_note", "")))
+        + block("남에게 설명한다면 (teacher_note)", p(o.get("teacher_note", "")))
         + block("확인 목록", ul(chk.get("key_points")))
     )
 
@@ -207,6 +216,11 @@ ul,ol{padding-left:1.2em;margin:.3em 0} li{margin:.3em 0}
 .chip>summary{list-style:none;cursor:pointer;background:#eef5ee;border:1px solid #cfe0cf;color:#2e7d32;
   border-radius:999px;padding:3px 12px;font-size:.92em;white-space:nowrap}
 .chip>summary::-webkit-details-marker{display:none}
+.fold{margin:14px 0;border:1px solid #cfd8dc;border-radius:8px;background:#fafafa}
+.fold>summary{cursor:pointer;padding:10px 12px;color:#004d40}
+.fold[open]>summary{border-bottom:1px solid #cfd8dc}
+.fold>*:not(summary){padding:0 12px 10px}
+.hint{color:#78909c;font-size:12px;font-weight:400}
 .chip>summary::after{content:' +';color:#9ab79a}
 .chip[open]{flex:1 1 100%}
 .chip[open]>summary{border-radius:10px 10px 0 0;background:#2e7d32;color:#fff;border-color:#2e7d32}
