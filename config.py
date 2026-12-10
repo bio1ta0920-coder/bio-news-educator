@@ -1,4 +1,5 @@
 import os
+from urllib.parse import quote
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -54,7 +55,15 @@ RSS_FEEDS = [
 # list_url: 기사 목록 페이지, article_url_pattern: 개별 기사 URL 패턴
 # 바이오스펙테이터는 뺐다 (Founder 결정 2026-12-11): 기업 계약·투자 소식이라 원자료가 없다.
 # 944편 시험에서 81편 가운데 글이 된 것은 1편뿐이었다.
+# 정책브리핑 보도자료 — 기사가 아니라 **원자료 그 자체**다('가' 등급, 공공누리).
+# 뿌리를 찾을 필요가 없어 바로 풀이 글이 된다. 의료정책·규제 분야가 여기서 나온다
+# (Founder 결정 2026-12-11). 생명과학과 닿는 낱말로 찾아 가져온다.
+_KOREA_PRESS = "https://www.korea.kr/briefing/pressReleaseList.do?srchWord="
 URL_SCRAPERS = [
+    *({"name": f"정책브리핑-{word}", "lang": "ko", "list_url": _KOREA_PRESS + quote(word),
+       "base_url": "https://www.korea.kr", "article_link_pattern": "pressReleaseView.do",
+       "paid_marker": None, "type": "korea_press"}
+      for word in ("유전자", "감염병", "백신", "임상시험", "세포치료", "의약품 허가")),
     {
         "name": "한국바이오협회",
         "lang": "ko",
