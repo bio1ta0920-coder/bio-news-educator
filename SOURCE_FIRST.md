@@ -27,7 +27,7 @@
 | `what_happened` (사실 2~3문장, 220자 안) | ○ | ○ | ○ (제목에서 알 수 있는 사실 한 문장 + "출처: 매체 (날짜). 자세한 내용은 기사 원문에서 확인하세요.") |
 | `why_it_matters` (120자 안) | ○ | ○ | 빈 글 |
 | `bio_field` | ○ | ○ | ○ |
-| `fact_check`, `ethical_issues`, `achievement_standards`, `key_concepts`, `inquiry_questions`, `question_design`, `inquiry_answers`, `career_exploration`, `related_study_topics`, `student_record_tip`, `concept_map`, `teacher_note`, `student_checklist` | ○ | ○ | 없음 |
+| `fact_check`, `ethical_issues`, `achievement_standards`, `key_concepts`, `inquiry_questions`, `question_design`, `inquiry_answers`, `career_exploration`, `related_study_topics`, `student_record_tip`, `teacher_note`, `student_checklist` | ○ | ○ | 없음 |
 | `attribution` {title, authors, journal_or_publisher, published, url, doi, license, rights_evidence, checked_on, notice} | ○ | ○ (license="이용 조건 미확인 — 서지 정보와 초록의 사실만 사용") | 뿌리가 있으면 일부 |
 | `links` [{label, url}] ("원자료", "기사 원문") | — | — | ○ |
 | `press` {title, url, source} / 카드는 `press_title` | ○ | ○ | ○ |
@@ -38,7 +38,7 @@
 
 | 생김새 | 칸 |
 |---|---|
-| 문장 한 덩이 (문자열) | `title`, `what_happened`, `why_it_matters`, `bio_field`, `fact_check.requires_verification`, `related_study_topics`, `teacher_note`, `concept_map`(줄바꿈 살려서) |
+| 문장 한 덩이 (문자열) | `title`, `what_happened`, `why_it_matters`, `bio_field`, `fact_check.requires_verification`, `related_study_topics`, `teacher_note` |
 | 문장들의 목록 | `fact_check.verified_claims`, `fact_check.uncertain_claims`, `inquiry_questions`, `achievement_standards.standards`, `student_checklist.key_points`·`common_misconceptions`, `student_record_tip.deepening_ideas` |
 | 묶음의 목록 (풀어 써야 함) | `key_concepts`{term, definition}, `question_design`{q_index, why_good, weak_version}, `inquiry_answers`{q_index, approach, needs, extend}, `ethical_issues.perspectives`{stance, reasoning}, `achievement_standards.cross_subject`{subject, course, connection}, `career_exploration.related_jobs`{job, description, works_with} |
 | 묶음 하나 | `achievement_standards`, `ethical_issues`, `career_exploration`{related_jobs, teamwork, university_departments}, `student_record_tip`{angle, deepening_ideas, sample_reflection}, `student_checklist`{key_points, common_misconceptions, self_check}, `attribution`, `press`, `overlap` |
@@ -62,9 +62,16 @@
 - 사람을 마주하는 자리(조건부, Founder 결정 2026-12-10): 글마다 환자·시민·학생을 직접 마주하는 자리를 적어도 하나. 소식이 진료·치료·진단·임상시험과 닿으면 그 자리는 의사여야 한다. 실험실·도구 소식이면 간호사·유전상담사·보건 교사 같은 다른 자리로 채우고, 정말 닿는 자리가 없으면 `teamwork` 끝에 까닭을 한 줄 밝힌다. '의사를 무조건 한 자리' 규칙은 일부러 두지 않았다 — 도구·모형 소식에 억지로 넣으면 지침이 금지한 '상관없는 직업 채우기'가 되고, 다시 의사 중심으로 좁아지기 때문.
 - 뜻: "의사가 되면 이런 사람들과 함께 일하겠구나"를 느끼게 하고, 생각지도 못한 자리를 보여 준다. 연봉·취업률·'유망하다'는 말은 금지.
 
-## 화면 요구 — 지면 아끼기와 그림 (Founder 의견 2026-12-10)
+## 화면 요구 — 지면 아끼기 (Founder 의견 2026-12-10)
 - **단어 먼저, 눌러야 설명**: `career_exploration.related_jobs`와 `key_concepts`는 처음에 **이름(직업명·개념어)만 알약 모양으로** 보여 주고, 학생이 누르면 그때 설명(`description`+`works_with`, `definition`)이 펼쳐진다. 자료가 이미 이름과 설명이 나뉜 꼴이라 그대로 쓸 수 있다. 보기 구현: `tools/make_compare.py`의 `chips()`와 `.chip` 스타일(`<details>` 기반, 자바스크립트 없음).
-- **그림을 왜 안 넣었나**: 언론 사진은 처음부터 가져오지 않고(재료 원칙 7), 공공누리 제1유형도 '텍스트에 한하여'인 경우가 많아 보도자료 사진을 못 쓴다. 남는 길은 ① CC BY 논문의 그림을 출처를 밝혀 쓰기(라이선스상 가능, 다만 `rights_evidence`가 CC BY인 글에 한함) ② 우리가 직접 그리기 — `concept_map`은 이미 화살표로 이은 텍스트 도식이라 그대로 그림으로 그릴 수 있다. **Founder 결정: ② 직접 그리기**(2026-12-10). `tools/concept_map_svg.py`가 `concept_map`의 → ← ↔ 를 읽어 상자와 화살표 그림(SVG)으로 그린다. 여러 줄에 거듭 나오는 개념은 같은 색으로 칠해 같은 것임을 보인다. 글꼴·색만 쓰는 그림이라 남의 사진·그림을 쓰지 않는다. 좁은 칸에서는 줄어들지 않고 옆으로 밀어 본다(`.cmwrap`). 그림 아래 '글로 보기'로 원래 글도 펼칠 수 있다(화면 낭독기·검색용).
+- **글마다 넣던 `concept_map`은 뺐다 (Founder 결정 2026-12-10)**. 까닭: 화살표에 연결말이 없고(→ 만 있어 원인인지 순서인지 포함인지 알 수 없음) 줄마다 따로라 같은 개념이 여러 번 나왔다. 그래서 지식의 구조가 아니라 줄 몇 개를 상자에 담은 그림이었다. 제대로 된 개념 지도는 선마다 연결말('원인이 된다', '포함한다')이 붙고 같은 개념이 한 상자로 모여야 한다. 그 꼴로 고치는 대신 칸 자체를 뺐다. `processor.py` 양식·`content_validation.py`·화면 모두에서 뺐고, 검사기는 이 칸이 있으면 떨어뜨린다. (옛 글에는 남아 있으므로 비교 화면의 '옛 글' 쪽에서는 계속 보여 준다. 안 쓰게 된 `tools/concept_map_svg.py`는 지우지 않고 두었다.)
+- **그림은 당분간 없다**: 언론 사진은 처음부터 가져오지 않고(재료 원칙 7), 공공누리 제1유형도 '텍스트에 한하여'가 많아 보도자료 사진을 못 쓴다. 남은 길은 CC BY 논문의 그림을 출처를 밝혀 쓰는 것(라이선스상 가능, `rights_evidence`가 CC BY인 글에 한함)뿐이다. 아직 쓰지 않는다.
+
+## 다음 구상 — 학생의 개념 지도 (Founder 2026-12-10, 아직 안 만듦)
+개념 지도는 글 하나가 아니라 **한 학생의 머릿속**을 그릴 때 뜻이 산다. 학생이 '좋아요'를 누른 글과 자기가 남긴 기록이 쌓이면, 그것들을 개념으로 이어 **세컨드 브레인**처럼 보여 주자는 구상이다. 이 세션이 만들지는 않았고, 화면·서비스 쪽에서 할 일이다.
+- 이 구상이 성립하려면 글마다 **기계가 맞춰 볼 수 있는 개념 꼬리표**가 있어야 한다. 옛 자료에는 `concepts_norm`·`tags_norm`·`bio_field_norm`·`jobs_norm`이 있었는데(예: `["후성유전학","DNA메틸화",…]`), **새 양식에는 아직 없다.** 새 글은 `key_concepts[].term`(사람이 읽는 말)과 `bio_field`, `achievement_standards`뿐이라 표기가 흔들리면 같은 개념이 따로 센다. 꼬리표 칸을 새로 둘지 정해야 한다.
+- 함께 생각할 것: 누른 글이 서넛뿐인 학생에게는 지도가 초라해 보인다(얼마나 모여야 보여 줄지), 기록·반응은 개인정보이므로 어디에 얼마나 두는지, 학생이 직접 선을 긋고 연결말을 적게 할지(그러면 그때는 진짜 개념 지도가 된다).
+
 - 글밥을 줄이는 다른 장치: 카드 단계는 `title`+`what_happened`만, 그 아래는 모두 접어 두기.
 
 ## 겹침 검사 선의 근거

@@ -11,8 +11,6 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from concept_map_svg import to_svg  # noqa: E402
 
 E = html.escape
 
@@ -128,9 +126,6 @@ def render_new(ID, c):
         + block("학생부 쓰기 팁", sub("방향", p(tip.get("angle", "")))
                 + sub("더 깊이 가려면", ul(tip.get("deepening_ideas")))
                 + sub("예시 문장", p(tip.get("sample_reflection", ""))))
-        + block("개념 지도", (to_svg(c.get("concept_map", ""), c.get("title", ""))
-                           + f"<details class=plain><summary>글로 보기</summary>{pre(c.get('concept_map',''))}</details>")
-                if c.get("concept_map") else "")
         + block("선생님께", ul(c.get("teacher_note")))
         + block("확인 목록", sub("꼭 기억할 것", ul(chk.get("key_points")))
                 + sub("헷갈리기 쉬운 것", ul(chk.get("common_misconceptions")))

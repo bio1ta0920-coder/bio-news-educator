@@ -26,8 +26,6 @@ from threading import Lock
 
 import source_first as sf
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
-from concept_map_svg import to_svg  # noqa: E402
 from pipeline import locate
 
 OUT = Path("source_first_out")
@@ -282,8 +280,6 @@ def cmd_view() -> None:
                     f"<p><b>교과</b> {E((c.get('achievement_standards') or {}).get('primary_subject',''))}</p>"
                     f"<p><b>사실 확인</b></p><ul>{facts}</ul><p><b>핵심 개념</b></p><ul>{concepts}</ul>"
                     f"<p><b>탐구 질문</b></p><ol>{qs}</ol>"
-                    + (f"<p><b>개념 지도</b></p>{to_svg(c.get('concept_map',''), c.get('title',''))}"
-                       if c.get("concept_map") else "")
                     +
                     f"<p><b>윤리 질문</b> {E((c.get('ethical_issues') or {}).get('discussion_question',''))}</p></details>")
             src = (f"<p class=src>원자료: {E(att.get('journal_or_publisher',''))} 「{E(att.get('title',''))}」 "

@@ -56,9 +56,11 @@ def validate_source_lesson(data, press_title="", root_title=""):
     """새 양식 검사: 요약 칸 없음, 새 제목, 사실 두세 문장, 질문마다 '왜 좋은 질문인지'."""
     if not isinstance(data, dict):
         raise ValueError("교육자료 JSON 파싱 실패")
+    if "concept_map" in data:
+        raise ValueError("개념 지도 칸(concept_map)은 쓰지 않습니다")
     if "article_summary" in data:
         raise ValueError("요약 칸(article_summary)은 쓰지 않습니다")
-    for key in ("title", "what_happened", "why_it_matters", "teacher_note", "concept_map"):
+    for key in ("title", "what_happened", "why_it_matters", "teacher_note"):
         if not isinstance(data.get(key), str) or not data[key].strip():
             raise ValueError(f"교육자료 필수 항목 누락: {key}")
     if len(data["title"]) > TITLE_MAX + 10:

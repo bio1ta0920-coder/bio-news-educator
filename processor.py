@@ -104,8 +104,6 @@ JSON_SCHEMA_BLOCK = """{
     "sample_reflection": "세특 예시 문장 2개 (하지 않은 것을 한 것처럼 쓰지 않도록 주의)"
   },
 
-  "concept_map": "핵심 개념 4~6개를 → ← ↔ 기호로 연결한 텍스트 다이어그램",
-
   "teacher_note": "교사용: 수업 활용법 + 주의할 오개념 (2~3문장)",
 
   "student_checklist": {
