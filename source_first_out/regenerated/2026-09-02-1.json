@@ -1,0 +1,34 @@
+{
+  "kind": "소식 카드",
+  "links": [
+    {
+      "label": "원자료",
+      "url": "https://www.krict.re.kr/prog/sidPublication/sid/sub04_01/03/view.do?cntNo=46&pageIndex=1"
+    },
+    {
+      "label": "기사 원문",
+      "url": "https://www.krict.re.kr/prog/sidPublication/sid/sub04_01/03/view.do?cntNo=46&pageIndex=1"
+    }
+  ],
+  "reason": "이용 조건 미확인이고 초록도 없음",
+  "title": "작은 분자로 RNA를 골라 없애는 기술의 흐름",
+  "what_happened": "저분자 화합물로 특정 RNA를 찾아 분해하는 기술의 연구와 특허 현황을 정리한 동향 보고서다. 출처: BioIN-동향 (2026-09-02). 자세한 내용은 기사 원문에서 확인하세요.",
+  "why_it_matters": "",
+  "press_title": "저분자 기반 표적 RNA 분해 기술 연구 및 특허 동향",
+  "attribution": {
+    "kind": "소식 카드",
+    "title": "센터 발간자료 >자료마당 >",
+    "url": "https://www.krict.re.kr/prog/sidPublication/sid/sub04_01/03/view.do?cntNo=46&pageIndex=1",
+    "doi": "",
+    "license": "",
+    "rights_evidence": [
+      "쪽의 공공누리 유형: 표시 없음"
+    ],
+    "checked_on": "2026-12-10",
+    "notice": ""
+  },
+  "id": "2026-09-02-1",
+  "date": "2026-09-02",
+  "bio_field": "RNA치료제",
+  "written_by": "session (API 없이, 자동 생성과 같은 지침)"
+}

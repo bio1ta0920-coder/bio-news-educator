@@ -1,0 +1,18 @@
+{
+  "kind": "소식 카드",
+  "links": [
+    {
+      "label": "기사 원문",
+      "url": "https://www.biospectator.com/news/view/30114"
+    }
+  ],
+  "reason": "뿌리 자료를 찾지 못함",
+  "title": "FGFR2 표적 항암제, 미국에서 가속승인",
+  "what_happened": "HLB가 개발한 FGFR2 표적 항암제 리라푸그라티닙(제품명 리픽투)이 미국에서 가속승인을 받았다. 출처: 바이오스펙테이터 (2026-10-19). 자세한 내용은 기사 원문에서 확인하세요.",
+  "why_it_matters": "",
+  "press_title": "지난달 미국 식품의약국(FDA)이 HLB의 FGFR2 저해제 ‘리픽투(Lyrfigtu, lirafugratinib)’에 대해 가속승인(accelerated approval)이…",
+  "id": "2026-10-19-3",
+  "date": "2026-10-19",
+  "bio_field": "의료정책·규제",
+  "written_by": "session (API 없이, 자동 생성과 같은 지침)"
+}

@@ -190,7 +190,7 @@ def cmd_review() -> None:
     """Founder 확인용: 제목 · 무슨 소식인가 · 왜 눈여겨볼까 · 원자료."""
     lines = ["# \"왜 눈여겨볼까\" 확인 목록", "",
              "지침: processor.py의 WHY_IT_MATTERS_GUIDE. 카드 = 제목 + 무슨 소식인가. 고칠 글은 번호와 함께 알려 주세요.", ""]
-    files = sorted(GEN.glob("*.json")) if GEN.exists() else []
+    files = [p for p in sorted(GEN.glob("*.json")) if not p.name.endswith(".draft.json")] if GEN.exists() else []
     for p in files:
         c = json.loads(p.read_text(encoding="utf-8"))
         if c.get("kind") == sf.KIND_CARD:

@@ -14,7 +14,8 @@
 | `content_validation.py` | `validate_source_lesson` (요약 칸 금지, 새 제목, 나열형 질문 금지, 질문마다 '왜 좋은 질문인지') |
 | `scraper.py` | `scrape_article_content`는 '가' 주소가 아니면 요청 전에 빈 글을 돌려줌. '나' 피드는 RSS 요약문도 버림 |
 | `main.py` | 새 순서. 결과는 `docs/source_first/DATE.json` (옛 HTML·노션 발행은 사이트가 새 칸을 읽게 된 뒤 다시 잇는다) |
-| `rebuild_archive.py` | 944편 다시 만들기 (roots → sample → generate → review) |
+| `rebuild_archive.py` | 944편 다시 만들기 (roots → table → sample → generate 또는 세션 직접 쓰기 → finalize → view → review) |
+| `config.py` | 고르기 모델 `claude-sonnet-5-5`, 쓰기 모델 `claude-opus-5-5`, 노력 `high`. 환경 변수 `BIO_FILTER_MODEL`·`BIO_CONTENT_MODEL`·`BIO_MODEL_EFFORT`로 덮어쓸 수 있다 — 깃허브 쪽에 `BIO_CONTENT_MODEL` 값이 남아 있으면 코드 기본값보다 그것이 이긴다 |
 
 ## 새 자료의 칸 (사이트 세션용)
 카드는 세 종류 모두 `title` + `what_happened`만으로 선다.
@@ -23,7 +24,7 @@
 |---|---|---|---|
 | `kind` | "풀이 글" | "소재 글" | "소식 카드" |
 | `title` (새로 지은 제목) | ○ | ○ | ○ |
-| `what_happened` (사실 2~3문장, 220자 안) | ○ | ○ | ○ (출처·날짜·원제목 인용 한두 줄) |
+| `what_happened` (사실 2~3문장, 220자 안) | ○ | ○ | ○ (제목에서 알 수 있는 사실 한 문장 + "출처: 매체 (날짜). 자세한 내용은 기사 원문에서 확인하세요.") |
 | `why_it_matters` (120자 안) | ○ | ○ | 빈 글 |
 | `bio_field` | ○ | ○ | ○ |
 | `fact_check`, `ethical_issues`, `achievement_standards`, `key_concepts`, `inquiry_questions`, `question_design`, `inquiry_answers`, `career_exploration`, `related_study_topics`, `student_record_tip`, `concept_map`, `teacher_note`, `student_checklist` | ○ | ○ | 없음 |
@@ -34,6 +35,8 @@
 | `reason` (카드가 된 까닭) | — | — | ○ |
 
 없어진 칸: `article_summary`, `industry_connection`, `future_prospects`, `historical_story`. 새 칸: `question_design[]` = {q_index, why_good, weak_version} — 질문 옆에 "왜 좋은 질문인지"와 "흔한 덜 좋은 질문"을 나란히 보여 줄 수 있다. `attribution.notice`를 글마다 보여 준다("원자료를 한국어로 풀어 쓴 글입니다…").
+
+소식 카드는 언론 제목·첫 문장을 그대로 옮기지 않는다. 제목을 새로 짓고(`press_title`에 원제목을 따로 보관), 제목에서 알 수 있는 사실만 한 문장으로 적는다. 바이오스펙테이터처럼 '제목'이 사실은 기사 첫 문장인 매체가 있어 그렇게 했다. 기관 첫 화면 주소(예: `mohw.go.kr/`)는 보도자료로 보지 않는다(`_is_document_url`).
 
 예시 한 편: `tests/fixtures/example_explained_mohw.json` (복지부 보도자료로 사람이 새 양식에 맞춰 쓴 견본. `attribution`·`kind`는 생성 때 붙으므로 견본에는 없다). 944편 생성 결과는 `source_first_out/regenerated/<글번호>.json`.
 
@@ -51,6 +54,19 @@
 ## 두 사례 직접 확인 (2026-12-10)
 - 보건복지부 보도자료 newsId=156785324: m.korea.kr 쪽에 "이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다. 단, 텍스트를 제외한 사진·이미지…" 문구와 `open_type_01.png` 그림 → 판정 verified, 글만 사용 → 풀이 글.
 - DOI 10.1098/rspb.2026.2436: 출판사 쪽 자동 접속은 막힘. Crossref 등록 조건 CC BY 4.0. Europe PMC 공개본 PMC13730801 전문 XML의 `<license>`: "Published by the Royal Society under the terms of the Creative Commons Attribution License http://creativecommons.org/licenses/by/4.0/, which permits unrestricted use, provided the original author and source are credited." → verified → 풀이 글. (지시서의 '탈락 사례'는 공개본을 찾기 전 판단이었다. 공개본이 없을 때 소재 글/카드로 떨어지는 것은 시험 `test_paper_with_blocked_page_and_no_open_copy_is_not_explained`가 보인다.)
+
+## 논문 이용 조건 판정 (Founder 결정 반영)
+- 출판사 쪽 페이지를 열 수 없어도 Crossref 등록 조건에 CC BY/CC0가 있으면 통과시키고, 그 라이선스 주소를 근거로 적는다(`source_policy.json`의 `paper_license_rule`).
+- 다만 Crossref 조건 가운데 `content-version`이 `vor`(출판본)나 지정 없음인 것만 본다. `am`(저자 원고)은 쓰지 않고, 적용 시작일이 아직 오지 않은 조건도 쓰지 않는다.
+- CC BY로 확인된 글은 Europe PMC 공개본 본문을 12,000자까지 받아 근거로 쓴다(`europepmc_fulltext`). Europe PMC가 500을 돌려주면 3번까지 다시 묻는다.
+- 글자 겹침 검사로는 영어 초록을 한국어로 번역해 옮기는 것을 잡을 수 없다. 그래서 지침에서 문장 단위 번역과 초록 순서 따라가기를 금지했다(알려진 한계).
+
+## 944편 다시 만들기 결과 (2026-12-10)
+- 목록: `source_first_out/roots_944.jsonl`, `source_first_out/roots_944.csv` — 글 번호마다 글 종류·뿌리·이용 조건 근거.
+- 글 종류: 풀이 글 175 / 소재 글 117 / 소식 카드 652.
+- 카드가 된 까닭: 뿌리 없음 526, 이용 조건 미확인 + 초록 없음 102, 확인됐지만 쓸 본문 없음 24.
+- 풀이 글의 확인 경로: 페이지 표시 71, Europe PMC 65, Crossref 등록 조건 39.
+- 정부 보도자료로 만든 풀이 글은 0편. 한국 언론 기사가 보도자료 주소를 걸지 않아서다(남은 일: 제목으로 korea.kr 검색).
 
 ## 시험이 실패할 수 있음을 확인한 방법
 `reports/test-mutation-check.txt`: 막는 장치를 하나씩 빼면 해당 시험이 떨어진다(본문 요청 검사 제거, 겹침 선 제거, AI 입력에 언론 제목 넣기, '나' 쪽 root 요청 허용). 원래대로 두면 모두 통과(`reports/test-results-step1.txt`).
