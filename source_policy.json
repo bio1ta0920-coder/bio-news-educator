@@ -1,0 +1,51 @@
+{
+  "version": "2026-12-10-source-first",
+  "decision": "ai-company-os-harness-v1/mu/decisions/2026-12-10-ribosome-source-first-redesign.md",
+  "note": "등급 가=문서별 이용 조건을 검사할 원자료가 있는 곳, 나=제목·주소·날짜만(본문 수집·AI 입력 금지), 다=쓰지 않음. 등록되지 않은 곳은 다. 이 표는 법적 판단이 아니라 처리 규칙이다.",
+  "default_grade": "다",
+  "grade_a": [
+    {"host": "korea.kr", "kind": "gov_press", "check": "kogl", "publisher": "대한민국 정책브리핑"},
+    {"host": "mohw.go.kr", "kind": "gov_press", "check": "kogl", "publisher": "보건복지부"},
+    {"host": "mfds.go.kr", "kind": "gov_press", "check": "kogl", "publisher": "식품의약품안전처"},
+    {"host": "nifds.go.kr", "kind": "gov_press", "check": "kogl", "publisher": "식품의약품안전평가원"},
+    {"host": "kdca.go.kr", "kind": "gov_press", "check": "kogl", "publisher": "질병관리청"},
+    {"host": "msit.go.kr", "kind": "gov_press", "check": "kogl", "publisher": "과학기술정보통신부"},
+    {"host": "me.go.kr", "kind": "gov_press", "check": "kogl", "publisher": "환경부"},
+    {"host": "krict.re.kr", "kind": "gov_press", "check": "kogl", "publisher": "한국화학연구원"},
+    {"host": "kribb.re.kr", "kind": "gov_press", "check": "kogl", "publisher": "한국생명공학연구원"},
+    {"host": "doi.org", "kind": "paper", "check": "paper_license", "publisher": "DOI"},
+    {"host": "journals.plos.org", "kind": "paper", "check": "paper_license", "publisher": "PLOS"}
+  ],
+  "grade_b": [
+    "news1.kr", "mk.co.kr", "sciencedaily.com", "hani.co.kr", "dongascience.com", "yna.co.kr",
+    "etnews.com", "chosun.com", "biz.chosun.com", "fnnews.com", "sedaily.com", "hankyung.com",
+    "donga.com", "edaily.co.kr", "sciencetimes.co.kr", "yakup.com", "dt.co.kr", "asiae.co.kr",
+    "bioin.or.kr", "ibric.org", "koreabio.org", "kobia.kr", "khidi.or.kr", "eurekalert.org",
+    "the-scientist.com", "newscientist.com", "ytn.co.kr", "biospectator.com",
+    "nature.com", "science.org", "sciencetimes.or.kr", "biosafety.or.kr", "ksmcb.or.kr", "astinet.kr"
+  ],
+  "grade_c": [
+    {"host": "biospectator.com", "when_title_contains": "유료", "reason": "유료 기사"}
+  ],
+  "paper_url_patterns": [
+    {"host": "nature.com", "regex": "^/articles/(s\\d{5}-\\d{3}-\\d{4,6}-[0-9a-z]+)$", "doi_prefix": "10.1038/"},
+    {"host": "science.org", "regex": "^/doi/(?:full/|abs/)?(10\\.\\d{4,9}/[^?#]+)$", "doi_prefix": ""}
+  ],
+  "paper_licenses_allowed": [
+    "creativecommons.org/licenses/by/4.0",
+    "creativecommons.org/licenses/by/3.0",
+    "creativecommons.org/licenses/by/2.0",
+    "creativecommons.org/publicdomain/zero/1.0"
+  ],
+  "paper_license_rule": "영리 이용과 한국어 풀이(2차적 저작물)가 모두 허락된 CC BY·CC0만 통과. NC·ND·SA는 통과시키지 않는다. 논문 쪽이나 공개 저장소(Europe PMC 공개본)의 표시로 확인해야 풀이 글. 등록처(Crossref) 정보만 있으면 소재 글로 둔다.",
+  "kogl_rule": "쪽에 공공누리 제1유형 표시가 있어야 통과. '텍스트에 한하여' 문구가 있으면 글만 쓴다(표·사진은 어느 경우에도 가져오지 않는다). 제2~4유형·표시 없음·접속 실패는 통과시키지 않는다.",
+  "feeds": {
+    "동아사이언스": "나", "사이언스타임즈": "나", "YTN사이언스": "나", "한겨레과학": "나",
+    "BioIN-동향": "나", "BioIN-지식": "나", "BioIN-뉴스": "나",
+    "BRIC-뉴스": "나", "BRIC-리포트": "나", "BRIC-한빛사논문": "나",
+    "ScienceDaily-유전": "나", "ScienceDaily-생물": "나", "ScienceDaily-건강": "나", "ScienceDaily-생화학": "나",
+    "Nature": "나", "Science": "나", "The Scientist": "나", "EurekAlert": "나", "New Scientist": "나",
+    "바이오스펙테이터": "나", "한국바이오협회": "나",
+    "PLOS Biology": "가", "PLOS Genetics": "가", "PLOS Medicine": "가", "PLOS Pathogens": "가"
+  }
+}

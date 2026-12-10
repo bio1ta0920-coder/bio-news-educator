@@ -37,3 +37,55 @@ def response_text(response):
     if not text:
         raise ValueError("AI 응답에 텍스트가 없습니다")
     return text
+
+
+# ── 원자료 중심 양식 (2026-12-10) ─────────────────────────────────────────────
+WHAT_HAPPENED_MAX = 220
+WHY_IT_MATTERS_MAX = 120
+TITLE_MAX = 40
+WEAK_QUESTION_MARKERS = ("조사해 보자", "조사해보자", "알아보자", "알아 보자", "정리해 보자", "장단점은")
+
+
+def _same_title(a, b):
+    import re
+    norm = lambda t: re.sub(r"[\W_]+", "", (t or "").lower())
+    return bool(norm(a)) and norm(a) == norm(b)
+
+
+def validate_source_lesson(data, press_title="", root_title=""):
+    """새 양식 검사: 요약 칸 없음, 새 제목, 사실 두세 문장, 질문마다 '왜 좋은 질문인지'."""
+    if not isinstance(data, dict):
+        raise ValueError("교육자료 JSON 파싱 실패")
+    if "article_summary" in data:
+        raise ValueError("요약 칸(article_summary)은 쓰지 않습니다")
+    for key in ("title", "what_happened", "why_it_matters", "teacher_note", "concept_map"):
+        if not isinstance(data.get(key), str) or not data[key].strip():
+            raise ValueError(f"교육자료 필수 항목 누락: {key}")
+    if len(data["title"]) > TITLE_MAX + 10:
+        raise ValueError("제목이 너무 깁니다")
+    if _same_title(data["title"], press_title) or _same_title(data["title"], root_title):
+        raise ValueError("제목을 새로 짓지 않았습니다")
+    if len(data["what_happened"]) > WHAT_HAPPENED_MAX + 40:
+        raise ValueError("what_happened가 너무 깁니다")
+    if len(data["why_it_matters"]) > WHY_IT_MATTERS_MAX + 40:
+        raise ValueError("why_it_matters가 너무 깁니다")
+    for key in ("key_concepts", "inquiry_questions", "inquiry_answers", "question_design"):
+        if not isinstance(data.get(key), list) or not data[key]:
+            raise ValueError(f"교육자료 필수 항목 누락: {key}")
+    fc = data.get("fact_check")
+    if not isinstance(fc, dict) or not fc.get("verified_claims"):
+        raise ValueError("팩트체크 근거 누락")
+    qs = data["inquiry_questions"]
+    if not (len(qs) == len(data["inquiry_answers"]) == len(data["question_design"])):
+        raise ValueError("탐구 질문·길잡이·질문 설계 개수 불일치")
+    for i, q in enumerate(qs):
+        if not isinstance(q, str) or not q.strip().endswith("?"):
+            raise ValueError(f"탐구 질문 {i}이 물음표로 끝나지 않습니다")
+        if any(m in q for m in WEAK_QUESTION_MARKERS):
+            raise ValueError(f"탐구 질문 {i}이 나열형입니다")
+    for i, (answer, design) in enumerate(zip(data["inquiry_answers"], data["question_design"])):
+        if not isinstance(answer, dict) or answer.get("q_index") != i or not all(
+            isinstance(answer.get(k), str) and answer[k].strip() for k in ("approach", "needs", "extend")):
+            raise ValueError("탐구 길잡이 누락 또는 순서 불일치")
+        if not isinstance(design, dict) or design.get("q_index") != i or not str(design.get("why_good", "")).strip():
+            raise ValueError("'왜 좋은 질문인지' 누락 또는 순서 불일치")

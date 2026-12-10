@@ -36,34 +36,39 @@ def temporary_working_directory():
 
 class CurationTests(unittest.TestCase):
     def run_pipeline(self, articles, generate, dry_run=False, existing=False, assessment=None, limit=5):
+        """새 흐름(2026-12-10): 고르기 → 뿌리 찾기(locate) → 생성 또는 소식 카드(process_item)."""
+        import source_first as sf
         saved, published, attempts = [], [], []
         counts = Counter({field: 20 for field in BIO_FIELDS})
         counts[EVOLUTION] = 2
-        def content(article, text):
-            attempts.append(article['url'])
-            return generate(article)
-        def publish(contents, *args):
-            published.extend(contents)
-            return 'docs/date.html'
+        def process(item, located):
+            attempts.append(item['url'])
+            content = generate(item)
+            if content and content.get('bio_field'):
+                return dict(content, kind=sf.KIND_EXPLAINED, title='새 제목')
+            return {'kind': sf.KIND_CARD, 'title': '카드', 'bio_field': item['bio_field']}
         namespace = function_namespace('main.py', {'main'}, {
             'parse_args': lambda: SimpleNamespace(date=None, limit=limit, dry_run=dry_run),
             'timezone': timezone, 'timedelta': timedelta, 'datetime': datetime,
-            'Path': Path, 'json': json, 'BIO_FIELDS': BIO_FIELDS,
-            'MAX_GENERATION_ATTEMPTS': 10, 'UNDERSERVED_PRIORITY_SLOTS': 2, 'next_candidate': next_candidate,
+            'Path': Path, 'json': json, 'BIO_FIELDS': BIO_FIELDS, 'sf': sf,
             'load_archive_counts': lambda **kwargs: counts.copy(),
             'collect_articles': lambda **kwargs: ([dict(a) for a in articles], {'old'}),
             'is_curriculum_relevant': assessment or (lambda a: (True, a['relevance_score'], '교과·탐구 적격', a['bio_field'])),
-            'scrape_article_content': lambda *args: '충분한 본문 ' * 100,
-            'generate_educational_content': content,
-            'save_html_to_docs': publish, 'publish_to_notion': lambda *args: None,
+            'locate': lambda item: {'root': None, 'kind': sf.KIND_EXPLAINED, 'kind_reason': '', 'pointers': {'how': 'test'}},
+            'process_item': process,
             'save_seen_articles': saved.append, 'time': SimpleNamespace(sleep=lambda n: None),
         })
         with temporary_working_directory() as directory, redirect_stdout(io.StringIO()):
             if existing:
-                (directory / 'docs').mkdir()
                 day = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
-                (directory / 'docs' / (day + '-1.html')).write_text('preserve')
+                (directory / 'docs' / 'source_first').mkdir(parents=True)
+                (directory / 'docs' / 'source_first' / (day + '.json')).write_text('preserve')
             namespace['main']()
+            for path in directory.glob('docs/source_first/*.json'):
+                if existing:
+                    self.assertEqual(path.read_text(), 'preserve')  # 있던 날짜 파일은 덮어쓰지 않는다
+                else:
+                    published += json.loads(path.read_text())
             reports = [json.loads(path.read_text()) for path in directory.glob('private_reports/selection/*.json')]
             return saved, published, attempts, reports
 
@@ -114,28 +119,22 @@ class CurationTests(unittest.TestCase):
             with self.assertRaises(json.JSONDecodeError):
                 load_archive_counts(root)
 
-    def test_failed_rare_article_uses_reserve_and_does_not_count_failure(self):
-        articles = [candidate('bad', EVOLUTION, 9), candidate('rare', EVOLUTION, 6)] + [candidate(str(i)) for i in range(8)]
+    def test_failed_generation_becomes_card_and_is_not_counted(self):
+        articles = [candidate('bad', EVOLUTION, 7)] + [candidate(str(i), f, 7) for i, f in enumerate(BIO_FIELDS[:6])]
         saved, published, attempts, reports = self.run_pipeline(articles, lambda a: {} if a['url'] == 'bad' else {'bio_field': a['bio_field']})
-        self.assertEqual(attempts[:2], ['bad', 'rare'])
+        self.assertIn('bad', attempts)
         self.assertEqual(len(published), 5)
-        self.assertEqual(len(attempts), 6)
-        self.assertNotIn('bad', saved[0])
-        self.assertNotIn('7', saved[0])  # unselected candidates remain retryable
-        self.assertEqual(reports[0]['counts_after'][EVOLUTION], 3)
-        self.assertEqual(reports[0]['shortfall'], 0)
+        self.assertEqual([p['kind'] for p in published if p['bio_field'] == EVOLUTION], ['소식 카드'])
+        self.assertEqual(reports[0]['counts_after'][EVOLUTION], 2)  # 카드는 분야 누적에 세지 않는다
+        self.assertIn('bad', saved[0])
 
-    def test_attempt_budget_and_shortfall(self):
-        saved, published, attempts, reports = self.run_pipeline([candidate(str(i)) for i in range(15)], lambda a: {})
-        self.assertEqual(len(attempts), 10)
-        self.assertEqual(saved, [{'old'}])
-        self.assertEqual(reports[0]['shortfall'], 5)
-        self.assertEqual(reports[0]['counts_before'], reports[0]['counts_after'])
-
-    def test_quality_slots_preserve_strong_current_news(self):
-        articles = [candidate('e'+str(i), EVOLUTION, 6) for i in range(8)] + [candidate('c'+str(i)) for i in range(8)]
-        _, published, attempts, _ = self.run_pipeline(articles, lambda a: {'bio_field': a['bio_field']})
-        self.assertEqual([a['bio_field'] for a in published], [EVOLUTION, EVOLUTION, CANCER, CANCER, CANCER])
+    def test_base_five_and_must_catch_up_to_eight(self):
+        articles = [candidate('e'+str(i), EVOLUTION, 7) for i in range(8)] + [candidate('c'+str(i), CANCER, 10) for i in range(8)]
+        _, published, attempts, reports = self.run_pipeline(articles, lambda a: {'bio_field': a['bio_field']})
+        self.assertEqual(len(published), 8)
+        self.assertEqual(reports[0]['published_count'], 8)
+        must = [d for d in reports[0]['selected'] if d['selected_because'] == '꼭 잡을 소식']
+        self.assertTrue(must and all(d['must_catch'] for d in must))
 
     def test_actual_generated_field_updates_counts(self):
         _, _, _, reports = self.run_pipeline([candidate('a', EVOLUTION)], lambda a: {'bio_field': CANCER})
@@ -156,7 +155,8 @@ class CurationTests(unittest.TestCase):
         self.assertEqual(attempts, [])
 
     def test_invalid_limits_rejected(self):
-        namespace = function_namespace('main.py', {'parse_args'}, {'argparse': argparse, 'MAX_ARTICLES_TO_PROCESS': 5})
+        import source_first as sf
+        namespace = function_namespace('main.py', {'parse_args'}, {'argparse': argparse, 'MAX_ARTICLES_TO_PROCESS': 5, 'sf': sf})
         for limit in ('0', '-1', '6'):
             with patch('sys.argv', ['main.py', '--limit', limit]), redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
                 namespace['parse_args']()

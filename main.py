@@ -13,19 +13,19 @@ import json
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
-from config import MAX_ARTICLES_TO_PROCESS, MAX_GENERATION_ATTEMPTS, UNDERSERVED_PRIORITY_SLOTS
-from curation import BIO_FIELDS, load_archive_counts, next_candidate
-from scraper import collect_articles, scrape_article_content, save_seen_articles
-from processor import is_curriculum_relevant, generate_educational_content
-from google_docs_publisher import save_html_to_docs
-from notion_publisher import publish_to_notion
+from config import MAX_ARTICLES_TO_PROCESS
+from curation import BIO_FIELDS, load_archive_counts
+from scraper import collect_articles, save_seen_articles
+from processor import is_curriculum_relevant
+import source_first as sf
+from pipeline import locate, process_item
 
 
 def parse_args():
     parser = argparse.ArgumentParser(description="생명과학 뉴스 교육자료 자동 생성")
     parser.add_argument("--dry-run", action="store_true", help="Drive 업로드 없이 테스트")
     parser.add_argument("--limit", type=int, default=MAX_ARTICLES_TO_PROCESS,
-                        help="처리할 최대 기사 수")
+                        help="기본 편수(꼭 잡을 소식은 더해 최대 %d편)" % sf.DAILY_MAX)
     parser.add_argument("--date", type=str, default=None,
                         help="백필용 날짜 지정 (YYYY-MM-DD). 해당 날짜 발행 기사만 수집")
     args = parser.parse_args()
@@ -54,7 +54,8 @@ def main():
     print(f"{'='*60}\n")
 
     # The publisher numbers articles from 1; never overwrite existing student IDs.
-    if list(Path("docs").glob(date_str + "-*.html")) and not args.dry_run:
+    out_path = Path("docs/source_first") / f"{date_str}.json"
+    if out_path.exists() and not args.dry_run:
         print("이미 게시된 날짜입니다. 기존 기사 ID 보호를 위해 재생성을 중단합니다.")
         return
     counts = load_archive_counts(before_date=date_str if is_backfill else None)
@@ -97,62 +98,49 @@ def main():
             save_seen_articles(seen | rejected_urls)
         return
 
-    # ── 3단계: 누적 부족 분야 우선, 본문·생성 실패 시 다음 후보 ──
-    print(f"\n=== 누적 분야 균형 선별 (최대 {args.limit}건) ===")
-    generated_contents, decisions, failures = [], [], []
-    remaining = relevant_articles.copy()
-    attempts = 0
-    while remaining and len(generated_contents) < args.limit and attempts < MAX_GENERATION_ATTEMPTS:
-        article = next_candidate(remaining, counts,
-            priority_slots_remaining=max(0, min(UNDERSERVED_PRIORITY_SLOTS, args.limit) - len(generated_contents)))
-        remaining.remove(article)
-        attempts += 1
-        field = article["bio_field"]
-        print(f"  [{attempts}] {field} (누적 {counts[field]}건): {article['title'][:55]}")
-        full_text = scrape_article_content(article["url"], article["lang"])
-        content = generate_educational_content(article, full_text)
-        actual_field = content.get("bio_field") if content else None
-        if content and actual_field in BIO_FIELDS:
-            generated_contents.append(content)
-            decisions.append({"url": article["url"], "title": article["title"],
-                "candidate_field": field, "published_field": actual_field,
-                "archive_count_before_selection": counts[field],
-                "relevance_score": article["relevance_score"], "reason": article["relevance_reason"]})
-            # Count the verified content's field, not the preliminary classification.
-            counts[actual_field] += 1
-        else:
-            failures.append({"url": article["url"], "field": field,
-                "reason": "본문/교육자료 검증 실패 또는 표준 분야 누락"})
-            print("    ✗ 검증 실패 — 다음 적격 후보로 대체")
-        time.sleep(1.0)
-    published_urls = set()
+    # ── 3단계: 고르기 — 기본 편수는 분야 고르게, 꼭 잡을 소식은 더해 최대 8편 ──
+    coverage = sf.coverage_counts(articles)
+    for a in relevant_articles:
+        a["coverage"] = coverage.get(a["url"], 1)
+    picks = sf.select_daily(relevant_articles, counts, base=args.limit, maximum=sf.DAILY_MAX)
+    print(f"\n=== 고른 소식 {len(picks)}건 (기본 {args.limit}, 최대 {sf.DAILY_MAX}) ===")
 
-    # ── 4단계: HTML 파일 저장 + 노션 발행 ────────────────────────
-    if generated_contents and not args.dry_run:
-        saved_path = save_html_to_docs(generated_contents, today_str, date_str)
-        if saved_path:
-            published_urls = {a["url"] for a in decisions}
-            print(f"\n{'='*60}")
-            print(f"  완료! HTML 파일 저장: {saved_path}")
-            print(f"{'='*60}\n")
-        publish_to_notion(generated_contents, today_str, date_str)
+    # ── 4단계: 뿌리 찾기 → 이용 조건 → 글 종류 → 생성 또는 소식 카드 ──
+    published, decisions = [], []
+    for i, item in enumerate(picks, 1):
+        print(f"  [{i}] {item['bio_field']} | {item['title'][:55]}")
+        located = locate(item)
+        print(f"    → {located['kind']} ({located['kind_reason']})")
+        content = process_item(item, located)
+        content.setdefault("published_date", item.get("published_date"))
+        published.append(content)
+        decisions.append({"url": item["url"], "press_title": item["title"], "field": item["bio_field"],
+                          "selected_because": item.get("selected_because"), "must_catch": item.get("must_catch", ""),
+                          "kind": content.get("kind"), "root": (located["root"] or {}).get("landing_url") or (located["root"] or {}).get("url"),
+                          "pointer_how": located["pointers"].get("how")})
+        if content.get("kind") != sf.KIND_CARD and content.get("bio_field") in BIO_FIELDS:
+            counts[content["bio_field"]] += 1
+        time.sleep(1.0)
+    published_urls = {d["url"] for d in decisions}
+
+    # 새 양식 자료는 docs/source_first/ 에 쓴다. 옛 HTML·노션 발행은 사이트가 새 칸을 읽게 된 뒤에 다시 잇는다.
+    if published and not args.dry_run:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(published, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"\n  완료! 새 양식 자료 저장: {out_path}")
     elif args.dry_run:
-        print(f"\n[드라이런] {len(generated_contents)}건 처리 완료 (저장 생략)")
-        for c in generated_contents:
-            print(f"  - {c.get('article_title','')}")
+        print(f"\n[드라이런] {len(published)}건 처리 (저장 생략)")
+        for c in published:
+            print(f"  - [{c.get('kind')}] {c.get('title','')}")
 
     if not args.dry_run:
         directory = Path("private_reports/selection")
         directory.mkdir(parents=True, exist_ok=True)
         (directory / f"{date_str}.json").write_text(json.dumps({
-            "date": date_str, "policy": "quality-with-underserved-priority-v1",
-            "limit": args.limit, "underserved_priority_slots": min(UNDERSERVED_PRIORITY_SLOTS, args.limit),
-            "eligible_candidates": len(relevant_articles),
-            "attempts": attempts, "published_count": len(published_urls),
-            "counts_before": counts_before,
-            "counts_after": dict(counts) if published_urls else counts_before,
-            "selected": decisions if published_urls else [], "failures": failures,
-            "shortfall": max(0, args.limit - len(published_urls)),
+            "date": date_str, "policy": "source-first-v1 (기본 %d, 최대 %d, 분야 고르게)" % (args.limit, sf.DAILY_MAX),
+            "eligible_candidates": len(relevant_articles), "published_count": len(published),
+            "kinds": {k: sum(c.get("kind") == k for c in published) for k in (sf.KIND_EXPLAINED, sf.KIND_TOPIC, sf.KIND_CARD)},
+            "counts_before": counts_before, "counts_after": dict(counts), "selected": decisions,
         }, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # ── 5단계: 처리된 기사 URL 저장 (중복 방지, 백필 모드 제외) ──

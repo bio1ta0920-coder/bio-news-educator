@@ -59,28 +59,22 @@ class RecoveryTests(unittest.TestCase):
             'BeautifulSoup': lambda *a: Soup(),
             'urlparse': __import__('urllib.parse', fromlist=['urlparse']).urlparse,
             'has_article_body': has_article_body,
+            'grade_of': lambda url: '가', 'GRADE_A': '가',  # 본문 껍데기 판별만 따로 본다
         })
         self.assertEqual(ns['scrape_article_content']('https://www.news1.kr/bio/123', 'ko'), '')
 
-    def test_empty_source_never_calls_ai(self):
-        ns = function_namespace('processor.py', {'generate_educational_content'}, {
-            'has_article_body': has_article_body,
-        })
-        self.assertEqual(ns['generate_educational_content']({}, ''), {})
-
-    def test_truncated_and_incomplete_ai_responses_are_rejected(self):
-        from datetime import datetime
-        from zoneinfo import ZoneInfo
-        article = {'title': '제목', 'source': '매체', 'url': 'https://example.org', 'lang': 'ko', 'summary': ''}
-        for reason, data in [('max_tokens', self.lesson), ('end_turn', {'article_summary': '불완전'})]:
-            response = SimpleNamespace(stop_reason=reason, content=[SimpleNamespace(type="text", text=json.dumps(data))])
-            ns = function_namespace('processor.py', {'generate_educational_content'}, {
-                'has_article_body': has_article_body, 'validate_lesson': validate_lesson, 'response_text': response_text,
-                'datetime': datetime, 'ZoneInfo': ZoneInfo, 'json': json,
-                'MODEL_CONTENT': 'mock', 'STATIC_CONTENT_SYSTEM_PROMPT': '',
-                'client': SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: response)),
-            })
-            self.assertEqual(ns['generate_educational_content'](article, '본문 근거 ' * 100), {})
+    # 2026-12-10: 언론 본문으로 만드는 generate_educational_content는 없앴다.
+    # 원자료 생성의 같은 검사(빈 원자료·잘린 응답·불완전 응답 거부)는 tests/test_source_first.py와 아래에서 한다.
+    def test_source_first_rejects_empty_truncated_and_incomplete(self):
+        import processor, source_first as sf
+        root = {'url': 'https://www.korea.kr/x', 'rights_status': 'verified', 'text': '', 'title': 't'}
+        self.assertEqual(processor.generate_source_first_content({}, root, sf.KIND_EXPLAINED,
+                         call=lambda **kw: self.fail('AI 호출됨')), {})
+        root['text'] = '원자료 근거 ' * 100
+        for reason, data in [('max_tokens', {}), ('end_turn', {'what_happened': '불완전'})]:
+            response = SimpleNamespace(stop_reason=reason, content=[SimpleNamespace(type='text', text=json.dumps(data))])
+            out = processor.generate_source_first_content({}, root, sf.KIND_EXPLAINED, call=lambda **kw: response)
+            self.assertNotIn('title', out)
 
     def test_thinking_blocks_are_skipped_and_incomplete_responses_rejected(self):
         response = SimpleNamespace(stop_reason='end_turn', content=[

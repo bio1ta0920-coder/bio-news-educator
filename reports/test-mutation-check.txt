@@ -1,0 +1,15 @@
+## 변형 1: scrape_article_content의 등급 검사 제거
+FAIL: test_scrape_article_content_makes_no_request_for_press (tests.test_source_first.GradeBNeverSendsBody.test_scrape_article_content_makes_no_request_for_press)
+FAILED (failures=1)
+## 변형 2: 겹침 선을 사실상 없앰 (30 → 100000)
+FAIL: test_copied_question_is_blocked_too (tests.test_source_first.OverlapGate.test_copied_question_is_blocked_too)
+FAIL: test_copied_text_is_blocked (tests.test_source_first.OverlapGate.test_copied_text_is_blocked)
+FAILED (failures=2)
+## 변형 3: 인공지능 입력에 언론 기사 제목 넣기
+FAIL: test_press_body_never_reaches_ai_or_output (tests.test_source_first.GradeBNeverSendsBody.test_press_body_never_reaches_ai_or_output)
+FAILED (failures=1)
+## 변형 4: '나' 쪽 root 요청 금지 제거
+FAIL: test_root_request_to_press_host_is_refused (tests.test_source_first.GradeBNeverSendsBody.test_root_request_to_press_host_is_refused)
+FAILED (failures=1)
+## 원래대로
+    [생성 실패 → 소식 카드] 원자료와 겹침이 선을 넘음: {'passed': False, 'longest_run': 94, 'shingle_ratio': 0.072, 'worst_field_start': '보건복지부(장관 정은경)는 10월 15일(목) 배아 또는 태아 대상 유전자검사가 가능한 유전질환 7개*를 추가로 선정하고, 이를 포함한 전체 2', 'limits': {'max_run': 30, 'shingle': 12, 'max_ratio': 0.15}}

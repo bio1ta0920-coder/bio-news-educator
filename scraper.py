@@ -14,6 +14,7 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 from config import RSS_FEEDS, URL_SCRAPERS, SEEN_ARTICLES_FILE, MAX_ARTICLES_TO_FETCH
+from source_first import GRADE_A, GRADE_B, grade_of, feed_grade, headline_only
 
 
 def load_seen_articles() -> set:
@@ -71,7 +72,13 @@ def fetch_rss_entries(feed_config: dict) -> list[dict]:
 
 
 def scrape_article_content(url: str, lang: str) -> str:
-    """기사 URL에서 본문 텍스트 추출"""
+    """'가' 등급 원자료 주소에서만 본문 텍스트를 추출한다.
+
+    2026-12-10 원자료 중심 결정: 언론 기사('나')와 미등록 출처('다')는 본문을 요청하지 않는다.
+    이 검사는 요청보다 먼저 있어야 한다(tests/test_source_first.py가 확인)."""
+    if grade_of(url) != GRADE_A:
+        print(f"  [본문 요청 안 함] '{grade_of(url)}' 등급 출처: {url[:60]}")
+        return ""
     try:
         headers = {
             "User-Agent": (
@@ -245,6 +252,10 @@ def collect_articles(target_date: str | None = None, bypass_seen: bool = False) 
                 pub = entry.get("published_date")
                 if pub != target_date:
                     continue
+            if feed_grade(feed_config["name"]) != GRADE_A:
+                entry = headline_only(entry)  # '나': 제목·주소·날짜만 남긴다(RSS 요약문도 버린다)
+            else:
+                entry["source_grade"] = GRADE_A
             all_entries.append(entry)
             seen_urls_this_run.add(url)
         time.sleep(0.3)
@@ -257,7 +268,7 @@ def collect_articles(target_date: str | None = None, bypass_seen: bool = False) 
             for entry in entries:
                 url = entry["url"]
                 if url not in seen and url not in seen_urls_this_run:
-                    all_entries.append(entry)
+                    all_entries.append(headline_only(entry))  # 목록 쪽 글은 버리고 제목·주소만
                     seen_urls_this_run.add(url)
             time.sleep(0.5)
 

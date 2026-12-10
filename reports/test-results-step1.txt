@@ -1,0 +1,63 @@
+test_duplicate_delivery_is_blocked_and_credentials_not_in_ledger (test_admin_tools.AdminDeliveryTests.test_duplicate_delivery_is_blocked_and_credentials_not_in_ledger) ... ok
+test_invalid_or_oversize_message_never_sends (test_admin_tools.AdminDeliveryTests.test_invalid_or_oversize_message_never_sends) ... ok
+test_token_rotation_persists_privately (test_admin_tools.AdminDeliveryTests.test_token_rotation_persists_privately) ... ok
+test_uncertain_response_is_not_automatically_retried (test_admin_tools.AdminDeliveryTests.test_uncertain_response_is_not_automatically_retried) ... ok
+test_unsafe_report_url_never_sends (test_admin_tools.AdminDeliveryTests.test_unsafe_report_url_never_sends) ... ok
+test_actual_generated_field_updates_counts (test_curation.CurationTests.test_actual_generated_field_updates_counts) ... ok
+test_archive_daily_files_only_dedup_and_backfill_cutoff (test_curation.CurationTests.test_archive_daily_files_only_dedup_and_backfill_cutoff) ... ok
+test_base_five_and_must_catch_up_to_eight (test_curation.CurationTests.test_base_five_and_must_catch_up_to_eight) ... ok
+test_dry_run_and_existing_date_do_not_write_or_overwrite (test_curation.CurationTests.test_dry_run_and_existing_date_do_not_write_or_overwrite) ... ok
+test_failed_generation_becomes_card_and_is_not_counted (test_curation.CurationTests.test_failed_generation_becomes_card_and_is_not_counted) ... ok
+test_filter_errors_remain_retryable_rejections_marked_seen (test_curation.CurationTests.test_filter_errors_remain_retryable_rejections_marked_seen) ... ok
+test_invalid_limits_rejected (test_curation.CurationTests.test_invalid_limits_rejected) ... usage: main.py [-h] [--dry-run] [--limit LIMIT] [--date DATE]
+main.py: error: --limit은 1~5 사이여야 합니다
+usage: main.py [-h] [--dry-run] [--limit LIMIT] [--date DATE]
+main.py: error: --limit은 1~5 사이여야 합니다
+usage: main.py [-h] [--dry-run] [--limit LIMIT] [--date DATE]
+main.py: error: --limit은 1~5 사이여야 합니다
+ok
+test_quality_gate_cannot_be_bypassed_by_rare_field (test_curation.CurationTests.test_quality_gate_cannot_be_bypassed_by_rare_field) ... ok
+test_relevance_breaks_ties_and_same_field_can_fill_day (test_curation.CurationTests.test_relevance_breaks_ties_and_same_field_can_fill_day) ... ok
+test_source_round_robin_and_deduplication (test_curation.CurationTests.test_source_round_robin_and_deduplication) ... ok
+test_underserved_field_precedes_high_score_common_field (test_curation.CurationTests.test_underserved_field_precedes_high_score_common_field) ... ok
+test_all_remaining_repairs_roundtrip (test_recovery.RecoveryTests.test_all_remaining_repairs_roundtrip) ... ok
+test_html_json_roundtrip_and_index_boundaries (test_recovery.RecoveryTests.test_html_json_roundtrip_and_index_boundaries) ... ok
+test_missing_source_and_incomplete_lesson (test_recovery.RecoveryTests.test_missing_source_and_incomplete_lesson) ... ok
+test_news1_shell_does_not_become_body (test_recovery.RecoveryTests.test_news1_shell_does_not_become_body) ... ok
+test_source_first_rejects_empty_truncated_and_incomplete (test_recovery.RecoveryTests.test_source_first_rejects_empty_truncated_and_incomplete) ... ok
+test_thinking_blocks_are_skipped_and_incomplete_responses_rejected (test_recovery.RecoveryTests.test_thinking_blocks_are_skipped_and_incomplete_responses_rejected) ... ok
+test_find_pointers_returns_no_page_text (test_source_first.GradeBNeverSendsBody.test_find_pointers_returns_no_page_text) ... ok
+test_generator_refuses_press_url_as_root (test_source_first.GradeBNeverSendsBody.test_generator_refuses_press_url_as_root) ... ok
+test_headline_only_drops_rss_teaser (test_source_first.GradeBNeverSendsBody.test_headline_only_drops_rss_teaser) ... ok
+test_press_body_never_reaches_ai_or_output (test_source_first.GradeBNeverSendsBody.test_press_body_never_reaches_ai_or_output) ... ok
+test_root_request_to_press_host_is_refused (test_source_first.GradeBNeverSendsBody.test_root_request_to_press_host_is_refused) ... ok
+test_scrape_article_content_makes_no_request_for_press (test_source_first.GradeBNeverSendsBody.test_scrape_article_content_makes_no_request_for_press) ... ok
+test_card_has_new_title_and_what_happened (test_source_first.NewForm.test_card_has_new_title_and_what_happened) ... ok
+test_example_is_valid (test_source_first.NewForm.test_example_is_valid) ... ok
+test_prompt_has_no_summary_field_and_has_guides (test_source_first.NewForm.test_prompt_has_no_summary_field_and_has_guides) ... ok
+test_rejects_summary_copied_title_and_list_questions (test_source_first.NewForm.test_rejects_summary_copied_title_and_list_questions) ... ok
+test_copied_question_is_blocked_too (test_source_first.OverlapGate.test_copied_question_is_blocked_too) ... ok
+test_copied_text_is_blocked (test_source_first.OverlapGate.test_copied_text_is_blocked) ... ok
+test_paraphrase_passes (test_source_first.OverlapGate.test_paraphrase_passes) ... ok
+test_base_five_distinct_fields_then_must_catch_up_to_eight (test_source_first.Selection.test_base_five_distinct_fields_then_must_catch_up_to_eight) ... ok
+test_coverage_counts_other_sources (test_source_first.Selection.test_coverage_counts_other_sources) ... ok
+test_no_must_catch_means_five (test_source_first.Selection.test_no_must_catch_means_five) ... ok
+test_europe_pmc_cc_by_open_copy_is_explained (test_source_first.TwoCases.test_europe_pmc_cc_by_open_copy_is_explained) ... ok
+test_kogl_type4_and_guidance_text_do_not_pass (test_source_first.TwoCases.test_kogl_type4_and_guidance_text_do_not_pass) ... ok
+test_mohw_press_release_becomes_explained_article (test_source_first.TwoCases.test_mohw_press_release_becomes_explained_article) ... ok
+test_nc_license_is_not_allowed (test_source_first.TwoCases.test_nc_license_is_not_allowed) ... ok
+test_paper_with_blocked_page_and_no_open_copy_is_not_explained (test_source_first.TwoCases.test_paper_with_blocked_page_and_no_open_copy_is_not_explained) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.525s
+
+OK
+카카오 나에게 보내기 성공
+  [경고] 뉴스1 본문 누락: https://www.news1.kr/bio/123
+    [생성 실패 → 소식 카드] AI 응답 길이 제한으로 생성 중단
+    [생성 실패 → 소식 카드] 교육자료 필수 항목 누락: title
+    [거부] 뿌리 자료가 '가' 등급 원자료가 아닙니다: https://www.sciencedaily.com/releases/2026/11/261104000001.htm
+  [본문 요청 안 함] '나' 등급 출처: https://www.sciencedaily.com/releases/2026/11/261104000001.h
+  [본문 요청 안 함] '나' 등급 출처: https://www.bioin.or.kr/board.do?num=1
+  [본문 요청 안 함] '다' 등급 출처: https://news.example.com/a
+    [생성 실패 → 소식 카드] 원자료와 겹침이 선을 넘음: {'passed': False, 'longest_run': 94, 'shingle_ratio': 0.072, 'worst_field_start': '보건복지부(장관 정은경)는 10월 15일(목) 배아 또는 태아 대상 유전자검사가 가능한 유전질환 7개*를 추가로 선정하고, 이를 포함한 전체 2', 'limits': {'max_run': 30, 'shingle': 12, 'max_ratio': 0.15}}

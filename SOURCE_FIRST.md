@@ -1,0 +1,56 @@
+# 원자료 중심 글 만들기 (2026-12-10)
+
+결정: 하네스 `mu/decisions/2026-12-10-ribosome-source-first-redesign.md`, 지시서 `mu/inbox/2026-12-10-ribosome-source-first-packet.md`.
+
+## 흐름
+소식 알아채기(제목·주소·날짜) → 고르기(기본 5편 분야 고르게 + 꼭 잡을 소식, 최대 8편) → 뿌리 찾기 → 이용 조건 검사 → 글 종류 → (풀이·소재) 생성 → 겹침 검사 → 실패하면 소식 카드.
+
+| 파일 | 하는 일 |
+|---|---|
+| `source_policy.json` | 출처 등급 가/나/다. 미등록은 다 |
+| `source_first.py` | 등급, 요청 문지기 `_get`, 뿌리 찾기, 논문·공공누리 검사, 글 종류, 겹침 검사, 소식 카드, 고르기 |
+| `pipeline.py` | 한 편 처리(`locate`, `process_item`) — 매일 실행과 다시 만들기가 같이 씀 |
+| `processor.py` | 새 양식 지침(`STATIC_CONTENT_SYSTEM_PROMPT`), `generate_source_first_content`, `make_card_title` |
+| `content_validation.py` | `validate_source_lesson` (요약 칸 금지, 새 제목, 나열형 질문 금지, 질문마다 '왜 좋은 질문인지') |
+| `scraper.py` | `scrape_article_content`는 '가' 주소가 아니면 요청 전에 빈 글을 돌려줌. '나' 피드는 RSS 요약문도 버림 |
+| `main.py` | 새 순서. 결과는 `docs/source_first/DATE.json` (옛 HTML·노션 발행은 사이트가 새 칸을 읽게 된 뒤 다시 잇는다) |
+| `rebuild_archive.py` | 944편 다시 만들기 (roots → sample → generate → review) |
+
+## 새 자료의 칸 (사이트 세션용)
+카드는 세 종류 모두 `title` + `what_happened`만으로 선다.
+
+| 칸 | 풀이 글 | 소재 글 | 소식 카드 |
+|---|---|---|---|
+| `kind` | "풀이 글" | "소재 글" | "소식 카드" |
+| `title` (새로 지은 제목) | ○ | ○ | ○ |
+| `what_happened` (사실 2~3문장, 220자 안) | ○ | ○ | ○ (출처·날짜·원제목 인용 한두 줄) |
+| `why_it_matters` (120자 안) | ○ | ○ | 빈 글 |
+| `bio_field` | ○ | ○ | ○ |
+| `fact_check`, `ethical_issues`, `achievement_standards`, `key_concepts`, `inquiry_questions`, `question_design`, `inquiry_answers`, `career_exploration`, `related_study_topics`, `student_record_tip`, `concept_map`, `teacher_note`, `student_checklist` | ○ | ○ | 없음 |
+| `attribution` {title, authors, journal_or_publisher, published, url, doi, license, rights_evidence, checked_on, notice} | ○ | ○ (license="이용 조건 미확인 — 서지 정보와 초록의 사실만 사용") | 뿌리가 있으면 일부 |
+| `links` [{label, url}] ("원자료", "기사 원문") | — | — | ○ |
+| `press` {title, url, source} / 카드는 `press_title` | ○ | ○ | ○ |
+| `overlap` (겹침 검사 결과) | ○ | ○ | — |
+| `reason` (카드가 된 까닭) | — | — | ○ |
+
+없어진 칸: `article_summary`, `industry_connection`, `future_prospects`, `historical_story`. 새 칸: `question_design[]` = {q_index, why_good, weak_version} — 질문 옆에 "왜 좋은 질문인지"와 "흔한 덜 좋은 질문"을 나란히 보여 줄 수 있다. `attribution.notice`를 글마다 보여 준다("원자료를 한국어로 풀어 쓴 글입니다…").
+
+예시 한 편: `tests/fixtures/example_explained_mohw.json` (복지부 보도자료로 사람이 새 양식에 맞춰 쓴 견본. `attribution`·`kind`는 생성 때 붙으므로 견본에는 없다). 944편 생성 결과는 `source_first_out/regenerated/<글번호>.json`.
+
+## 탐구 질문 지침 — 앞뒤 비교
+- 앞: "탐구 질문 1: 관찰·측정 가능한 기초 수준 / 2: 비교·분석 / 3: 설계·적용 / 4: 사회·윤리 / 5: 비판적 사고" — 단계 이름만 있어 "~에 대해 조사해 보자" 꼴 나열이 나왔다(예: 기존 2026-12-09-5의 "…단계별로 어떻게 설명되는가?").
+- 뒤(`QUESTION_GUIDE`): 좋은 질문의 세 조건(답을 찾아 나설 수 있다 / 무엇을 비교·측정할지 보인다 / 까닭을 따지게 한다), 질문마다 다른 생각의 움직임(변인 나누기·비교 기준·규모 바꾸기·반례·원자료의 한계·다른 맥락), 금지 꼴(조사해 보자·알아보자·장단점은?·예/아니오·다시 읽으면 답 나오는 질문), 그리고 `question_design`에 '왜 좋은 질문인지'와 '덜 좋은 질문'을 나란히 적게 함. 검사기가 물음표 없는 질문·나열형 표현·`why_good` 누락을 막는다.
+- 견본 비교: 덜 좋은 "유전자검사의 장단점을 조사해 보자" → 좋은 "증상이 늦게 나타나는 질환과 어릴 때 나타나는 질환을 같은 기준으로 판단해도 될까?" (왜: 기준 하나를 떼어 변인처럼 비교하게 함).
+
+## 겹침 검사 선의 근거
+공백·문장부호를 뺀 글자로 잰다. 칸마다 가장 긴 연속 일치 < 30자, 글 전체 12자 조각 가운데 원자료에도 있는 비율 ≤ 0.15.
+- 복지부 보도자료로 풀어 쓴 견본: 10자 / 0.0 → 통과
+- 원자료 한 문장 그대로: 94자 → 막힘, 120자 옮김: 82자 → 막힘, 질문 길잡이 한 칸에 90자 옮김 → 막힘
+- 긴 질환 이름(20자 안팎)은 그대로 써야 하므로 그보다 넉넉한 30자. 35자쯤 되는 짧은 구절 베끼기는 통과할 수 있다(알려진 한계).
+
+## 두 사례 직접 확인 (2026-12-10)
+- 보건복지부 보도자료 newsId=156785324: m.korea.kr 쪽에 "이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다. 단, 텍스트를 제외한 사진·이미지…" 문구와 `open_type_01.png` 그림 → 판정 verified, 글만 사용 → 풀이 글.
+- DOI 10.1098/rspb.2026.2436: 출판사 쪽 자동 접속은 막힘. Crossref 등록 조건 CC BY 4.0. Europe PMC 공개본 PMC13730801 전문 XML의 `<license>`: "Published by the Royal Society under the terms of the Creative Commons Attribution License http://creativecommons.org/licenses/by/4.0/, which permits unrestricted use, provided the original author and source are credited." → verified → 풀이 글. (지시서의 '탈락 사례'는 공개본을 찾기 전 판단이었다. 공개본이 없을 때 소재 글/카드로 떨어지는 것은 시험 `test_paper_with_blocked_page_and_no_open_copy_is_not_explained`가 보인다.)
+
+## 시험이 실패할 수 있음을 확인한 방법
+`reports/test-mutation-check.txt`: 막는 장치를 하나씩 빼면 해당 시험이 떨어진다(본문 요청 검사 제거, 겹침 선 제거, AI 입력에 언론 제목 넣기, '나' 쪽 root 요청 허용). 원래대로 두면 모두 통과(`reports/test-results-step1.txt`).

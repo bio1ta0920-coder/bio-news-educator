@@ -2,7 +2,9 @@
 Claude API를 사용한 기사 필터링 및 교육 콘텐츠 생성 모듈
 """
 import json
-from content_validation import has_article_body, validate_lesson, response_text
+from content_validation import has_article_body, validate_source_lesson, response_text
+from source_first import (KIND_EXPLAINED, KIND_TOPIC, GRADE_A, grade_of, attribution,
+                          lesson_texts, overlap_report)
 from curation import BIO_FIELDS, parse_assessment
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -11,166 +13,142 @@ from json_repair import repair_json
 from config import ANTHROPIC_API_KEY, MODEL_FILTER, MODEL_CONTENT, RELEVANCE_THRESHOLD
 from curriculum_standards import CURRICULUM_CONTEXT
 
-client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+# 키가 없으면 None: 고르기·뿌리 찾기·소식 카드는 키 없이도 돈다.
+client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY) if ANTHROPIC_API_KEY else None
 
 # generate_educational_content()의 고정 지침(역할·원칙·교육과정·JSON 스키마)을
 # system 블록으로 분리해 프롬프트 캐싱이 적용되도록 한다. 기사마다 바뀌는 내용
 # (lang_note, 날짜 판단 기준, 기사 정보)은 전혀 섞여 있지 않으므로 호출마다
 # 동일한 캐시 적중을 기대할 수 있다.
 JSON_SCHEMA_BLOCK = """{
-  "bio_field": "다음 중 가장 적합한 분야 하나만 선택 (정확히 이 중 하나로): 암·종양학 / 신약개발·제약 / 유전자편집·유전자치료 / 재생의학·줄기세포 / 면역학·면역치료 / 신경과학 / 감염병·백신 / 생태학·환경과학 / 합성생물학·AI생물정보학 / RNA치료제 / 내분비·대사질환 / 영양학·대사 / 진화·고생물학 / 의료정책·규제 / 세포생물학·이미징",
+  "title": "새로 지은 제목. 무엇에 관한 소식인지(생물·현상·기술·결과)가 드러나게 40자 이내. 언론사 제목이나 원자료 제목을 옮기거나 번역하지 말 것. 과장·낚시 말투 금지",
 
-  "article_summary": "기사 핵심을 3~5문장으로 요약. 기사에 실제로 있는 내용만 서술",
+  "what_happened": "무슨 소식인가: 원자료에 있는 사실만 내 말로 2~3문장, 220자 이내. 누가(기관·연구팀) 무엇을 했고 무엇이 나왔는지. 원자료 문장을 이어 붙이지 말 것. 이 칸과 title만 보고도 학생이 관심 여부를 정할 수 있어야 함",
+
+  "why_it_matters": "왜 눈여겨볼까: 아래 [왜 눈여겨볼까 지침]을 따라 1~2문장, 120자 이내",
+
+  "bio_field": "다음 중 가장 적합한 분야 하나만 선택 (정확히 이 중 하나로): 암·종양학 / 신약개발·제약 / 유전자편집·유전자치료 / 재생의학·줄기세포 / 면역학·면역치료 / 신경과학 / 감염병·백신 / 생태학·환경과학 / 합성생물학·AI생물정보학 / RNA치료제 / 내분비·대사질환 / 영양학·대사 / 진화·고생물학 / 의료정책·규제 / 세포생물학·이미징",
 
   "fact_check": {
     "verified_claims": [
-      "기사에서 사실로 확인된 주요 내용 1 (출처: 기사 본문)",
-      "기사에서 사실로 확인된 주요 내용 2 (출처: 기사 본문)"
+      "원자료에서 확인되는 사실 1 (근거: 원자료의 어느 부분 — 예: 보도자료 본문 둘째 문단 / 논문 초록 결과 부분)",
+      "원자료에서 확인되는 사실 2 (근거: …)"
     ],
     "uncertain_claims": [
-      "아직 연구 중이거나 논쟁 중인 내용 (왜 불확실한지 이유 포함)",
-      "기사가 인용한 특정 집단의 주장 (반론이 있을 수 있음을 명시)"
+      "아직 연구 중이거나 원자료가 단정하지 않은 내용 (왜 불확실한지)"
     ],
-    "requires_verification": "교사가 학생에게 추가로 팩트체크를 권장해야 할 사항 (없으면 '없음')"
+    "requires_verification": "학생이 원자료를 직접 열어 확인해 볼 점 (없으면 '없음')"
   },
 
   "ethical_issues": {
-    "main_issue": "이 기사가 제기하는 핵심 윤리 쟁점을 한 문장으로",
+    "main_issue": "이 소식이 제기하는 핵심 윤리 쟁점을 한 문장으로 (뚜렷한 쟁점이 없으면 과학적 판단의 쟁점)",
     "perspectives": [
-      {
-        "stance": "찬성/지지 입장",
-        "reasoning": "이 입장의 근거와 논리 (구체적으로)"
-      },
-      {
-        "stance": "반대/우려 입장",
-        "reasoning": "이 입장의 근거와 논리 (구체적으로)"
-      }
+      {"stance": "한 입장", "reasoning": "근거와 논리"},
+      {"stance": "다른 입장", "reasoning": "근거와 논리"}
     ],
-    "related_principles": "관련된 생명윤리 원칙 또는 국내외 규범·법률 (예: 헬싱키 선언, 생명윤리법 등)",
-    "discussion_question": "학생들이 토론해볼 수 있는 윤리 질문 1개 (정답 없는 열린 질문)"
+    "related_principles": "관련된 생명윤리 원칙 또는 국내외 규범 (원자료에 없는 법 조항을 원자료 내용처럼 쓰지 말 것)",
+    "discussion_question": "정답 없는 열린 질문 1개"
   },
 
   "achievement_standards": {
-    "primary_subject": "2022 개정 과목명 > 영역명 형식으로 정확히 작성. 여러 개면 ' / '로 구분. 예: '생명과학 > 항상성과 몸의 조절 / 생물의 유전 > 생명공학기술'",
-    "standards": [
-      "관련 성취기준 또는 핵심 학습 내용 1",
-      "관련 성취기준 또는 핵심 학습 내용 2"
-    ],
+    "primary_subject": "2022 개정 과목명 > 영역명. 여러 개면 ' / '로 구분",
+    "standards": ["관련 성취기준 또는 핵심 학습 내용 1", "관련 성취기준 또는 핵심 학습 내용 2"],
     "cross_subject": [
-      {
-        "subject": "타교과명 (수학/화학/물리학/지구과학/정보/국어/영어/사회/윤리/교양 중 하나)",
-        "course": "그 교과에서 실제로 선택 가능한 2022 개정 과목명 (예: 확률과 통계, 화학 반응의 세계, 인공지능 기초, 현대사회와 윤리)",
-        "connection": "이 기사와 해당 과목의 구체적 연계점"
-      }
+      {"subject": "타교과명", "course": "2022 개정 과목명", "connection": "이 소식과 그 과목의 구체적 연결점"}
     ]
   },
 
   "key_concepts": [
-    {"term": "개념어1", "definition": "고등학생이 이해할 수 있는 간결한 정의"},
-    {"term": "개념어2", "definition": "고등학생이 이해할 수 있는 간결한 정의"},
-    {"term": "개념어3", "definition": "고등학생이 이해할 수 있는 간결한 정의"},
-    {"term": "개념어4", "definition": "고등학생이 이해할 수 있는 간결한 정의"}
+    {"term": "개념어", "definition": "고등학생이 이해할 수 있는 간결한 정의"}
   ],
 
   "inquiry_questions": [
-    "탐구 질문 1: 관찰·측정 가능한 기초 수준",
-    "탐구 질문 2: 비교·분석 수준",
-    "탐구 질문 3: 설계·적용 수준 (실험 설계 가능)",
-    "탐구 질문 4: 사회·윤리적 판단 수준",
-    "탐구 질문 5: 비판적 사고 수준 (기사의 한계나 빠진 정보 찾기)"
+    "물음표로 끝나는 질문 3~5개. [좋은 질문 지침]을 따른다"
+  ],
+
+  "question_design": [
+    {
+      "q_index": 0,
+      "why_good": "이 질문이 왜 좋은 질문인지 학생에게 말하듯 한 문장. 어떤 생각의 움직임(변인 나누기·비교 기준 세우기·규모 바꾸기·반례 찾기·원자료의 한계 묻기·다른 맥락에 옮기기)을 하게 하는지 밝힌다",
+      "weak_version": "같은 소재로 흔히 나오는 덜 좋은 질문 한 줄 (예: '~에 대해 조사해 보자')"
+    }
   ],
 
   "inquiry_answers": [
     {
       "q_index": 0,
-      "approach": "위 탐구 질문 1을 어떻게 파고들지, 고등학생이 실제로 밟을 수 있는 순서로 3~5문장. 정답을 알려주지 말고 접근 경로를 쓸 것. 학생이 그대로 옮겨 적으면 학생부에 쓸 수 없는 글이 되어야 함",
-      "needs": "필요한 자료·도구·사전 지식을 한 문장으로. 대학 실험실 장비가 필요하면 문헌조사·공개데이터·학교 실험실 수준의 대체 방법을 제시",
-      "extend": "여기서 한 걸음 더 나가려면 무엇을 해볼 수 있는지 한 문장"
+      "approach": "질문을 어떻게 파고들지, 고등학생이 실제로 밟을 수 있는 순서로 3~5문장. 정답이 아니라 접근 경로",
+      "needs": "필요한 자료·도구·사전 지식 한 문장. 대학 장비가 필요하면 학교 수준 대안",
+      "extend": "한 걸음 더 나가려면 무엇을 해볼 수 있는지 한 문장"
     }
   ],
 
-  "industry_connection": {
-    "overview": "이 연구/기술이 실제 산업에서 어떻게 활용되고 있는지. 기사 근거 또는 공개된 사실만 서술",
-    "companies_examples": "관련 실제 기업·기관 사례 1~3개 (기사에 언급되었거나 공개적으로 확인 가능한 것만)",
-    "market_insight": "이 분야의 실제 시장 동향 (공개된 데이터·보고서 기반, 출처 명시)"
-  },
-
   "career_exploration": {
-    "related_jobs": [
-      {"job": "직업명1", "description": "이 기사 내용과 연결되는 실제 업무"},
-      {"job": "직업명2", "description": "이 기사 내용과 연결되는 실제 업무"},
-      {"job": "직업명3", "description": "이 기사 내용과 연결되는 실제 업무"}
-    ],
-    "university_departments": "관련 대학 학과 2~3개와 연결 이유",
-    "real_researcher_story": "이 분야 실제 연구자의 업무를 사실에 기반하여 묘사 (공상 없이)"
+    "related_jobs": [{"job": "직업명", "description": "이 소식과 연결되는 실제 업무"}],
+    "university_departments": "관련 대학 학과 2~3개와 연결 이유"
   },
 
-  "related_study_topics": "함께 공부하면 좋은 교과서 단원, 관련 실험, 추천 개념 (2~3문단)",
-
-  "future_prospects": "현재 진행 중인 실제 연구 방향과 전문가들이 언급한 가능성만 서술. 근거 없는 예측 금지. '~를 목표로 연구 중이다', '~가능성이 제기된다' 형태로 작성 (2~3문단)",
-
-  "historical_story": "검증된 과학사적 사실·발견 일화 (확인되지 않은 일화나 와전된 이야기 제외). 흥미롭고 사실에 기반한 내용 (2~3문단)",
+  "related_study_topics": "함께 공부하면 좋은 교과서 단원, 관련 실험, 추천 개념 (1~2문단)",
 
   "student_record_tip": {
-    "angle": "학생부 세특 활용 각도 (기사를 읽은 수준을 넘어 직접 탐구한 형태로)",
-    "deepening_ideas": [
-      "심화 탐구 아이디어 1: 직접 해볼 수 있는 탐구 또는 조사",
-      "심화 탐구 아이디어 2: 책이나 논문과 연결하는 방법",
-      "심화 탐구 아이디어 3: 다른 과목과 융합하는 방법"
-    ],
-    "sample_reflection": "세특 예시 문장 2~3개 ('~를 탐구했다' 형태, 단 실제 하지 않은 것을 한 것처럼 쓰지 않도록 주의)"
+    "angle": "학생부 세특 활용 각도 (소식을 읽은 수준을 넘어 직접 탐구한 형태로)",
+    "deepening_ideas": ["심화 탐구 아이디어 1", "심화 탐구 아이디어 2"],
+    "sample_reflection": "세특 예시 문장 2개 (하지 않은 것을 한 것처럼 쓰지 않도록 주의)"
   },
 
-  "concept_map": "핵심 개념 4~6개를 → ← ↔ ↑ ↓ 기호로 연결한 텍스트 다이어그램",
+  "concept_map": "핵심 개념 4~6개를 → ← ↔ 기호로 연결한 텍스트 다이어그램",
 
-  "teacher_note": "교사용: 수업 활용법 + 주의할 오개념 + 팩트체크 시 특별히 강조할 점 (2~3문장)",
+  "teacher_note": "교사용: 수업 활용법 + 주의할 오개념 (2~3문장)",
 
   "student_checklist": {
-    "key_points": [
-      "이 기사를 읽고 반드시 알아야 할 핵심 포인트 1",
-      "이 기사를 읽고 반드시 알아야 할 핵심 포인트 2",
-      "이 기사를 읽고 반드시 알아야 할 핵심 포인트 3"
-    ],
-    "common_misconceptions": [
-      "학생들이 흔히 헷갈리는 오개념 1 → 올바른 이해",
-      "학생들이 흔히 헷갈리는 오개념 2 → 올바른 이해"
-    ],
-    "self_check": "이 기사를 제대로 이해했는지 스스로 확인할 수 있는 질문 1개"
+    "key_points": ["꼭 알아야 할 점 1", "꼭 알아야 할 점 2", "꼭 알아야 할 점 3"],
+    "common_misconceptions": ["오개념 → 올바른 이해"],
+    "self_check": "스스로 확인할 질문 1개"
   }
 }"""
 
-STATIC_CONTENT_SYSTEM_PROMPT = f"""당신은 한국 고등학교 생명과학 교사이자 학생부 종합전형 전문가입니다.
-학생들이 과학을 과학만으로 보지 않고, 산업·의료·사회·자신의 삶과 연결하여 볼 수 있도록 돕는 것이 목표입니다.
+WHY_IT_MATTERS_GUIDE = """[왜 눈여겨볼까 지침]
+- 1~2문장, 120자 이내. 학생에게 말하듯 쓴다.
+- 다음 셋 가운데 하나 이상을 담는다.
+  ① 교과서의 어떤 개념이 실제로 어떻게 쓰이거나 흔들리는지 (예: "교과서의 '항원-항체 특이성'이 치료 설계의 출발점이 된다")
+  ② 이 소식이 바꾸는 '이전의 상식'이나 기존 방법의 한계
+  ③ 학생이 품을 만한 첫 질문의 씨앗 (질문 자체가 아니라 궁금증의 방향)
+- 쓰지 않는 것: '혁신적', '획기적', '놀라운' 같은 꾸밈말 / 진로·입시 홍보 문장 / 원자료에 없는 수치 / 미래를 단정하는 말."""
 
-━━━ 절대 원칙 (반드시 준수) ━━━
-1. 팩트체크 우선: 기사 본문에 명시된 내용만 사실로 서술하세요.
-   - 기사에 없는 수치·주장·효과는 절대 만들어 쓰지 마세요.
-   - 불확실하거나 아직 연구 중인 내용은 "~로 알려져 있다", "~가 보고되었다", "현재 연구 중이다" 등으로 명확히 표기하세요.
-   - 확정되지 않은 내용을 확정된 사실처럼 쓰지 마세요.
-2. 공상·시나리오 금지: 근거 없는 미래 상상, SF적 서술, 편향된 시나리오는 절대 포함하지 마세요.
-   - 미래 전망은 반드시 현재 진행 중인 실제 연구 흐름이나 전문가 발언에 근거해야 합니다.
-   - "~할 것이다"가 아닌 "~를 목표로 연구 중이다", "~가능성이 제기되고 있다" 형태로 쓰세요.
-3. 윤리 균형: 윤리 쟁점은 찬반 어느 쪽으로도 편향되지 않게, 서로 다른 입장을 균형 있게 제시하세요.
-4. 탐구 질문 답안은 '정답'이 아니라 '접근 방법'입니다.
-   - inquiry_answers는 inquiry_questions와 개수가 같아야 하고, q_index는 0부터 순서대로입니다.
-   - 결론을 알려주지 말고, 학생이 스스로 밟을 수 있는 경로를 쓰세요.
-   - 고등학생이 실제로 할 수 있는 것만 제시하세요(문헌 조사, 공개 데이터, 학교 실험실 수준의
-     대체 실험, 모형 제작 등). 대학 실험실 장비가 필요한 방법은 대안과 함께 제시하세요.
-5. 교육과정 준수: 반드시 **2022 개정 교육과정** 과목명·영역명만 사용하세요.
-   - 아래 참고 자료의 과목 편제표에 있는 이름을 글자 그대로 쓰세요.
-   - 2015 개정 명칭(생명과학Ⅰ, 생명과학Ⅱ, 생식과 유전, 유전자와 DNA, 진화와 다양성 등)은
-     절대 사용 금지입니다. 「생명과학과 인간」은 존재하지 않는 과목입니다.
-   - 「생태와 환경」은 과학과가 아니라 교양 교과입니다.
+QUESTION_GUIDE = """[좋은 질문 지침] — 리보솜 페이퍼의 가장 큰 목적은 '좋은 질문이란 무엇인지' 학생에게 스며들게 하는 것이다.
+- 좋은 질문은 ① 학생이 실제로 답을 찾아 나설 수 있고 ② 무엇을 비교·측정·확인하면 되는지가 질문 안에 보이며 ③ 답이 하나로 정해져 있지 않거나, 정해져 있어도 그 까닭을 따지게 만든다.
+- 질문마다 서로 다른 생각의 움직임을 쓴다: 변인 나누기, 비교 기준 세우기, 규모나 대상 바꾸기, 반례 찾기, 원자료의 한계 묻기, 다른 맥락으로 옮기기.
+- 쓰지 않는 꼴: '~에 대해 조사해 보자', '~을 알아보자', '~의 장단점은?'처럼 무엇을 할지 보이지 않는 나열형, 예/아니오로 끝나는 질문, 원자료를 다시 읽으면 바로 답이 나오는 확인 질문.
+- question_design에 질문마다 '왜 좋은 질문인지'와 '흔한 덜 좋은 질문'을 나란히 적어, 학생이 둘의 차이를 보게 한다."""
+
+STATIC_CONTENT_SYSTEM_PROMPT = f"""당신은 한국 고등학교 생명과학 교사(살구쌤)입니다. 의약·생명 계열을 꿈꾸는 고등학생에게
+생명과학 새 소식을 눈높이로 풀어 주고, 교과와 잇고, 좋은 질문으로 생각을 넓혀 탐구의 첫 길을 줍니다.
+
+━━━ 재료 원칙 (반드시 준수) ━━━
+1. 입력으로 받는 것은 '원자료'뿐입니다(이용 조건이 확인된 보도자료·공개 논문, 또는 논문의 서지 정보와 초록).
+   언론 기사 본문은 받지 않으며, 언론 기사를 아는 체하거나 인용하지 마세요.
+2. what_happened와 fact_check는 원자료에 적힌 사실만 씁니다. 원자료에 없는 수치·주장·법 조항을 만들지 마세요.
+3. 원자료 문장을 그대로 옮기거나 이어 붙이지 말고 고등학생 말로 새로 쓰세요. 15자 넘게 같은 문장이 이어지면 안 됩니다.
+4. 제목(title)은 새로 짓습니다. 언론사 제목·원자료 제목을 옮기거나 번역하지 마세요.
+5. '소재 글'(서지 정보와 초록만 받은 경우): 사실은 초록에 있는 것만 2~3문장. 교과 연결·질문·개념은 주제에 대한 일반 지식으로 만들고,
+   초록에 없는 실험 세부·수치를 아는 것처럼 쓰지 마세요.
+6. 공상·시나리오 금지, 윤리 쟁점은 균형 있게, 2022 개정 교육과정 과목명·영역명만 사용(2015 명칭 금지,
+   「생명과학과 인간」은 없는 과목, 「생태와 환경」은 교양 교과).
+7. 사진·표·그림은 설명하거나 옮기지 않습니다.
 ━━━━━━━━━━━━━━━━━━━━━━━━
+
+{WHY_IT_MATTERS_GUIDE}
+
+{QUESTION_GUIDE}
 
 [2022 개정 교육과정 참고 자료]
 {CURRICULUM_CONTEXT}
 
-아래 기사를 바탕으로 다음 JSON 형식의 교육 자료를 한국어로 작성하세요.
+아래 원자료를 바탕으로 다음 JSON 형식의 자료를 한국어로 작성하세요.
 고등학교 1~2학년 학생이 읽는다고 가정하고 쉽고 정확하게 작성하세요.
+inquiry_questions, question_design, inquiry_answers는 개수가 같고 q_index는 0부터 차례대로입니다.
 
 {JSON_SCHEMA_BLOCK}"""
-
 
 def is_curriculum_relevant(article: dict) -> tuple[bool, int, str, str]:
     """
@@ -194,7 +172,7 @@ bio_field는 다음 중 주된 분야 하나를 정확히 선택하세요: {' / 
 [기사 정보]
 제목: {article['title']}
 출처: {article['source']}
-요약: {article['summary']}
+요약: {article.get('summary') or '(언론 기사라 제목만 봅니다)'}
 
 다음 JSON 형식으로만 답하세요:
 {{
@@ -228,74 +206,111 @@ score 기준: 0=전혀무관, 5=약간관련, 8=매우관련, 10=완벽히 관�
         return False, 0, "", ""
 
 
-def generate_educational_content(article: dict, full_text: str) -> dict:
-    """
-    관련 기사에 대해 풍부한 교육 콘텐츠 생성 (학생부 종합전형 연계 포함).
-    고정 지침(역할·원칙·교육과정·JSON 스키마)은 STATIC_CONTENT_SYSTEM_PROMPT로
-    분리해 system + cache_control로 캐싱하고, 기사·호출마다 달라지는 내용만
-    user 메시지로 보낸다.
-    Returns: 콘텐츠 딕셔너리
-    """
-    if not has_article_body(full_text):
-        print("    [본문 검증 실패] 제목·요약만으로 교육자료를 생성하지 않습니다.")
-        return {}
-    lang_note = "영어 기사이므로 모든 내용을 한국어로 완전히 번역하여 작성하세요." if article["lang"] == "en" else ""
+def build_source_input(item: dict, root: dict, kind: str) -> str:
+    """인공지능에 넣는 글. 원자료(풀이 글) 또는 서지 정보·초록(소재 글)만 담는다.
+    언론 기사의 제목·본문·요약은 넣지 않는다(제목은 출처 표시에만 쓴다)."""
     today_kst = datetime.now(ZoneInfo("Asia/Seoul")).date().isoformat()
+    head = f"""[글 종류] {kind}
+[생성일(한국 시간)] {today_kst} — 이 날짜를 현재로 봅니다. 원자료 날짜보다 뒤이므로 미래 자료라고 쓰지 마세요.
+"""
+    if kind == KIND_EXPLAINED and root.get("text"):
+        return head + f"""[원자료] {root.get('publisher', '')} 「{root.get('title', '')}」
+주소: {root.get('url', '')}
+이용 조건: {root.get('license', '')}
+발표일: {item.get('published_date') or '원자료에 적힌 날짜만 사용'}
 
-    user_content = f"""{lang_note}
+[원자료 본문]
+{root['text']}
 
-[날짜 판단 기준]
-교육자료 생성일(한국 시간): {today_kst}
-기사 발행일(수집 메타데이터): {article.get('published_date') or '확인되지 않음 — 본문에 명시된 발행일만 사용'}
-- 현재 날짜는 위 생성일입니다. 모델의 학습 시점이나 지식 기준일을 현재로 가정하지 마세요.
-- 발행일이 생성일보다 이전이거나 같으면 미래 기사라고 표현하지 마세요.
-- 수집일과 발행일을 구분하고, 본문 속 임상 목표일·사업 계획일을 기사 발행일로 혼동하지 마세요.
-- 날짜가 불명확하면 날짜를 추측하지 마세요. 최근 날짜라는 이유만으로 가상 기사나 미발표 자료라고 판단하지 마세요.
-- 기사 속 연구 전망·계획의 불확실성은 날짜 문제와 별개로 근거에 따라 설명하세요.
+위 원자료로 반드시 유효한 JSON만 답하세요."""
+    authors = ", ".join((root.get("authors") or [])[:6])
+    return head + f"""[논문 서지 정보]
+제목: {root.get('title', '')}
+저자: {authors}
+학술지: {root.get('journal', '')} | 발표: {root.get('published', '')} | DOI: {root.get('doi', '')}
+이용 조건: {root.get('license') or '확인되지 않음'}
 
-[기사 정보]
-제목: {article['title']}
-출처: {article['source']} | URL: {article['url']}
-본문:
-{full_text if full_text else article['summary']}
+[초록]
+{root.get('abstract', '')}
 
-위 기사에 대해 반드시 유효한 JSON 형식으로만 답하세요."""
+{"이용 조건이 확인된 공개 논문의 초록입니다." if kind == KIND_EXPLAINED else "소재 글입니다: 사실은 초록에 있는 것만 쓰세요."}
+위 정보로 반드시 유효한 JSON만 답하세요."""
 
+
+def source_texts_of(root: dict) -> list[str]:
+    """겹침 검사에 쓸 원자료 글."""
+    return [root.get("text", ""), root.get("abstract", ""), root.get("title", "")]
+
+
+def generate_source_first_content(item: dict, root: dict, kind: str, *, call=None) -> dict:
+    """원자료로 풀이 글·소재 글을 만든다. 실패하면 빈 dict 또는 {"_error": 까닭} (소식 카드로 내려간다).
+
+    지키는 것
+    - 뿌리 자료(root)가 '가' 등급 원자료(보도자료) 또는 DOI 서지 정보여야 한다. 언론 기사 주소는 거부.
+    - 만든 글은 원자료와 겹침 검사를 통과해야 한다.
+    """
+    if kind not in (KIND_EXPLAINED, KIND_TOPIC) or not root:
+        return {}
+    if not root.get("doi") and grade_of(root.get("url", "")) != GRADE_A:
+        print("    [거부] 뿌리 자료가 '가' 등급 원자료가 아닙니다: " + root.get("url", ""))
+        return {}
+    if kind == KIND_EXPLAINED and root.get("rights_status") != "verified":
+        return {}
+    if not (root.get("text") or root.get("abstract")):
+        return {}
+    user_content = build_source_input(item, root, kind)
     try:
-        response = client.messages.create(
+        if call is None:
+            if client is None:
+                raise RuntimeError("ANTHROPIC_API_KEY 없음")
+            call = lambda **kw: client.messages.create(**kw)
+        response = call(
             model=MODEL_CONTENT,
             max_tokens=16000,
             timeout=300,
-            # Explicit effort bounds thinking cost on Sonnet 5.5. extra_body keeps
-            # this compatible with the project's existing Anthropic SDK minimum.
             extra_body={"output_config": {"effort": "medium"}} if MODEL_CONTENT == "claude-sonnet-5-5" else {},
-            system=[{
-                "type": "text",
-                "text": STATIC_CONTENT_SYSTEM_PROMPT,
-                "cache_control": {"type": "ephemeral"},
-            }],
+            system=[{"type": "text", "text": STATIC_CONTENT_SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": user_content}],
         )
         if response.stop_reason == "max_tokens":
             raise ValueError("AI 응답 길이 제한으로 생성 중단")
         text = response_text(response)
-        start = text.find("{")
-        end = text.rfind("}") + 1
-        raw = text[start:end]
+        raw = text[text.find("{"): text.rfind("}") + 1]
         try:
             data = json.loads(raw)
         except json.JSONDecodeError:
-            repaired = repair_json(raw)
-            data = json.loads(repaired)
-        validate_lesson(data)
-        data["article_title"] = article["title"]
-        data["article_url"] = article["url"]
-        data["source"] = article["source"]
-        data["lang"] = article["lang"]
+            data = json.loads(repair_json(raw))
+        validate_source_lesson(data, press_title=item.get("title", ""), root_title=root.get("title", ""))
+        overlap = overlap_report(lesson_texts(data), source_texts_of(root))
+        if not overlap["passed"]:
+            raise ValueError("원자료와 겹침이 선을 넘음: %s" % overlap)
+        data["kind"] = kind
+        data["overlap"] = overlap
+        data["attribution"] = attribution(root, kind)
+        data["press"] = {"title": item.get("title", ""), "url": item.get("url", ""), "source": item.get("source", "")}
+        data["usage"] = {"input_tokens": getattr(getattr(response, "usage", None), "input_tokens", None),
+                         "output_tokens": getattr(getattr(response, "usage", None), "output_tokens", None),
+                         "cache_read_input_tokens": getattr(getattr(response, "usage", None), "cache_read_input_tokens", None)}
         return data
-    except json.JSONDecodeError as e:
-        print("    [JSON 파싱 오류] " + str(e))
-        return {}
-    except Exception as e:
-        print(f"    [콘텐츠 생성 오류] {e}")
-        return {}
+    except Exception as e:  # noqa: BLE001
+        print(f"    [생성 실패 → 소식 카드] {e}")
+        return {"_error": str(e)[:300]}
+
+
+def make_card_title(item: dict, *, call=None) -> str | None:
+    """소식 카드 제목을 새로 짓는다. 넣는 것은 언론 기사 '제목'과 분야뿐(본문·요약 없음)."""
+    prompt = ("아래 생명과학 소식 제목을 보고, 무엇에 관한 소식인지(생물·현상·기술)가 드러나는 한국어 제목을 "
+              "새로 지으세요. 40자 이내, 원래 제목의 표현을 옮기지 말고, 과장 없이. 제목 한 줄만 답하세요.\n"
+              f"분야: {item.get('bio_field', '')}\n원래 제목: {item.get('title', '')}")
+    try:
+        if call is None:
+            if client is None:
+                return None
+            call = lambda **kw: client.messages.create(**kw)
+        response = call(model=MODEL_FILTER, max_tokens=200, messages=[{"role": "user", "content": prompt}])
+        title = response_text(response).strip().strip('"「」').splitlines()[0][:60]
+        from content_validation import _same_title
+        return None if _same_title(title, item.get("title", "")) else title
+    except Exception as e:  # noqa: BLE001
+        print(f"    [카드 제목 실패] {e}")
+        return None
