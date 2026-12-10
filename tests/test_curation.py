@@ -119,14 +119,18 @@ class CurationTests(unittest.TestCase):
             with self.assertRaises(json.JSONDecodeError):
                 load_archive_counts(root)
 
-    def test_failed_generation_becomes_card_and_is_not_counted(self):
+    def test_failed_generation_is_dropped_not_published(self):
+        """뿌리가 없어 글이 안 되면 소식 카드로 내보내지 않고 버린다 (Founder 결정 2026-12-11)."""
         articles = [candidate('bad', EVOLUTION, 7)] + [candidate(str(i), f, 7) for i, f in enumerate(BIO_FIELDS[:6])]
         saved, published, attempts, reports = self.run_pipeline(articles, lambda a: {} if a['url'] == 'bad' else {'bio_field': a['bio_field']})
         self.assertIn('bad', attempts)
-        self.assertEqual(len(published), 5)
-        self.assertEqual([p['kind'] for p in published if p['bio_field'] == EVOLUTION], ['소식 카드'])
-        self.assertEqual(reports[0]['counts_after'][EVOLUTION], 2)  # 카드는 분야 누적에 세지 않는다
-        self.assertIn('bad', saved[0])
+        self.assertNotIn('소식 카드', [p['kind'] for p in published])
+        self.assertEqual([p for p in published if p['bio_field'] == EVOLUTION], [])
+        self.assertEqual(len(published), 4)                       # 5편 고르고 1편은 버려짐
+        self.assertEqual(reports[0]['counts_after'][EVOLUTION], 2)  # 버린 글은 분야 누적에 세지 않는다
+        self.assertEqual([d['press_title'] for d in reports[0]['dropped_no_root']],
+                         [a['title'] for a in articles if a['url'] == 'bad'])
+        self.assertIn('bad', saved[0])                            # 다시 보지 않게 기록은 남긴다
 
     def test_base_five_and_must_catch_up_to_eight(self):
         articles = [candidate('e'+str(i), EVOLUTION, 7) for i in range(8)] + [candidate('c'+str(i), CANCER, 10) for i in range(8)]

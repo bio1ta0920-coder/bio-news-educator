@@ -106,14 +106,19 @@ def main():
     print(f"\n=== 고른 소식 {len(picks)}건 (기본 {args.limit}, 최대 {sf.DAILY_MAX}) ===")
 
     # ── 4단계: 뿌리 찾기 → 이용 조건 → 글 종류 → 생성 또는 소식 카드 ──
-    published, decisions = [], []
+    published, decisions, dropped = [], [], []
     for i, item in enumerate(picks, 1):
         print(f"  [{i}] {item['bio_field']} | {item['title'][:55]}")
         located = locate(item)
         print(f"    → {located['kind']} ({located['kind_reason']})")
         content = process_item(item, located)
         content.setdefault("published_date", item.get("published_date"))
-        published.append(content)
+        if content.get("kind") == sf.KIND_CARD and not sf.PUBLISH_CARDS:
+            print("    → 글로 내보내지 않음 (뿌리 없음)")
+            dropped.append({"url": item["url"], "press_title": item["title"],
+                            "reason": located["kind_reason"]})
+        else:
+            published.append(content)
         decisions.append({"url": item["url"], "press_title": item["title"], "field": item["bio_field"],
                           "selected_because": item.get("selected_because"), "must_catch": item.get("must_catch", ""),
                           "kind": content.get("kind"), "root": (located["root"] or {}).get("landing_url") or (located["root"] or {}).get("url"),
@@ -139,6 +144,7 @@ def main():
         (directory / f"{date_str}.json").write_text(json.dumps({
             "date": date_str, "policy": "source-first-v1 (기본 %d, 최대 %d, 분야 고르게)" % (args.limit, sf.DAILY_MAX),
             "eligible_candidates": len(relevant_articles), "published_count": len(published),
+            "dropped_no_root": dropped,
             "kinds": {k: sum(c.get("kind") == k for c in published) for k in (sf.KIND_EXPLAINED, sf.KIND_TOPIC, sf.KIND_CARD)},
             "counts_before": counts_before, "counts_after": dict(counts), "selected": decisions,
         }, ensure_ascii=False, indent=2), encoding="utf-8")

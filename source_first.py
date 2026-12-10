@@ -30,6 +30,11 @@ KIND_EXPLAINED = "풀이 글"
 KIND_TOPIC = "소재 글"
 KIND_CARD = "소식 카드"
 
+# 뿌리를 못 찾은 소식은 글로 내보내지 않는다 (Founder 결정 2026-12-11).
+# 제목과 링크만 남은 글은 읽을 것이 없어 아카이브를 묽게 만든다.
+# 갈래 판정(decide_kind)은 그대로 두어 "왜 못 썼는지"는 기록에 남긴다.
+PUBLISH_CARDS = False
+
 USER_AGENT = "Salgu-Education/1.0 (+source-first)"
 REWRITE_NOTICE = "원자료를 한국어로 풀어 쓴 글입니다. 질문과 교과 연결은 살구쌤이 따로 덧붙였습니다."
 

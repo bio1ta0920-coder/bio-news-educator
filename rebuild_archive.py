@@ -120,8 +120,11 @@ def write_roots_table() -> None:
 def cmd_sample(n: int = 20) -> None:
     """종류별로 고르게, 그 안에서 분야·출처가 겹치지 않게."""
     recs = load_roots()
-    by_kind = {k: [r for r in recs if r["kind"] == k] for k in (sf.KIND_EXPLAINED, sf.KIND_TOPIC, sf.KIND_CARD)}
-    quota = {sf.KIND_EXPLAINED: 8, sf.KIND_TOPIC: 8, sf.KIND_CARD: 4}
+    kinds = (sf.KIND_EXPLAINED, sf.KIND_TOPIC) if not sf.PUBLISH_CARDS \
+        else (sf.KIND_EXPLAINED, sf.KIND_TOPIC, sf.KIND_CARD)
+    by_kind = {k: [r for r in recs if r["kind"] == k] for k in kinds}
+    quota = ({sf.KIND_EXPLAINED: n // 2, sf.KIND_TOPIC: n - n // 2} if not sf.PUBLISH_CARDS
+             else {sf.KIND_EXPLAINED: 8, sf.KIND_TOPIC: 8, sf.KIND_CARD: 4})
     picked, fields, sources, months = [], Counter(), Counter(), Counter()
     for kind, q in quota.items():
         pool = sorted(by_kind[kind], key=lambda r: r["id"])
@@ -150,6 +153,10 @@ def cmd_generate(ids_arg: str, workers: int) -> None:
     recs = {r["id"]: r for r in load_roots()}
     rows = {r["id"]: r for r in archive_rows()}
     ids = json.loads(SAMPLE.read_text()) if ids_arg == "sample" else list(recs) if ids_arg == "all" else ids_arg.split(",")
+    if not sf.PUBLISH_CARDS:          # 뿌리 없는 소식은 글로 만들지 않는다
+        before = len(ids)
+        ids = [i for i in ids if (recs.get(i) or {}).get("kind") != sf.KIND_CARD]
+        print(f"뿌리 없는 소식 {before - len(ids)}편은 건너뜁니다 (글로 내보내지 않음)")
     GEN.mkdir(parents=True, exist_ok=True)
 
     def work(i):
@@ -214,6 +221,8 @@ def cmd_finalize(ids_arg: str) -> None:
     recs = {r["id"]: r for r in load_roots()}
     rows = {r["id"]: r for r in archive_rows()}
     ids = json.loads(SAMPLE.read_text()) if ids_arg == "sample" else ids_arg.split(",")
+    if not sf.PUBLISH_CARDS:
+        ids = [i for i in ids if (recs.get(i) or {}).get("kind") != sf.KIND_CARD]
     ok, bad = [], []
     for i in ids:
         draft_path = GEN / f"{i}.draft.json"

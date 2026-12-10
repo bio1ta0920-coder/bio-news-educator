@@ -30,7 +30,8 @@ RSS_FEEDS = [
     {"url": "https://www.hani.co.kr/rss/science/", "lang": "ko", "name": "한겨레과학"},
 
     # 국내 생명공학 전문 (RSS)
-    {"url": "https://www.bioin.or.kr/rss/rssTrend.xml", "lang": "ko", "name": "BioIN-동향"},
+    # BioIN-동향: 산업 동향 보고서라 원자료(논문·보도자료)가 없다. 944편 시험에서 73편 중 1편만 글이 됐다.
+    # (Founder 결정 2026-12-11로 뺌)
     {"url": "https://www.bioin.or.kr/rss/rssKnow.xml", "lang": "ko", "name": "BioIN-지식"},
     {"url": "https://www.bioin.or.kr/rss/rssNews.xml", "lang": "ko", "name": "BioIN-뉴스"},
     {"url": "https://www.ibric.org/bric/rss/bio-news.do", "lang": "ko", "name": "BRIC-뉴스"},
@@ -51,16 +52,9 @@ RSS_FEEDS = [
 
 # ── RSS 없는 사이트 직접 스크래핑 설정 ──────────────────────────────────────
 # list_url: 기사 목록 페이지, article_url_pattern: 개별 기사 URL 패턴
+# 바이오스펙테이터는 뺐다 (Founder 결정 2026-12-11): 기업 계약·투자 소식이라 원자료가 없다.
+# 944편 시험에서 81편 가운데 글이 된 것은 1편뿐이었다.
 URL_SCRAPERS = [
-    {
-        "name": "바이오스펙테이터",
-        "lang": "ko",
-        "list_url": "https://www.biospectator.com/section/section_list?MID=10000",
-        "base_url": "https://www.biospectator.com",
-        "article_link_pattern": "/news/view/",
-        "paid_marker": "유료",       # 유료 기사 건너뜀
-        "type": "biospectator",
-    },
     {
         "name": "한국바이오협회",
         "lang": "ko",
