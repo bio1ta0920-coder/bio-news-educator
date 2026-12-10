@@ -9,8 +9,10 @@ GOOGLE_SERVICE_ACCOUNT_JSON = os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON")
 GOOGLE_DRIVE_FOLDER_ID = os.getenv("GOOGLE_DRIVE_FOLDER_ID")
 
 # ── 모델 설정 ────────────────────────────────────────────────────────────────
-MODEL_FILTER = "claude-haiku-4-5-20251001"   # 관련성 필터링 (빠르고 저렴)
-MODEL_CONTENT = os.getenv("BIO_CONTENT_MODEL", "claude-sonnet-5-5")           # 교육 콘텐츠 생성 (고품질)
+# 2026-12-10 Founder 결정: 고르기는 소넷, 쓰기는 오푸스, 노력 단계는 둘 다 높음
+MODEL_FILTER = os.getenv("BIO_FILTER_MODEL", "claude-sonnet-5-5")   # 고르기(관련성·분야)
+MODEL_CONTENT = os.getenv("BIO_CONTENT_MODEL", "claude-opus-5-5")   # 쓰기(풀이 글·소재 글)
+MODEL_EFFORT = os.getenv("BIO_MODEL_EFFORT", "high")   # output_config.effort — 두 호출 모두
 
 # ── 스크래핑 설정 ────────────────────────────────────────────────────────────
 MAX_ARTICLES_TO_FETCH = 80    # RSS에서 수집할 최대 기사 수

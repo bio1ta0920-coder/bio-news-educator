@@ -10,7 +10,10 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 import anthropic
 from json_repair import repair_json
-from config import ANTHROPIC_API_KEY, MODEL_FILTER, MODEL_CONTENT, RELEVANCE_THRESHOLD
+from config import ANTHROPIC_API_KEY, MODEL_FILTER, MODEL_CONTENT, MODEL_EFFORT, RELEVANCE_THRESHOLD
+
+# 노력 단계는 output_config.effort (claude-api 문서: Opus 5.5 기본 medium, Sonnet 5.5 기본 high → 명시)
+EFFORT_BODY = {"output_config": {"effort": MODEL_EFFORT}}
 from curriculum_standards import CURRICULUM_CONTEXT
 
 # 키가 없으면 None: 고르기·뿌리 찾기·소식 카드는 키 없이도 돈다.
@@ -191,7 +194,8 @@ score 기준: 0=전혀무관, 5=약간관련, 8=매우관련, 10=완벽히 관�
     try:
         response = client.messages.create(
             model=MODEL_FILTER,
-            max_tokens=600,
+            max_tokens=8000,  # 생각(thinking)이 켜진 모델이라 넉넉히
+            extra_body=EFFORT_BODY,
             messages=[{"role": "user", "content": prompt}],
         )
         if response.stop_reason == "max_tokens":
@@ -268,7 +272,7 @@ def generate_source_first_content(item: dict, root: dict, kind: str, *, call=Non
             model=MODEL_CONTENT,
             max_tokens=16000,
             timeout=300,
-            extra_body={"output_config": {"effort": "medium"}} if MODEL_CONTENT == "claude-sonnet-5-5" else {},
+            extra_body=EFFORT_BODY,
             system=[{"type": "text", "text": STATIC_CONTENT_SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": user_content}],
         )
@@ -307,7 +311,7 @@ def make_card_title(item: dict, *, call=None) -> str | None:
             if client is None:
                 return None
             call = lambda **kw: client.messages.create(**kw)
-        response = call(model=MODEL_FILTER, max_tokens=200, messages=[{"role": "user", "content": prompt}])
+        response = call(model=MODEL_FILTER, max_tokens=4000, extra_body=EFFORT_BODY, messages=[{"role": "user", "content": prompt}])
         title = response_text(response).strip().strip('"「」').splitlines()[0][:60]
         from content_validation import _same_title
         return None if _same_title(title, item.get("title", "")) else title

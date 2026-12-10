@@ -160,11 +160,50 @@ class TwoCases(unittest.TestCase):
             return FakeResp(url, status=403)
         with mock.patch.object(sf.requests, "get", side_effect=get):
             root = sf.check_paper(DOI)
-        self.assertEqual(root["rights_status"], "not_allowed")
+        self.assertEqual(root["rights_status"], "not_allowed")  # 등록처에도 조건이 없을 때
         self.assertIn("논문 쪽 접속 실패: HTTP 403", root["evidence"])
         self.assertEqual(sf.decide_kind(root)[0], sf.KIND_TOPIC)  # 초록이 있으므로 소재 글
         root["abstract"] = ""
         self.assertEqual(sf.decide_kind(root)[0], sf.KIND_CARD)
+
+    def test_registry_cc_by_passes_when_page_blocked(self):
+        """Founder 결정 (a): 쪽이 막혀도 Crossref에 CC BY만 적혀 있으면 통과, 근거에 조건 주소를 남긴다."""
+        def get(url, **kw):
+            if "crossref" in url:
+                return FakeResp(url, js=CROSSREF)
+            if "europepmc" in url:
+                return FakeResp(url, js={"resultList": {"result": []}})
+            return FakeResp(url, status=403)
+        with mock.patch.object(sf.requests, "get", side_effect=get):
+            root = sf.check_paper(DOI)
+        self.assertEqual(root["rights_status"], "verified")
+        self.assertIn("creativecommons.org/licenses/by/4.0", root["verified_by"])
+        nc = copy.deepcopy(CROSSREF)
+        nc["message"]["license"].append({"URL": "https://creativecommons.org/licenses/by-nc/4.0/"})
+        with mock.patch.object(sf.requests, "get", side_effect=lambda url, **kw: FakeResp(url, js=nc) if "crossref" in url else get(url)):
+            self.assertNotEqual(sf.check_paper(DOI)["rights_status"], "verified")
+
+    def test_europe_pmc_500_is_retried(self):
+        calls = []
+        def get(url, **kw):
+            if "europepmc" in url:
+                calls.append(url)
+                return FakeResp(url, status=500) if len(calls) == 1 else FakeResp(url, js=EPMC)
+            return fake_get(url)
+        with mock.patch.object(sf.requests, "get", side_effect=get), mock.patch.object(sf.time, "sleep"):
+            self.assertEqual(sf.europepmc_record(DOI)["license"], "cc by")
+        self.assertEqual(len(calls), 2)
+
+    def test_models_and_effort_follow_founder_decision(self):
+        import config
+        self.assertEqual(config.MODEL_FILTER, "claude-sonnet-5-5")
+        self.assertEqual(config.MODEL_CONTENT, "claude-opus-5-5")
+        self.assertEqual(processor.EFFORT_BODY, {"output_config": {"effort": "high"}})
+        seen = []
+        processor.generate_source_first_content({}, {"url": "https://www.korea.kr/x", "rights_status": "verified", "text": MOHW_TEXT, "title": "t"},
+                                                sf.KIND_EXPLAINED, call=lambda **kw: seen.append(kw) or valid_ai_response(EXAMPLE)(**kw))
+        self.assertEqual(seen[0]["model"], "claude-opus-5-5")
+        self.assertEqual(seen[0]["extra_body"], {"output_config": {"effort": "high"}})
 
     def test_europe_pmc_cc_by_open_copy_is_explained(self):
         with mock.patch.object(sf.requests, "get", side_effect=fake_get):

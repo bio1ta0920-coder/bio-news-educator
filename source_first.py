@@ -226,9 +226,20 @@ def crossref_record(doi: str) -> dict | None:
 
 
 def europepmc_record(doi: str) -> dict | None:
+    for attempt in range(3):  # Europe PMC가 가끔 500을 낸다(2026-12-10 실측) → 다시 시도
+        rec = _europepmc_once(doi)
+        if rec != "retry":
+            return rec
+        time.sleep(1.5 * (attempt + 1))
+    return None
+
+
+def _europepmc_once(doi: str):
     try:
         resp = _get("https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query="
                     + quote('DOI:"%s"' % doi), "registry")
+        if resp.status_code >= 500:
+            return "retry"
         if resp.status_code != 200:
             return None
         results = resp.json().get("resultList", {}).get("result", [])
@@ -317,6 +328,10 @@ def check_paper(doi: str, *, fetch_page: bool = True) -> dict:
                 verified_by = "논문 쪽 표시 (%s)" % page["url"]
         else:
             evidence.append("논문 쪽 접속 실패: " + page.get("detail", ""))
+    if not verified_by and allowed_registry and not any(
+            not license_allowed(u) and "creativecommons" in u for u in cr["licenses"]):
+        # Founder 결정(2026-12-10 (a)): 논문 쪽을 못 열어도 등록처에 CC BY·CC0만 적혀 있으면 통과.
+        verified_by = "Crossref 등록 조건 (%s)" % ", ".join(sorted(set(allowed_registry)))
     if verified_by:
         status = "verified"
     elif allowed_registry and not any(not license_allowed(u) and "creativecommons" in u for u in cr["licenses"]):
