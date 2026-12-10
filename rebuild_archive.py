@@ -210,6 +210,7 @@ def cmd_finalize(ids_arg: str) -> None:
     """API 없이 세션이 쓴 글을 자동 생성과 같은 규칙으로 검사한다(Founder 결정 2026-12-10 ⑩).
     검사: 새 양식 검사기, 새 제목, 원자료와 겹침. 통과하면 attribution·kind를 붙여 <번호>.json으로 쓴다."""
     from content_validation import validate_source_lesson
+    from tagging import attach_tags
     recs = {r["id"]: r for r in load_roots()}
     rows = {r["id"]: r for r in archive_rows()}
     ids = json.loads(SAMPLE.read_text()) if ids_arg == "sample" else ids_arg.split(",")
@@ -238,6 +239,7 @@ def cmd_finalize(ids_arg: str) -> None:
                     raise ValueError("겹침 검사 실패: %s" % ov)
                 content = dict(draft, kind=rec["kind"], overlap=ov, attribution=sf.attribution(root, rec["kind"]),
                                press={"title": item["title"], "url": item["url"], "source": item["source"]})
+                attach_tags(content)
             content.update({"id": i, "date": rec["date"], "bio_field": content.get("bio_field") or rec["bio_field"],
                             "written_by": "session (API 없이, 자동 생성과 같은 지침)"})
             (GEN / f"{i}.json").write_text(json.dumps(content, ensure_ascii=False, indent=2), encoding="utf-8")

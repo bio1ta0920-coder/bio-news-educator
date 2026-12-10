@@ -3,6 +3,7 @@ Claude API를 사용한 기사 필터링 및 교육 콘텐츠 생성 모듈
 """
 import json
 import re
+from tagging import attach_tags
 from content_validation import has_article_body, validate_source_lesson, response_text
 from source_first import (KIND_EXPLAINED, KIND_TOPIC, GRADE_A, grade_of, attribution,
                           lesson_texts, overlap_report)
@@ -110,8 +111,21 @@ JSON_SCHEMA_BLOCK = """{
     "key_points": ["꼭 알아야 할 점 1", "꼭 알아야 할 점 2", "꼭 알아야 할 점 3"],
     "common_misconceptions": ["오개념 → 올바른 이해"],
     "self_check": "스스로 확인할 질문 1개"
-  }
+  },
+
+  "concept_tags": ["학생의 개념 지도에서 글과 글을 잇는 꼬리표 4~8개. [꼬리표 지침]을 따른다"]
 }"""
+
+TAG_GUIDE = """[꼬리표 지침] — 화면에 보이지 않는 칸이다. 학생이 '좋아요'를 누른 글들을 개념으로 잇는 데 쓴다.
+- 이 글이 다루는 개념을 4~8개 적는다. 서로 다른 글이 같은 개념을 다루면 **글자가 똑같아야** 한 점으로 모인다.
+- 표기 규칙: 띄어쓰기·가운뎃점·쉼표·괄호 없이 붙여 쓴다(자가면역질환, 무작위대조시험). 영문 약어는 원래 대소문자 그대로(mRNA, CRISPR).
+  풀어 쓴 말과 영문을 함께 적지 않는다('크리스퍼(CRISPR)' ✕ → '크리스퍼' 또는 'CRISPR' 하나만).
+- **넓은 개념 1~2개를 꼭 섞는다**: 그 글에만 있는 좁은 말만 적으면 다른 글과 만나지 못해 학생 지도에 점이 흩어진다.
+  좁은 것(아바타셉트, Cas12a2)과 넓은 것(면역, 유전자발현, 단백질구조, 임상시험)을 함께 적는다.
+- 교과서에 나오는 가장 흔한 말을 고른다. 그 글에만 있는 새 말(연구팀이 붙인 이름, 물질 코드)은 한두 개까지만.
+- 이 소식에만 해당하는 사건(예: '2026년홍역유행')이 아니라, 다른 글과 다시 만날 수 있는 개념을 적는다.
+- `key_concepts`와 겹쳐도 좋다. 다만 꼬리표는 설명 없이 말만 적는다."""
+
 
 WHY_IT_MATTERS_GUIDE = """[왜 눈여겨볼까 지침]
 - 1~2문장, 120자 이내. 학생에게 말하듯 쓴다.
@@ -172,6 +186,8 @@ STATIC_CONTENT_SYSTEM_PROMPT = f"""당신은 한국 고등학교 생명과학 �
 {QUESTION_GUIDE}
 
 {CAREER_GUIDE}
+
+{TAG_GUIDE}
 
 [2022 개정 교육과정 참고 자료]
 {CURRICULUM_CONTEXT}
@@ -317,6 +333,7 @@ def generate_source_first_content(item: dict, root: dict, kind: str, *, call=Non
         overlap = overlap_report(lesson_texts(data), source_texts_of(root))
         if not overlap["passed"]:
             raise ValueError("원자료와 겹침이 선을 넘음: %s" % overlap)
+        attach_tags(data)
         data["kind"] = kind
         data["overlap"] = overlap
         data["attribution"] = attribution(root, kind)
