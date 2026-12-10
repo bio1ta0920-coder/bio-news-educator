@@ -183,6 +183,21 @@ class TwoCases(unittest.TestCase):
         with mock.patch.object(sf.requests, "get", side_effect=lambda url, **kw: FakeResp(url, js=nc) if "crossref" in url else get(url)):
             self.assertNotEqual(sf.check_paper(DOI)["rights_status"], "verified")
 
+    def test_registry_cc_by_for_manuscript_or_future_start_does_not_pass(self):
+        for lic in ({"URL": "http://creativecommons.org/licenses/by/4.0/", "content-version": "am"},
+                    {"URL": "http://creativecommons.org/licenses/by/4.0/", "content-version": "vor",
+                     "start": {"date-parts": [[2099, 1, 1]]}}):
+            cr = copy.deepcopy(CROSSREF)
+            cr["message"]["license"] = [lic, {"URL": "https://www.elsevier.com/tdm/userlicense/1.0/", "content-version": "tdm"}]
+            def get(url, **kw):
+                if "crossref" in url:
+                    return FakeResp(url, js=cr)
+                if "europepmc" in url:
+                    return FakeResp(url, js={"resultList": {"result": []}})
+                return FakeResp(url, status=403)
+            with mock.patch.object(sf.requests, "get", side_effect=get):
+                self.assertNotEqual(sf.check_paper(DOI)["rights_status"], "verified", lic)
+
     def test_europe_pmc_500_is_retried(self):
         calls = []
         def get(url, **kw):

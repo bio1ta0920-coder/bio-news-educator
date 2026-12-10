@@ -5,6 +5,8 @@
   python rebuild_archive.py generate --ids sample   # 3) 시험 20편 생성 (ANTHROPIC_API_KEY 필요)
   python rebuild_archive.py generate --ids all      # 4) 전체 생성 (Founder 확인 뒤)
   python rebuild_archive.py review             # 5) "왜 눈여겨볼까" 확인용 목록
+  python rebuild_archive.py finalize --ids a,b # 세션이 직접 쓴 초안(regenerated/<번호>.draft.json)을 검사해 완성본으로
+  python rebuild_archive.py view               # 살구쌤 확인용 sample_20.html (카드 → 펼친 모습, 옛 글 나란히)
 
 결과는 source_first_out/ 에 둔다. 원자료 글·초록 캐시는 source_first_out/cache/ (커밋하지 않음).
 언론 기사 쪽은 find_pointers()로 가리킴 정보(DOI·보도자료 주소)만 얻고, 본문은 저장하지도 인공지능에 넣지도 않는다.
@@ -65,7 +67,9 @@ def cmd_roots(workers: int, limit: int | None) -> None:
     done = set()
     if ROOTS.exists():
         done = {json.loads(l)["id"] for l in ROOTS.read_text(encoding="utf-8").splitlines() if l.strip()}
-    todo = [r for r in archive_rows() if r["id"] not in done][: limit or None]
+    import hashlib  # 날짜·출처가 고루 섞인 순서로 돌려, 앞부분만으로도 시험 20편을 고를 수 있게
+    todo = sorted((r for r in archive_rows() if r["id"] not in done),
+                  key=lambda r: hashlib.md5(r["id"].encode()).hexdigest())[: limit or None]
     print(f"뿌리 찾기: 남은 {len(todo)}편 (이미 {len(done)}편)")
     lock = Lock()
 
@@ -200,12 +204,108 @@ def cmd_review() -> None:
     print(f"확인 목록: {OUT / 'why_it_matters_review.md'} ({len(files)}편 중 카드 제외)")
 
 
+def cmd_finalize(ids_arg: str) -> None:
+    """API 없이 세션이 쓴 글을 자동 생성과 같은 규칙으로 검사한다(Founder 결정 2026-12-10 ⑩).
+    검사: 새 양식 검사기, 새 제목, 원자료와 겹침. 통과하면 attribution·kind를 붙여 <번호>.json으로 쓴다."""
+    from content_validation import validate_source_lesson
+    recs = {r["id"]: r for r in load_roots()}
+    rows = {r["id"]: r for r in archive_rows()}
+    ids = json.loads(SAMPLE.read_text()) if ids_arg == "sample" else ids_arg.split(",")
+    ok, bad = [], []
+    for i in ids:
+        draft_path = GEN / f"{i}.draft.json"
+        if not draft_path.exists():
+            continue
+        draft = json.loads(draft_path.read_text(encoding="utf-8"))
+        rec, item = recs[i], rows[i]
+        root = json.loads((CACHE / f"{i}.json").read_text()) if (CACHE / f"{i}.json").exists() else None
+        try:
+            if rec["kind"] == sf.KIND_CARD:
+                card = sf.card_record(item, root, rec["kind_reason"], draft["title"])
+                if draft.get("what_happened"):
+                    card["what_happened"] = draft["what_happened"]
+                from content_validation import _same_title
+                if _same_title(card["title"], item["title"]):
+                    raise ValueError("카드 제목을 새로 짓지 않았습니다")
+                content = card
+            else:
+                validate_source_lesson(draft, press_title=item["title"], root_title=(root or {}).get("title", ""))
+                ov = sf.overlap_report(sf.lesson_texts(draft), processor_src(root))
+                if not ov["passed"]:
+                    raise ValueError("겹침 검사 실패: %s" % ov)
+                content = dict(draft, kind=rec["kind"], overlap=ov, attribution=sf.attribution(root, rec["kind"]),
+                               press={"title": item["title"], "url": item["url"], "source": item["source"]})
+            content.update({"id": i, "date": rec["date"], "bio_field": content.get("bio_field") or rec["bio_field"],
+                            "written_by": "session (API 없이, 자동 생성과 같은 지침)"})
+            (GEN / f"{i}.json").write_text(json.dumps(content, ensure_ascii=False, indent=2), encoding="utf-8")
+            ok.append(i)
+        except Exception as e:  # noqa: BLE001
+            bad.append((i, str(e)[:300]))
+    print(json.dumps({"ok": ok, "failed": bad}, ensure_ascii=False, indent=1))
+
+
+def processor_src(root):
+    root = root or {}
+    return [root.get("text", ""), root.get("abstract", ""), root.get("title", "")]
+
+
+def cmd_view() -> None:
+    import html
+    E = html.escape
+    old = {}
+    for path in sorted(Path("docs/data").glob("????-??-??.json")):
+        for r in json.loads(path.read_text(encoding="utf-8")):
+            old[r["id"]] = r
+    ids = json.loads(SAMPLE.read_text()) if SAMPLE.exists() else []
+    parts = []
+    for i in ids:
+        p = GEN / f"{i}.json"
+        if not p.exists():
+            continue
+        c = json.loads(p.read_text(encoding="utf-8"))
+        o = old.get(i, {})
+        att = c.get("attribution") or {}
+        body = ""
+        if c.get("kind") != sf.KIND_CARD:
+            qs = "".join(f"<li><b>{E(q)}</b><br><span class=why>왜 좋은 질문? {E(d.get('why_good',''))}</span>"
+                         f"<br><span class=weak>흔한 덜 좋은 질문: {E(d.get('weak_version',''))}</span></li>"
+                         for q, d in zip(c.get("inquiry_questions", []), c.get("question_design", [])))
+            facts = "".join(f"<li>{E(x)}</li>" for x in (c.get("fact_check") or {}).get("verified_claims", []))
+            concepts = "".join(f"<li><b>{E(k.get('term',''))}</b> — {E(k.get('definition',''))}</li>" for k in c.get("key_concepts", []))
+            body = (f"<p class=why2><b>왜 눈여겨볼까</b> {E(c.get('why_it_matters',''))}</p>"
+                    f"<details><summary>펼쳐 보기 (교과 연결·탐구 질문)</summary>"
+                    f"<p><b>교과</b> {E((c.get('achievement_standards') or {}).get('primary_subject',''))}</p>"
+                    f"<p><b>사실 확인</b></p><ul>{facts}</ul><p><b>핵심 개념</b></p><ul>{concepts}</ul>"
+                    f"<p><b>탐구 질문</b></p><ol>{qs}</ol>"
+                    f"<p><b>윤리 질문</b> {E((c.get('ethical_issues') or {}).get('discussion_question',''))}</p></details>")
+            src = (f"<p class=src>원자료: {E(att.get('journal_or_publisher',''))} 「{E(att.get('title',''))}」 "
+                   f"<a href='{E(att.get('url',''))}'>원자료 읽으러 가기</a><br>이용 조건: {E(att.get('license',''))}<br>{E(att.get('notice',''))}</p>")
+        else:
+            src = "".join(f"<p class=src><a href='{E(l['url'])}'>{E(l['label'])}</a></p>" for l in c.get("links", []))
+            src += f"<p class=src>카드가 된 까닭: {E(c.get('reason',''))}</p>"
+        oldq = "".join(f"<li>{E(q)}</li>" for q in (o.get("inquiry_questions") or [])[:5]) if isinstance(o.get("inquiry_questions"), list) else E(str(o.get("inquiry_questions", ""))[:600])
+        parts.append(f"""<section><div class=new><span class=tag>{E(c.get('kind',''))}</span> <span class=meta>{E(i)} · {E(c.get('bio_field',''))}</span>
+<h2>{E(c.get('title',''))}</h2><p>{E(c.get('what_happened',''))}</p><p class=btn>👍 좋아요 · 👎 싫어요</p>{body}{src}</div>
+<div class=old><span class=tag2>옛 글</span><h3>{E(o.get('title',''))}</h3><p>{E(str(o.get('summary',''))[:500])}</p><ul>{oldq}</ul><p class=src>{E(o.get('source',''))}</p></div></section>""")
+    page = f"""<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>리보솜 페이퍼 새 양식 시험 20편</title>
+<style>body{{font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;max-width:1200px;margin:0 auto;padding:16px;background:#fafaf7;color:#222;line-height:1.6}}
+section{{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin:24px 0;border-top:2px solid #ddd;padding-top:16px}}
+@media(max-width:800px){{section{{grid-template-columns:1fr}}}}.new{{background:#fff;border:1px solid #cfe3cf;border-radius:10px;padding:14px}}
+.old{{background:#f1f1f1;border-radius:10px;padding:14px;font-size:.9em;color:#555}}.tag{{background:#2e7d32;color:#fff;padding:2px 8px;border-radius:8px;font-size:.8em}}
+.tag2{{background:#888;color:#fff;padding:2px 8px;border-radius:8px;font-size:.8em}}.meta{{color:#777;font-size:.85em}}h2{{margin:.4em 0;font-size:1.25em}}
+.why2{{background:#fff8e1;padding:8px;border-radius:6px}}.why{{color:#2e7d32}}.weak{{color:#999;text-decoration:line-through}}.src{{font-size:.85em;color:#666}}.btn{{color:#999}}</style>
+<h1>리보솜 페이퍼 새 양식 시험 {len(parts)}편</h1><p>왼쪽: 새 글(카드 → 펼친 모습). 오른쪽: 같은 소식의 옛 글. 고칠 점은 글 번호와 함께 알려 주세요.</p>{''.join(parts)}</html>"""
+    (OUT / "sample_20.html").write_text(page, encoding="utf-8")
+    print(OUT / "sample_20.html", len(parts), "편")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["roots", "table", "sample", "generate", "review"])
+    ap.add_argument("cmd", choices=["roots", "table", "sample", "generate", "review", "finalize", "view"])
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--ids", default="sample")
     a = ap.parse_args()
     {"roots": lambda: cmd_roots(a.workers, a.limit), "table": write_roots_table, "sample": cmd_sample,
-     "generate": lambda: cmd_generate(a.ids, a.workers), "review": cmd_review}[a.cmd]()
+     "generate": lambda: cmd_generate(a.ids, a.workers), "review": cmd_review,
+     "finalize": lambda: cmd_finalize(a.ids), "view": cmd_view}[a.cmd]()

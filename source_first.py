@@ -198,6 +198,17 @@ def license_allowed(url: str) -> bool:
     return any(u == ok or u.startswith(ok + "/") for ok in POLICY["paper_licenses_allowed"])
 
 
+def _license_applies_now(lic: dict) -> bool:
+    if lic.get("content-version", "unspecified") not in {"vor", "unspecified"}:
+        return False
+    parts = ((lic.get("start") or {}).get("date-parts") or [[None]])[0]
+    if parts and parts[0]:
+        start = date(*(list(parts) + [1, 1])[:3])
+        if start > date.today():
+            return False
+    return True
+
+
 def crossref_record(doi: str) -> dict | None:
     try:
         resp = _get("https://api.crossref.org/works/" + quote(doi, safe="/"), "registry")
@@ -220,6 +231,12 @@ def crossref_record(doi: str) -> dict | None:
         "journal": (m.get("container-title") or [""])[0],
         "published": "-".join("%02d" % p if i else str(p) for i, p in enumerate(parts) if p),
         "licenses": [lic.get("URL", "") for lic in m.get("license", [])],
+        # 출판본(vor)·구분 없음에 붙은 조건 가운데 이미 시작된 것만 본다.
+        # 저자 원고(am)나 엠바고 뒤에 시작되는 CC BY는 지금 이 출판본의 조건이 아니다.
+        "vor_licenses": [lic.get("URL", "") for lic in m.get("license", []) if _license_applies_now(lic)],
+        "license_detail": ["%s (%s, 시작 %s)" % (lic.get("URL", ""), lic.get("content-version", "?"),
+                                                "-".join(str(x) for x in ((lic.get("start") or {}).get("date-parts") or [[""]])[0]))
+                           for lic in m.get("license", [])],
         "abstract": _strip_jats(m.get("abstract", "")),
         "landing_url": "https://doi.org/" + doi,
     }
@@ -255,6 +272,24 @@ def _europepmc_once(doi: str):
         "abstract": _strip_jats(r.get("abstractText", "")),
         "pmcid": r.get("pmcid", ""),
     }
+
+
+def europepmc_fulltext(pmcid: str, limit: int = 12000) -> str:
+    """이용 조건이 확인된(CC BY) 공개본의 본문 글. 그림·표·참고문헌은 빼고 글만."""
+    if not pmcid:
+        return ""
+    try:
+        resp = _get("https://www.ebi.ac.uk/europepmc/webservices/rest/%s/fullTextXML" % pmcid, "registry", timeout=60)
+        if resp.status_code != 200:
+            return ""
+    except Exception:  # noqa: BLE001
+        return ""
+    soup = BeautifulSoup(resp.text, "lxml-xml")
+    for t in soup.find_all(["fig", "table-wrap", "ref-list", "supplementary-material", "back"]):
+        t.decompose()
+    body = soup.find("body")
+    text = body.get_text("\n", strip=True) if body else ""
+    return re.sub(r"\n{2,}", "\n", text)[:limit]
 
 
 def page_license_markers(html: str) -> list[str]:
@@ -307,9 +342,9 @@ def check_paper(doi: str, *, fetch_page: bool = True) -> dict:
     if not cr:
         return {"doi": doi, "rights_status": "unknown", "evidence": ["Crossref 조회 실패"], "checked_on": today}
     evidence, verified_by = [], None
-    allowed_registry = [u for u in cr["licenses"] if license_allowed(u)]
+    allowed_registry = [u for u in cr["vor_licenses"] if license_allowed(u)]
     if cr["licenses"]:
-        evidence.append("Crossref 등록 조건: " + ", ".join(sorted(set(cr["licenses"]))))
+        evidence.append("Crossref 등록 조건: " + "; ".join(cr["license_detail"]))
     else:
         evidence.append("Crossref 등록 조건 없음")
     epmc = europepmc_record(doi)
@@ -329,12 +364,12 @@ def check_paper(doi: str, *, fetch_page: bool = True) -> dict:
         else:
             evidence.append("논문 쪽 접속 실패: " + page.get("detail", ""))
     if not verified_by and allowed_registry and not any(
-            not license_allowed(u) and "creativecommons" in u for u in cr["licenses"]):
+            not license_allowed(u) and "creativecommons" in u for u in cr["vor_licenses"]):
         # Founder 결정(2026-12-10 (a)): 논문 쪽을 못 열어도 등록처에 CC BY·CC0만 적혀 있으면 통과.
         verified_by = "Crossref 등록 조건 (%s)" % ", ".join(sorted(set(allowed_registry)))
     if verified_by:
         status = "verified"
-    elif allowed_registry and not any(not license_allowed(u) and "creativecommons" in u for u in cr["licenses"]):
+    elif allowed_registry and not any(not license_allowed(u) and "creativecommons" in u for u in cr["vor_licenses"]):
         status = "registry_only"
     else:
         status = "not_allowed"
@@ -345,6 +380,7 @@ def check_paper(doi: str, *, fetch_page: bool = True) -> dict:
         "title": cr["title"], "authors": cr["authors"], "journal": cr["journal"],
         "published": cr["published"], "type": cr["type"], "landing_url": cr["landing_url"],
         "license": next(iter(allowed_registry), (cr["licenses"] or [""])[0]),
+        "pmcid": (epmc or {}).get("pmcid", ""),
         "abstract": abstract,
     }
 

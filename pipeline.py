@@ -32,6 +32,15 @@ def locate(item: dict, *, fetch_page: bool = True) -> dict:
     return {"pointers": pointers, "root": root, "kind": kind, "kind_reason": why}
 
 
+def with_open_fulltext(root: dict) -> dict:
+    """이용 조건이 확인된 논문에 Europe PMC 공개본이 있으면 본문 글을 붙인다(초록만보다 풍부한 풀이)."""
+    if root and root.get("doi") and root.get("rights_status") == "verified" and root.get("pmcid") and not root.get("text"):
+        text = sf.europepmc_fulltext(root["pmcid"])
+        if text:
+            return dict(root, text=text)
+    return root
+
+
 def process_item(item: dict, located: dict | None = None, *, generate=None, card_title=None) -> dict:
     """한 편을 만든다. generate(item, root, kind) / card_title(item)은 바꿔 끼울 수 있다(시험용)."""
     if generate is None:
@@ -40,6 +49,8 @@ def process_item(item: dict, located: dict | None = None, *, generate=None, card
         from processor import make_card_title as card_title
     located = located or locate(item)
     root, kind = located["root"], located["kind"]
+    if kind == sf.KIND_EXPLAINED:
+        root = with_open_fulltext(root)
     if kind in (sf.KIND_EXPLAINED, sf.KIND_TOPIC):
         content = generate(item, root, kind)
         if content and content.get("title"):

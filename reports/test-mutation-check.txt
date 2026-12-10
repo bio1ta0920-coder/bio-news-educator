@@ -13,3 +13,6 @@ FAIL: test_root_request_to_press_host_is_refused (tests.test_source_first.GradeB
 FAILED (failures=1)
 ## 원래대로
     [생성 실패 → 소식 카드] 원자료와 겹침이 선을 넘음: {'passed': False, 'longest_run': 94, 'shingle_ratio': 0.072, 'worst_field_start': '보건복지부(장관 정은경)는 10월 15일(목) 배아 또는 태아 대상 유전자검사가 가능한 유전질환 7개*를 추가로 선정하고, 이를 포함한 전체 2', 'limits': {'max_run': 30, 'shingle': 12, 'max_ratio': 0.15}}
+## 변형 5: 등록처 조건의 판본(am)·시작일 검사 제거
+FAIL: test_registry_cc_by_for_manuscript_or_future_start_does_not_pass (tests.test_source_first.TwoCases.test_registry_cc_by_for_manuscript_or_future_start_does_not_pass)
+FAILED (failures=1)
