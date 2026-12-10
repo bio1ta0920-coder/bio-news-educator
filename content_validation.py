@@ -60,7 +60,7 @@ def validate_source_lesson(data, press_title="", root_title=""):
         raise ValueError("개념 지도 칸(concept_map)은 쓰지 않습니다")
     if "article_summary" in data:
         raise ValueError("요약 칸(article_summary)은 쓰지 않습니다")
-    for key in ("title", "what_happened", "why_it_matters", "teacher_note"):
+    for key in ("title", "what_happened", "why_it_matters", "science_story", "teacher_note"):
         if not isinstance(data.get(key), str) or not data[key].strip():
             raise ValueError(f"교육자료 필수 항목 누락: {key}")
     if len(data["title"]) > TITLE_MAX + 10:
@@ -71,6 +71,8 @@ def validate_source_lesson(data, press_title="", root_title=""):
         raise ValueError("what_happened가 너무 깁니다")
     if len(data["why_it_matters"]) > WHY_IT_MATTERS_MAX + 40:
         raise ValueError("why_it_matters가 너무 깁니다")
+    if len(data["science_story"]) < 200:
+        raise ValueError("과학 이야기(science_story)가 너무 짧습니다")
     for key in ("key_concepts", "inquiry_questions", "inquiry_answers", "question_design"):
         if not isinstance(data.get(key), list) or not data[key]:
             raise ValueError(f"교육자료 필수 항목 누락: {key}")

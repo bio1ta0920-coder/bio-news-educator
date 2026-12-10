@@ -27,6 +27,7 @@
 | `what_happened` (사실 2~3문장, 220자 안) | ○ | ○ | ○ (제목에서 알 수 있는 사실 한 문장 + "출처: 매체 (날짜). 자세한 내용은 기사 원문에서 확인하세요.") |
 | `why_it_matters` (120자 안) | ○ | ○ | 빈 글 |
 | `bio_field` | ○ | ○ | ○ |
+| `science_story` (과학 이야기, 2~3문단) | ○ | ○ | 없음 |
 | `fact_check`, `ethical_issues`, `achievement_standards`, `key_concepts`, `inquiry_questions`, `question_design`, `inquiry_answers`, `career_exploration`, `related_study_topics`, `student_record_tip`, `teacher_note`, `student_checklist` | ○ | ○ | 없음 |
 | `attribution` {title, authors, journal_or_publisher, published, url, doi, license, rights_evidence, checked_on, notice} | ○ | ○ (license="이용 조건 미확인 — 서지 정보와 초록의 사실만 사용") | 뿌리가 있으면 일부 |
 | `links` [{label, url}] ("원자료", "기사 원문") | — | — | ○ |
@@ -38,7 +39,7 @@
 
 | 생김새 | 칸 |
 |---|---|
-| 문장 한 덩이 (문자열) | `title`, `what_happened`, `why_it_matters`, `bio_field`, `fact_check.requires_verification`, `related_study_topics`, `teacher_note` |
+| 문장 한 덩이 (문자열) | `title`, `what_happened`, `why_it_matters`, `science_story`(문단은 빈 줄로), `bio_field`, `fact_check.requires_verification`, `related_study_topics`, `teacher_note` |
 | 문장들의 목록 | `fact_check.verified_claims`, `fact_check.uncertain_claims`, `inquiry_questions`, `achievement_standards.standards`, `student_checklist.key_points`·`common_misconceptions`, `student_record_tip.deepening_ideas` |
 | 묶음의 목록 (풀어 써야 함) | `key_concepts`{term, definition}, `question_design`{q_index, why_good, weak_version}, `inquiry_answers`{q_index, approach, needs, extend}, `ethical_issues.perspectives`{stance, reasoning}, `achievement_standards.cross_subject`{subject, course, connection}, `career_exploration.related_jobs`{job, description, works_with} |
 | 묶음 하나 | `achievement_standards`, `ethical_issues`, `career_exploration`{related_jobs, teamwork, university_departments}, `student_record_tip`{angle, deepening_ideas, sample_reflection}, `student_checklist`{key_points, common_misconceptions, self_check}, `attribution`, `press`, `overlap` |
@@ -81,6 +82,13 @@
 - 함께 생각할 것: 기록·반응은 개인정보이므로 어디에 얼마나 두는지, 학생이 직접 선을 긋고 연결말을 적게 할지(그러면 그때는 진짜 개념 지도가 된다).
 
 - 글밥을 줄이는 다른 장치: 카드 단계는 `title`+`what_happened`만, 그 아래는 모두 접어 두기.
+
+## 과학 이야기 (Founder 요청 2026-12-10)
+옛 글의 `historical_story`를 새 양식에 `science_story`로 되살렸다. 빼 두었던 것을 Founder가 되돌리게 했다 — **학생의 흥미를 끌고 배경 지식을 깔아 주는 칸**이기 때문이다.
+- 내용: 이 소식의 개념이 어디서 왔는지. 무엇을 믿고 있었고 무엇을 보고 생각이 바뀌었는지, 이름의 유래, 뜻밖의 발견.
+- 원자료 밖의 배경 지식이므로 겹침 검사와는 상관없다. 대신 **지어내면 안 된다** — 인물·연도가 확실하지 않으면 이름을 빼고 흐름으로만 쓴다.
+- 검사기: 없거나 200자 미만이면 떨어뜨린다. 쓰기 지침은 `processor.py`의 `[과학 이야기 지침]`.
+- 16편은 두 바퀴로 썼다. 초안(오푸스·높음) → **옛 이야기와 견주며 다듬기**(오푸스·최대). 다듬기에서 고친 것: 설명만 늘어놓던 자리에 장면 넣기, 열여섯 편이 모두 "이번 연구는 그 흐름의 어디쯤"으로 끝나던 단조로움 없애기. 결과 778~882자, 끝문장 겹침 없음, 쓰인 실명은 교과서 수준 다섯뿐.
 
 ## 겹침 검사 선의 근거
 공백·문장부호를 뺀 글자로 잰다. 칸마다 가장 긴 연속 일치 < 30자, 글 전체 12자 조각 가운데 원자료에도 있는 비율 ≤ 0.15.

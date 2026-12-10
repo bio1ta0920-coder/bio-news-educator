@@ -101,6 +101,7 @@ def render_new(ID, c):
         f"<h2>{E(c.get('title',''))}</h2>"
         f"<p class=lead>{E(c.get('what_happened',''))}</p>"
         f"<p class=why2><b>왜 눈여겨볼까</b> {E(c.get('why_it_matters',''))}</p>"
+        + block("과학 이야기", p(c.get("science_story", "")))
         + block("원자료", f"<p class=src>{E(att.get('journal_or_publisher',''))} 「{E(att.get('title',''))}」"
                           f"<br>저자: {E(', '.join((att.get('authors') or [])[:6]))}"
                           f"<br>발표: {E(str(att.get('published','')))} · "
@@ -147,6 +148,7 @@ def render_old(o):
         f"<h2>{E(o.get('title',''))}</h2>"
         f"<p class=src>기사: <a href='{E(o.get('url',''))}'>{E(o.get('url',''))}</a></p>"
         + block("요약 (article_summary)", p(o.get("summary", "")))
+        + block("과학 이야기 (historical_story)", p(o.get("historical_story", "")))
         + block("사실 확인", ul(fc.get("verified")) + ul(fc.get("uncertain")))
         + block("교과 연결", p(cur.get("primary_subject", "")) + ul(cur.get("standards")))
         + block("핵심 개념", ul(o.get("key_concepts")))

@@ -277,7 +277,9 @@ def cmd_view() -> None:
                          for q, d in zip(c.get("inquiry_questions", []), c.get("question_design", [])))
             facts = "".join(f"<li>{E(x)}</li>" for x in (c.get("fact_check") or {}).get("verified_claims", []))
             concepts = "".join(f"<li><b>{E(k.get('term',''))}</b> — {E(k.get('definition',''))}</li>" for k in c.get("key_concepts", []))
+            story = "".join(f"<p>{E(x)}</p>" for x in str(c.get("science_story", "")).split("\n") if x.strip())
             body = (f"<p class=why2><b>왜 눈여겨볼까</b> {E(c.get('why_it_matters',''))}</p>"
+                    f"<details open><summary>과학 이야기</summary>{story}</details>"
                     f"<details><summary>펼쳐 보기 (교과 연결·탐구 질문)</summary>"
                     f"<p><b>교과</b> {E((c.get('achievement_standards') or {}).get('primary_subject',''))}</p>"
                     f"<p><b>사실 확인</b></p><ul>{facts}</ul><p><b>핵심 개념</b></p><ul>{concepts}</ul>"
