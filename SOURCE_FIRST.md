@@ -34,6 +34,8 @@
 | `overlap` (겹침 검사 결과) | ○ | ○ | — |
 | `reason` (카드가 된 까닭) | — | — | ○ |
 
+사이트에서 그릴 때 주의: `fact_check.verified_claims`·`uncertain_claims`는 목록이지만 `fact_check.requires_verification`은 **문장 한 덩이(문자열)**다. 목록으로 돌리면 글자 하나씩 쪼개진다. `career_exploration`·`related_study_topics`·`student_record_tip`·`teacher_note`·`concept_map`도 문자열이다.
+
 없어진 칸: `article_summary`, `industry_connection`, `future_prospects`, `historical_story`. 새 칸: `question_design[]` = {q_index, why_good, weak_version} — 질문 옆에 "왜 좋은 질문인지"와 "흔한 덜 좋은 질문"을 나란히 보여 줄 수 있다. `attribution.notice`를 글마다 보여 준다("원자료를 한국어로 풀어 쓴 글입니다…").
 
 소식 카드는 언론 제목·첫 문장을 그대로 옮기지 않는다. 제목을 새로 짓고(`press_title`에 원제목을 따로 보관), 제목에서 알 수 있는 사실만 한 문장으로 적는다. 바이오스펙테이터처럼 '제목'이 사실은 기사 첫 문장인 매체가 있어 그렇게 했다. 기관 첫 화면 주소(예: `mohw.go.kr/`)는 보도자료로 보지 않는다(`_is_document_url`).
