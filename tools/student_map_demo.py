@@ -5,6 +5,7 @@
 
 한 학생이 글을 하나씩 '좋아요' 누른다고 보고, 누를 때마다 지도를 다시 그린다.
 점 = 그 글의 꼬리표(개념·분야·직업), 선 = 같은 글 안에서 함께 나온 것들.
+다시 나온 꼬리표는 점이 커지고 숫자(·2, ·3)가 붙는다 — 그 학생의 관심 축이 된다.
 두 글에 같은 꼬리표가 있으면 점 하나로 합쳐지고, 거기서 글과 글이 이어진다.
 
 진짜 화면은 사이트 세션이 만든다. 이것은 "꼬리표만으로 이만큼 그려진다"를 보이는 맛보기다.
@@ -41,7 +42,7 @@ def layout(nodes):
         per = 8
         ring = int((n - 1) // per) + 1
         idx = (n - 1) % per
-        r = 70 + ring * 62
+        r = 78 + ring * 70
         ang = (idx / per) * 2 * math.pi + ring * 0.55
         pos[key] = (CX + r * math.cos(ang), CY + r * math.sin(ang) * 0.78)
     return pos
@@ -71,12 +72,17 @@ def draw(step_arts, order):
     for k in seen:
         kind, name = k.split(":", 1)
         x, y = pos[k]
-        many = len(owner[k]) > 1
+        cnt = len(owner[k])                 # 몇 편에서 나온 꼬리표인가
+        many = cnt > 1
+        f = min(1.0 + 0.22 * (cnt - 1), 1.9)  # 다시 나올수록 점이 커진다
         cls = {"개념": "c", "분야": "f", "직업": "j"}[kind] + (" many" if many else "")
-        w = max(34.0, len(name) * 10.2 + 14)
-        out.append(f'<rect x="{x - w/2:.0f}" y="{y - 12:.0f}" rx="11" width="{w:.0f}" height="24" class="{cls}"/>')
-        out.append(f'<text x="{x:.0f}" y="{y + 4:.0f}" class="t{" tm" if many else ""}">{E(name)}</text>')
-        box = [min(box[0], x - w/2), min(box[1], y - 14), max(box[2], x + w/2), max(box[3], y + 14)]
+        fs, h = 12 * f, 24 * f
+        w = max(34.0 * f, len(name) * 10.2 * f + 14 * f)
+        out.append(f'<rect x="{x - w/2:.0f}" y="{y - h/2:.0f}" rx="{h/2:.0f}" width="{w:.0f}" '
+                   f'height="{h:.0f}" class="{cls}"/>')
+        out.append(f'<text x="{x:.0f}" y="{y + fs*0.35:.0f}" class="t{" tm" if many else ""}" '
+                   f'style="font-size:{fs:.1f}px">{E(name)}{"" if cnt < 2 else f" ·{cnt}"}</text>')
+        box = [min(box[0], x - w/2), min(box[1], y - h/2 - 2), max(box[2], x + w/2), max(box[3], y + h/2 + 2)]
     m = 10
     vb = f"{box[0]-m:.0f} {box[1]-m:.0f} {box[2]-box[0]+2*m:.0f} {box[3]-box[1]+2*m:.0f}"
     return "".join(out), len(seen), sum(1 for k in seen if len(owner[k]) > 1), vb
@@ -121,7 +127,7 @@ details{{font-size:.82em;color:#777}} summary{{cursor:pointer}} ol{{margin:.3em 
 </style>
 <h1>학생의 개념 지도가 자라는 모습 — 맛보기</h1>
 <p class=note>한 학생이 왼쪽 위부터 차례로 글에 '좋아요'를 눌렀다고 본 것입니다. 점은 그 글에 붙은 꼬리표(개념·분야·직업),
-초록으로 진해진 점은 <b>두 편 이상에서 다시 만난 것</b>입니다. 굵은 초록 선이 글과 글을 잇는 자리입니다.
+초록으로 진해지고 커진 점은 <b>여러 편에서 다시 만난 것</b>이고, 옆 숫자가 몇 편에 나왔는지입니다. 굵은 초록 선이 글과 글을 잇는 자리입니다.
 실제 화면은 사이트 쪽에서 만들고, 이것은 꼬리표만으로 이만큼 그려진다는 것을 보이는 맛보기입니다.</p>
 <div class=wrap>{''.join(cards)}</div></html>"""
     out = Path("source_first_out/student_map_demo.html")
