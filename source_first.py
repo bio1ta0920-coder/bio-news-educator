@@ -149,6 +149,12 @@ def doi_from_url(url: str) -> str | None:
     return None
 
 
+def _is_document_url(url: str) -> bool:
+    """기관 첫 화면·메뉴 링크(꼬리말의 '보건복지부' 같은)는 보도자료가 아니다. 글 번호가 있는 주소만."""
+    p = urlparse(url)
+    return bool(p.query) or bool(re.search(r"/\d{3,}|view|detail|newsId|seq=|nttId", p.path, re.I))
+
+
 def extract_pointers_from_html(html: str, base_url: str) -> dict:
     """쪽에서 가리킴 정보만 뽑는다: DOI, '가' 출처 주소. 글은 돌려주지 않는다."""
     soup = BeautifulSoup(html, "lxml")
@@ -158,7 +164,7 @@ def extract_pointers_from_html(html: str, base_url: str) -> dict:
         d = doi_from_url(href)
         if d:
             dois.append(d)
-        elif grade_of(href) == GRADE_A and grade_a_rule(href)["kind"] == "gov_press":
+        elif grade_of(href) == GRADE_A and grade_a_rule(href)["kind"] == "gov_press" and _is_document_url(href):
             press.append(href.split("#")[0])
     for m in DOI_RE.finditer(soup.get_text(" ")):
         dois.append(clean_doi(m.group(1)))
@@ -546,16 +552,18 @@ def lesson_texts(content: dict) -> list[str]:
 
 
 # ── 소식 카드와 표시 ───────────────────────────────────────────────────────────
-def news_card(item: dict, root: dict | None = None, reason: str = "") -> dict:
-    """사실 한두 줄과 주소만. 인공지능을 쓰지 않는다. 언론 기사 제목은 인용 표시로만 쓴다."""
-    lines = ["%s이(가) %s에 전한 소식입니다: 「%s」" % (
-        item.get("source") or "언론", item.get("published_date") or item.get("date") or "날짜 미상", item.get("title", ""))]
-    if root and root.get("title"):
+def news_card(item: dict, root: dict | None = None, reason: str = "", fact: str | None = None) -> dict:
+    """사실 한두 줄과 주소만. 언론 기사 제목·첫 문장은 옮기지 않는다(출처 표시용 press_title에만 둔다).
+    fact: 기사 '제목'만 보고 새로 쓴 사실 한 문장(없으면 출처·날짜만 적는다)."""
+    when = item.get("published_date") or item.get("date") or "날짜 미상"
+    lines = [fact.strip()] if fact and fact.strip() else []
+    lines.append("출처: %s (%s). 자세한 내용은 기사 원문에서 확인하세요." % (item.get("source") or "언론", when))
+    title = (root or {}).get("title", "")
+    if title and len(title) > 8 and ">" not in title:
         who = root.get("journal") or root.get("publisher") or ""
-        lines.append("뿌리 자료: %s「%s」" % ((who + " ") if who else "", root["title"]))
+        lines.append("뿌리 자료: %s「%s」" % ((who + " ") if who else "", title))
     card = {
         "kind": KIND_CARD,
-        "title": item.get("title", ""),
         "facts": lines,
         "links": [{"label": "기사 원문", "url": item.get("url", "")}],
         "reason": reason,
@@ -611,9 +619,9 @@ def card_title_fallback(item: dict, root: dict | None = None) -> str:
     return "%s 소식 — %s 보도" % (field, item.get("source") or "언론")
 
 
-def card_record(item: dict, root: dict | None, reason: str, new_title: str | None = None) -> dict:
+def card_record(item: dict, root: dict | None, reason: str, new_title: str | None = None, fact: str | None = None) -> dict:
     """소식 카드를 풀이 글·소재 글과 같은 칸 이름으로 만든다(카드 = title + what_happened)."""
-    card = news_card(item, root, reason)
+    card = news_card(item, root, reason, fact)
     card["title"] = new_title or card_title_fallback(item, root)
     card["what_happened"] = " ".join(card.pop("facts"))
     card["why_it_matters"] = ""

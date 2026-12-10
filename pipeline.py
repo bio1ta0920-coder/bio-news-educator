@@ -46,7 +46,7 @@ def process_item(item: dict, located: dict | None = None, *, generate=None, card
     if generate is None:
         from processor import generate_source_first_content as generate
     if card_title is None:
-        from processor import make_card_title as card_title
+        from processor import make_card_text as card_title
     located = located or locate(item)
     root, kind = located["root"], located["kind"]
     if kind == sf.KIND_EXPLAINED:
@@ -59,6 +59,8 @@ def process_item(item: dict, located: dict | None = None, *, generate=None, card
         reason = "생성 또는 검사 실패: " + (content or {}).get("_error", "응답 없음")
     else:
         reason = located["kind_reason"]
-    card = sf.card_record(item, root, reason, new_title=card_title(item))
+    made = card_title(item)
+    title, fact = made if isinstance(made, tuple) else (made, None)
+    card = sf.card_record(item, root, reason, new_title=title, fact=fact)
     card["bio_field"] = item.get("bio_field", "")
     return card

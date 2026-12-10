@@ -4,9 +4,9 @@ usage: main.py [-h] [--dry-run] [--limit LIMIT] [--date DATE]
 main.py: error: --limit은 1~5 사이여야 합니다
 usage: main.py [-h] [--dry-run] [--limit LIMIT] [--date DATE]
 main.py: error: --limit은 1~5 사이여야 합니다
-....................................
+.....................................
 ----------------------------------------------------------------------
-Ran 47 tests in 0.545s
+Ran 48 tests in 0.414s
 
 OK
 카카오 나에게 보내기 성공

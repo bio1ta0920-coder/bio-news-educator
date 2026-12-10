@@ -121,15 +121,16 @@ def cmd_sample(n: int = 20) -> None:
     recs = load_roots()
     by_kind = {k: [r for r in recs if r["kind"] == k] for k in (sf.KIND_EXPLAINED, sf.KIND_TOPIC, sf.KIND_CARD)}
     quota = {sf.KIND_EXPLAINED: 8, sf.KIND_TOPIC: 8, sf.KIND_CARD: 4}
-    picked, fields, sources = [], Counter(), Counter()
+    picked, fields, sources, months = [], Counter(), Counter(), Counter()
     for kind, q in quota.items():
         pool = sorted(by_kind[kind], key=lambda r: r["id"])
         while q and pool:
-            best = min(pool, key=lambda r: (fields[r["bio_field"]], sources[r["press_source"]], r["id"]))
+            best = min(pool, key=lambda r: (fields[r["bio_field"]] + sources[r["press_source"]] + months[r["date"][:7]], r["id"]))
             pool.remove(best)
             picked.append(best["id"])
             fields[best["bio_field"]] += 1
             sources[best["press_source"]] += 1
+            months[best["date"][:7]] += 1
             q -= 1
     while len(picked) < n:  # 모자란 종류는 다른 종류로 채운다
         rest = [r for r in recs if r["id"] not in picked and r["kind"] != sf.KIND_CARD] or [r for r in recs if r["id"] not in picked]
@@ -144,7 +145,7 @@ def cmd_generate(ids_arg: str, workers: int) -> None:
     if not os.getenv("ANTHROPIC_API_KEY"):
         print("ANTHROPIC_API_KEY가 없어 생성 앞에서 멈춥니다. (값은 출력하지 않습니다)")
         sys.exit(2)
-    from processor import generate_source_first_content, make_card_title
+    from processor import generate_source_first_content, make_card_text
     recs = {r["id"]: r for r in load_roots()}
     rows = {r["id"]: r for r in archive_rows()}
     ids = json.loads(SAMPLE.read_text()) if ids_arg == "sample" else list(recs) if ids_arg == "all" else ids_arg.split(",")
@@ -160,9 +161,9 @@ def cmd_generate(ids_arg: str, workers: int) -> None:
         if rec["kind"] in (sf.KIND_EXPLAINED, sf.KIND_TOPIC) and root:
             content = generate_source_first_content(item, root, rec["kind"])
             if not content.get("title"):
-                content = sf.card_record(item, root, "생성 또는 검사 실패: " + content.get("_error", ""), make_card_title(item))
+                content = sf.card_record(item, root, "생성 또는 검사 실패: " + content.get("_error", ""), *make_card_text(item))
         if content is None:
-            content = sf.card_record(item, root, rec["kind_reason"], make_card_title(item))
+            content = sf.card_record(item, root, rec["kind_reason"], *make_card_text(item))
         content.update({"id": i, "date": rec["date"], "bio_field": content.get("bio_field") or rec["bio_field"]})
         path.write_text(json.dumps(content, ensure_ascii=False, indent=2), encoding="utf-8")
         return i, content
@@ -221,9 +222,10 @@ def cmd_finalize(ids_arg: str) -> None:
         root = json.loads((CACHE / f"{i}.json").read_text()) if (CACHE / f"{i}.json").exists() else None
         try:
             if rec["kind"] == sf.KIND_CARD:
-                card = sf.card_record(item, root, rec["kind_reason"], draft["title"])
-                if draft.get("what_happened"):
-                    card["what_happened"] = draft["what_happened"]
+                card = sf.card_record(item, root, rec["kind_reason"], draft["title"], fact=draft.get("fact"))
+                ov = sf.overlap_report([draft.get("fact", "")], [item["title"]])
+                if draft.get("fact") and ov["longest_run"] >= 20:
+                    raise ValueError("카드 사실 문장이 기사 제목을 옮겼습니다: %s" % ov)
                 from content_validation import _same_title
                 if _same_title(card["title"], item["title"]):
                     raise ValueError("카드 제목을 새로 짓지 않았습니다")

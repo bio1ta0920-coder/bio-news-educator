@@ -113,6 +113,12 @@ class GradeBNeverSendsBody(unittest.TestCase):
         self.assertEqual(set(p), {"dois", "press_urls"})
         self.assertNotIn(SENTINEL, json.dumps(p, ensure_ascii=False))
 
+    def test_agency_homepage_link_is_not_a_press_release(self):
+        html = ("<a href='https://www.mohw.go.kr/'>보건복지부</a>"
+                "<a href='https://www.mohw.go.kr/board.es?mid=a10503&bid=0027&act=view&list_no=1'>보도자료</a>")
+        p = sf.extract_pointers_from_html(html, PRESS_URL)
+        self.assertEqual(p["press_urls"], ["https://www.mohw.go.kr/board.es?mid=a10503&bid=0027&act=view&list_no=1"])
+
     def test_root_request_to_press_host_is_refused(self):
         with self.assertRaises(PermissionError):
             sf._get(PRESS_URL, "root")
@@ -280,6 +286,9 @@ class NewForm(unittest.TestCase):
         card = sf.card_record(item, None, "뿌리 없음")
         self.assertNotEqual(card["title"], item["title"])
         self.assertTrue(card["what_happened"])
+        self.assertNotIn(item["title"], card["what_happened"], "카드에 언론 제목을 옮기면 안 됩니다")
+        card = sf.card_record(item, None, "뿌리 없음", "새 제목", fact="새로 쓴 사실 한 문장.")
+        self.assertTrue(card["what_happened"].startswith("새로 쓴 사실 한 문장."))
         self.assertEqual(card["kind"], sf.KIND_CARD)
         self.assertNotIn("inquiry_questions", card)
 

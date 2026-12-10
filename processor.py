@@ -2,6 +2,7 @@
 Claude API를 사용한 기사 필터링 및 교육 콘텐츠 생성 모듈
 """
 import json
+import re
 from content_validation import has_article_body, validate_source_lesson, response_text
 from source_first import (KIND_EXPLAINED, KIND_TOPIC, GRADE_A, grade_of, attribution,
                           lesson_texts, overlap_report)
@@ -304,20 +305,30 @@ def generate_source_first_content(item: dict, root: dict, kind: str, *, call=Non
         return {"_error": str(e)[:300]}
 
 
-def make_card_title(item: dict, *, call=None) -> str | None:
-    """소식 카드 제목을 새로 짓는다. 넣는 것은 언론 기사 '제목'과 분야뿐(본문·요약 없음)."""
-    prompt = ("아래 생명과학 소식 제목을 보고, 무엇에 관한 소식인지(생물·현상·기술)가 드러나는 한국어 제목을 "
-              "새로 지으세요. 40자 이내, 원래 제목의 표현을 옮기지 말고, 과장 없이. 제목 한 줄만 답하세요.\n"
+def make_card_text(item: dict, *, call=None) -> tuple[str | None, str | None]:
+    """소식 카드의 새 제목과 사실 한 문장. 넣는 것은 언론 기사 '제목'과 분야뿐(본문·요약 없음)."""
+    prompt = ("아래는 생명과학 소식의 원래 제목입니다. 두 줄로 답하세요.\n"
+              "1줄: 무엇에 관한 소식인지(생물·현상·기술) 드러나는 새 한국어 제목, 40자 이내, 원래 제목의 표현을 옮기지 말 것.\n"
+              "2줄: 제목에서 확인되는 사실만으로 쓴 한 문장(80자 이내). 제목에 없는 내용·평가·과장은 쓰지 말 것.\n"
               f"분야: {item.get('bio_field', '')}\n원래 제목: {item.get('title', '')}")
     try:
         if call is None:
             if client is None:
-                return None
+                return None, None
             call = lambda **kw: client.messages.create(**kw)
         response = call(model=MODEL_FILTER, max_tokens=4000, extra_body=EFFORT_BODY, messages=[{"role": "user", "content": prompt}])
-        title = response_text(response).strip().strip('"「」').splitlines()[0][:60]
+        lines = [l.strip().strip('"「」') for l in response_text(response).splitlines() if l.strip()]
+        lines = [re.sub(r"^\d\s*줄\s*[:：]\s*", "", l) for l in lines]
         from content_validation import _same_title
-        return None if _same_title(title, item.get("title", "")) else title
+        title = lines[0][:60] if lines else None
+        fact = lines[1][:120] if len(lines) > 1 else None
+        if title and _same_title(title, item.get("title", "")):
+            title = None
+        return title, fact
     except Exception as e:  # noqa: BLE001
-        print(f"    [카드 제목 실패] {e}")
-        return None
+        print(f"    [카드 글 실패] {e}")
+        return None, None
+
+
+def make_card_title(item: dict, *, call=None) -> str | None:
+    return make_card_text(item, call=call)[0]
