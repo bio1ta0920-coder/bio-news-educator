@@ -296,11 +296,40 @@ def europepmc_fulltext(pmcid: str, limit: int = 12000) -> str:
     except Exception:  # noqa: BLE001
         return ""
     soup = BeautifulSoup(resp.text, "lxml-xml")
+    money = _funding_text(soup)   # 자르기 전에 연구비·감사의 말을 따로 챙긴다
     for t in soup.find_all(["fig", "table-wrap", "ref-list", "supplementary-material", "back"]):
         t.decompose()
     body = soup.find("body")
     text = body.get_text("\n", strip=True) if body else ""
-    return re.sub(r"\n{2,}", "\n", text)[:limit]
+    text = re.sub(r"\n{2,}", "\n", text)[:limit]
+    if money:
+        # 누가 돈을 댔는지는 학생에게 산업을 보여 주는 자리다. 본문 길이 제한에 밀려
+        # 잘려 나가지 않게 따로 붙인다 (같은 CC BY 공개본 안의 글).
+        text += "\n\n[연구비·감사의 말]\n" + money
+    return text
+
+
+def _funding_text(soup, limit: int = 900) -> str:
+    """공개본에서 연구비 출처와 감사의 말만 모은다. 본문을 자를 때 함께 잘리지 않게."""
+    parts = []
+    for tag in soup.find_all(["funding-statement", "award-group", "funding-source", "ack"]):
+        t = tag.get_text(" ", strip=True)
+        if t:
+            parts.append(t)
+    for sec in soup.find_all("sec"):
+        title = (sec.find("title").get_text(" ", strip=True).lower() if sec.find("title") else "")
+        if any(w in title for w in ("funding", "acknowledg", "financial support", "competing interest",
+                                    "conflict of interest")):
+            t = sec.get_text(" ", strip=True)
+            if t:
+                parts.append(t)
+    seen, out = set(), []
+    for t in parts:
+        key = t[:60]
+        if key not in seen:
+            seen.add(key)
+            out.append(t)
+    return re.sub(r"\s{2,}", " ", "\n".join(out))[:limit]
 
 
 def page_license_markers(html: str) -> list[str]:

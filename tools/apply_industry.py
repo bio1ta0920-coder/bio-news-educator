@@ -14,7 +14,7 @@ from pathlib import Path
 OUT = Path("source_first_out")
 GEN = OUT / "regenerated"
 SRC = OUT / "cache" / "industry"
-KEYS = ("who_made_it", "ecosystem", "money_and_scale", "national_programs")
+KEYS = ("who_made_it", "ecosystem", "money_and_scale", "national_programs", "organizations")
 
 
 def check(m):
@@ -44,7 +44,10 @@ def main(ids):
             skipped.append((i, why))
             continue
         draft = json.loads(dp.read_text(encoding="utf-8"))
-        draft["industry_map"] = {k: str(m.get(k, "")).strip() for k in KEYS}
+        # organizations 는 목록이다. str() 로 싸면 "[\'이름\']" 같은 글자가 되어 꼬리표가 비어 버린다.
+        built = {k: str(m.get(k, "")).strip() for k in KEYS if k != "organizations"}
+        built["organizations"] = [str(o).strip() for o in (m.get("organizations") or []) if str(o).strip()]
+        draft["industry_map"] = built
         dp.write_text(json.dumps(draft, ensure_ascii=False, indent=1), encoding="utf-8")
         done.append((i, len(str(m["ecosystem"])), bool(str(m.get("national_programs", "")).strip())))
     print(f"붙임 {len(done)}편")
