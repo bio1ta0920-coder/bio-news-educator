@@ -142,7 +142,7 @@ def render_new(ID, c):
         + block("학생부 쓰기 팁", sub("방향", p(tip.get("angle", "")))
                 + sub("더 깊이 가려면", ul(tip.get("deepening_ideas")))
                 + sub("예시 문장", p(tip.get("sample_reflection", ""))))
-        + block("남에게 설명한다면", ul(c.get("teacher_note")))
+        + block("이 내용으로 발표를 준비한다면", ul(c.get("teacher_note")))
         + block("확인 목록", sub("꼭 기억할 것", ul(chk.get("key_points")))
                 + sub("헷갈리기 쉬운 것", ul(chk.get("common_misconceptions")))
                 + sub("스스로 확인", p(chk.get("self_check", ""))))
@@ -181,7 +181,7 @@ def render_old(o):
         + block("학생부 쓰기 팁", sub("방향", p(tip.get("angle", "")))
                 + sub("더 깊이 가려면", ul(tip.get("deepening_ideas"))))
         + block("개념 지도", pre(o.get("concept_map", "")))
-        + block("남에게 설명한다면 (teacher_note)", p(o.get("teacher_note", "")))
+        + block("발표 준비 (teacher_note)", p(o.get("teacher_note", "")))
         + block("확인 목록", ul(chk.get("key_points")))
     )
 

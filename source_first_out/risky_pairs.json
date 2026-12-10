@@ -1,0 +1,998 @@
+[
+ {
+  "id": "2026-06-01-1",
+  "press_title": "Scientists discover inherited traits that break Mendel’s Laws of genetics",
+  "root_title": "Non-Mendelian inheritance of DNA methylation patterns in mice",
+  "root_doi": "10.1038/s41588-026-02604-z",
+  "candidate_dois": [
+   "10.1038/s41588-026-02604-z",
+   "10.1038/s41588-026-02603-0"
+  ]
+ },
+ {
+  "id": "2026-06-01-2",
+  "press_title": "The forgotten organ that could predict how long you live",
+  "root_title": "Thymic health consequences in adults",
+  "root_doi": "10.1038/s41586-026-10242-y",
+  "candidate_dois": [
+   "10.1038/s41586-026-10242-y",
+   "10.1038/s41586-026-10243-x"
+  ]
+ },
+ {
+  "id": "2026-06-01-3",
+  "press_title": "This drug delayed rheumatoid arthritis for years after treatment ended",
+  "root_title": "Long-term outcomes of abatacept in individuals at risk of developing rheumatoid arthritis (ALTO): a randomised, double-blind, placebo-controlled trial",
+  "root_doi": "10.1016/s2665-9913(25)00371-6",
+  "candidate_dois": [
+   "10.1016/s2665-9913(25)00371-6",
+   "10.1016/s2665-9913"
+  ]
+ },
+ {
+  "id": "2026-06-04-2",
+  "press_title": "Scientists finally crack an “undruggable” pancreatic cancer target and nearly double survival",
+  "root_title": "Daraxonrasib or Chemotherapy in Previously Treated Metastatic Pancreatic Cancer",
+  "root_doi": "10.1056/nejmoa2605555",
+  "candidate_dois": [
+   "10.1056/nejmoa2605555",
+   "10.1056/nejmra1404198",
+   "10.1038/s41571-018-0105-0",
+   "10.1101/gad.352081.124",
+   "10.1021/acs.jmedchem.4c02314"
+  ]
+ },
+ {
+  "id": "2026-06-05-2",
+  "press_title": "Precise genome editing of human embryos triggers praise and alarm",
+  "root_title": "Enabling CRISPR-mediated homology-directed repair in somatic cells in vivo",
+  "root_doi": "10.1038/s41586-026-11360-3",
+  "candidate_dois": [
+   "10.1038/s41586-026-11360-3",
+   "10.1038/s41586-026-11306-9",
+   "10.1038/d41586-026-01827-8",
+   "10.64898/2026.05.30.728989"
+  ]
+ },
+ {
+  "id": "2026-06-05-4",
+  "press_title": "Briefing chat: Spinosaurs with salt glands could have lived in marine environments",
+  "root_title": "Activation of sleep’s ultradian oscillator by melatonin",
+  "root_doi": "10.1038/s41586-026-11363-0",
+  "candidate_dois": [
+   "10.1038/s41586-026-11341-6",
+   "10.1038/s41586-026-11155-6",
+   "10.1038/s41586-026-11363-0",
+   "10.1038/s41586-026-11231-x",
+   "10.1038/s41586-026-11400-y"
+  ]
+ },
+ {
+  "id": "2026-06-06-5",
+  "press_title": "The supplements older adults actually need and the ones they don't",
+  "root_title": "Vitamin B 12 deficiency in older people: a practical approach to recognition and management",
+  "root_doi": "10.1002/jppr.1897",
+  "candidate_dois": [
+   "10.3945/an.116.013474",
+   "10.1002/jppr.1897",
+   "10.1056/nejmoa2202106"
+  ]
+ },
+ {
+  "id": "2026-06-19-2",
+  "press_title": "Cell transplant across the tree of life hints at how animals emerged",
+  "root_title": "The oldest known elephant butchery event",
+  "root_doi": "10.1038/s41586-026-11386-7",
+  "candidate_dois": [
+   "10.1038%2fs41586-026-10643-z",
+   "10.1016%2fj.cub.2007.08.017",
+   "10.1038/s41586-026-11386-7",
+   "10.1038/s41586-026-11383-w",
+   "10.1038/s41586-026-11260-6"
+  ]
+ },
+ {
+  "id": "2026-06-19-3",
+  "press_title": "Daily briefing: The proteins that protect us from deadly mutations",
+  "root_title": "Domestic goats can follow the direction of human voices to solve a hidden-object task",
+  "root_doi": "10.1098/rsos.260097",
+  "candidate_dois": [
+   "10.1098/rsos.260097",
+   "10.1038/d41586-026-01960-4"
+  ]
+ },
+ {
+  "id": "2026-06-20-1",
+  "press_title": "A long-lived butterfly’s secret to graceful ageing",
+  "root_title": "Evolution of increased longevity and slowed ageing in a genus of tropical butterfly",
+  "root_doi": "10.1038/s41467-026-73635-7",
+  "candidate_dois": [
+   "10.1038%2fs41467-026-73635-7",
+   "10.1038/d41586-026-01948-0",
+   "10.1038/s41467-026-73635-7"
+  ]
+ },
+ {
+  "id": "2026-06-26-4",
+  "press_title": "‘Edited’ human embryos reveal secrets of our development — and fuel ethical debate",
+  "root_title": "Efficient base editing and development in human embryos without chromosomal alterations",
+  "root_doi": "10.64898/2026.05.30.728989",
+  "candidate_dois": [
+   "10.1038%2fs41586-026-10792-1",
+   "10.1038%2fnature24033",
+   "10.64898/2026.05.30.728989",
+   "10.1038/s41586-026-11360-3",
+   "10.1038/s41586-026-11306-9"
+  ]
+ },
+ {
+  "id": "2026-07-12-2",
+  "press_title": "Why the human body has so many design flaws",
+  "root_title": "Anthropological Perspectives on Low Back Pain in Homo Sapiens: Correlating Bipedal and Quadrupedal Locomotion",
+  "root_doi": "10.33005/jdiversemedres.v1i2.27",
+  "candidate_dois": [
+   "10.33005/jdiversemedres.v1i2.27",
+   "10.1016/j.prro.2025.04.001",
+   "10.1242/dev.182923",
+   "10.1371/journal.pone.0054534",
+   "10.1016/j.smim.2018.02.005"
+  ]
+ },
+ {
+  "id": "2026-07-14-4",
+  "press_title": "Epigenetic editing makes its mark",
+  "root_title": "Epigenetic editing of Cartpt promotes acquisition and extinction of cocaine memory",
+  "root_doi": "10.1101/2025.11.20.689329",
+  "candidate_dois": [
+   "10.1101/2025.11.20.689329",
+   "10.1038%2fs41573-025-01323-0",
+   "10.1016%2fj.xgen.2025.100770",
+   "10.1016%2fj.cell.2016.09.006",
+   "10.1038%2fs41586-024-07087-8"
+  ]
+ },
+ {
+  "id": "2026-07-15-2",
+  "press_title": "DNA-shredding CRISPR enzyme takes aim at cancer cells",
+  "root_title": "Targeting cancer-specific mutations with RNA-triggered chromatin shredding",
+  "root_doi": "10.1038/s41586-026-10738-7",
+  "candidate_dois": [
+   "10.1038/s41586-026-10466-y",
+   "10.1038/s41586-026-10738-7",
+   "10.1038%2fs41586-026-10466-y",
+   "10.1038%2fs41586-026-10738-7",
+   "10.1126%2fscience.1159689"
+  ]
+ },
+ {
+  "id": "2026-07-18-3",
+  "press_title": "Man’s ability to make sperm restored after testicular tissue transplant: what scientists think",
+  "root_title": "First successful transplant of human immature testicular tissue after gonadotoxic therapy during childhood: complete spermatogenesis in intra-testicular grafts",
+  "root_doi": "10.64898/2026.03.04.26347483",
+  "candidate_dois": [
+   "10.64898/2026.03.04.26347483",
+   "10.1093%2fhropen%2fhoae010",
+   "10.1101/2025.03.25.25324518",
+   "10.1038/s41586-026-11419-1",
+   "10.1038/s41586-026-11441-3"
+  ]
+ },
+ {
+  "id": "2026-07-21-4",
+  "press_title": "Daily briefing: CRISPR gets an AI-designed upgrade",
+  "root_title": "Bioarchaeological reassessment of Dahshur royal skeletal remains from the Late Middle Kingdom (c. 1850–1700 BCE)",
+  "root_doi": "10.3389/fearc.2026.1844402",
+  "candidate_dois": [
+   "10.3389/fearc.2026.1844402",
+   "10.1126/science.aea9708",
+   "10.1126/science.aed6123",
+   "10.1038/d41586-026-02272-3"
+  ]
+ },
+ {
+  "id": "2026-07-25-2",
+  "press_title": "Personalized gene therapy relieves severe epilepsy in two boys",
+  "root_title": "Rapid global growth and intensification of dengue since 1990",
+  "root_doi": "10.1038/s41586-026-11419-1",
+  "candidate_dois": [
+   "10.1038%2fs41591-026-04527-y",
+   "10.1038/s41586-026-11419-1",
+   "10.1038/s41586-026-11441-3",
+   "10.1038/d41586-026-02267-0",
+   "10.1038/s41591-026-04527-y"
+  ]
+ },
+ {
+  "id": "2026-08-01-3",
+  "press_title": "Daily briefing: ‘Raygun’ AI can shrink or supersize proteins",
+  "root_title": "A digitally controlled silicon quantum processing unit",
+  "root_doi": "10.1038/s41586-026-10754-7",
+  "candidate_dois": [
+   "10.1038/s41586-026-10754-7",
+   "10.1038/s41586-026-10766-3",
+   "10.48550/arxiv.2604.01063",
+   "10.48550/arxiv.2507.11918",
+   "10.1038/s41586-026-10842-8"
+  ]
+ },
+ {
+  "id": "2026-08-02-4",
+  "press_title": "Blood cancer’s genetic warning signs may appear years early",
+  "root_title": "Genomic Evolution of Myeloproliferative Neoplasms and Therapy-Associated Mutagenesis",
+  "root_doi": "10.1158/2159-8290.cd-26-0410",
+  "candidate_dois": [
+   "10.1038/s41586-021-04312-6",
+   "10.1111/bjh.70260",
+   "10.1158/2159-8290.cd-26-0410"
+  ]
+ },
+ {
+  "id": "2026-08-04-2",
+  "press_title": "Sickle-cell disease linked to prematurely aged stem cells in mice",
+  "root_title": "Heterogeneity co-evolves with architecture to determine colon cancer outcome",
+  "root_doi": "10.1038/s41586-026-11301-0",
+  "candidate_dois": [
+   "10.1126%2fscitranslmed.adv0628",
+   "10.1038/s41586-026-11301-0",
+   "10.1038/s41586-026-11326-5",
+   "10.1038/d41586-026-02339-1"
+  ]
+ },
+ {
+  "id": "2026-08-07-4",
+  "press_title": "AI가 세균 잡는 바이러스 생성, 내성균도 감염",
+  "root_title": "Generative design of novel bacteriophages with genome language models",
+  "root_doi": "10.1101/2025.09.12.675911",
+  "candidate_dois": [
+   "10.1126/science.aec2657",
+   "10.1101/2025.09.12.675911"
+  ]
+ },
+ {
+  "id": "2026-08-17-3",
+  "press_title": "Why are so many dead bumblebees appearing on sidewalks?",
+  "root_title": "Pesticide use negatively affects bumble bees across European landscapes",
+  "root_doi": "10.1038/s41586-023-06773-3",
+  "candidate_dois": [
+   "10.1080/00218839.2025.2476230",
+   "10.1111/jen.13089",
+   "10.1038/s41586-023-06773-3",
+   "10.1080/14888386.2023.2230181"
+  ]
+ },
+ {
+  "id": "2026-08-17-4",
+  "press_title": "This 10-cent heart drug cuts hospitalizations by 25%",
+  "root_title": "Low-dose digoxin in patients with heart failure with reduced or mildly reduced ejection fraction: a randomized controlled trial",
+  "root_doi": "10.1038/s41591-026-04406-6",
+  "candidate_dois": [
+   "10.1038/s41591-026-04406-6",
+   "10.1001/jama.2026.7886"
+  ]
+ },
+ {
+  "id": "2026-08-24-5",
+  "press_title": "This shark can live 400 years. Its eyes barely seem to age",
+  "root_title": "Eye lens radiocarbon reveals centuries of longevity in the Greenland shark ( Somniosus microcephalus )",
+  "root_doi": "10.1126/science.aaf1703",
+  "candidate_dois": [
+   "10.1126/science.aaf1703",
+   "10.1038/s41467-025-67429-6"
+  ]
+ },
+ {
+  "id": "2026-08-25-2",
+  "press_title": "Patient’s own mitochondria injected into eyes in attempt to restore vision",
+  "root_title": "First intravitreal mitochondrial transplantation for bilateral vision loss",
+  "root_doi": "10.21203/rs.3.rs-10622019/v1",
+  "candidate_dois": [
+   "10.1016%2fj.jtcvs.2017.02.018",
+   "10.1177%2f0271678x241305230",
+   "10.21203/rs.3.rs-10622019/v1",
+   "10.1016%2fj.bbadis.2020.165686",
+   "10.1038%2fs41586-026-10391-0"
+  ]
+ },
+ {
+  "id": "2026-08-30-4",
+  "press_title": "Dogs may hold surprising clues to human longevity",
+  "root_title": "Life expectancy tables for dogs and cats derived from clinical data",
+  "root_doi": "10.3389/fvets.2023.1082102",
+  "candidate_dois": [
+   "10.3389/fvets.2023.1082102",
+   "10.1093/gerona/glaf279"
+  ]
+ },
+ {
+  "id": "2026-09-03-2",
+  "press_title": "Audio long read: Could mending damaged DNA prolong life?",
+  "root_title": "Bistable regulation of adipocyte heterogeneity governs thermogenesis",
+  "root_doi": "10.1038/s41586-026-11308-7",
+  "candidate_dois": [
+   "10.1038/s41586-026-11308-7",
+   "10.1038/s41586-026-11384-9",
+   "10.1038/s41586-026-11407-5",
+   "10.1038/s41586-026-11362-1",
+   "10.1038/s41586-026-11383-w"
+  ]
+ },
+ {
+  "id": "2026-09-06-2",
+  "press_title": "Life uses 4 DNA letters. Scientists just made 8 work",
+  "root_title": "Structural basis of transcription of the hachimoji eight-letter alphabet by E. coli RNA polymerase",
+  "root_doi": "10.1038/s41467-026-76668-0",
+  "candidate_dois": [
+   "10.1038/s41467-026-76668-0",
+   "10.1073/pnas.2607774123"
+  ]
+ },
+ {
+  "id": "2026-09-06-3",
+  "press_title": "Ada Yonath obituary: Crystallographer who overcame ‘impossible’ challenge of mapping the ribosome",
+  "root_title": "Microscopic light-emitting diode integration by fluidic self-assembly",
+  "root_doi": "10.1038/s41586-026-11402-w",
+  "candidate_dois": [
+   "10.1038/s41586-026-11402-w",
+   "10.1038/s41586-026-11387-6",
+   "10.1038/s41586-026-11414-6",
+   "10.1038/s41586-026-11400-y",
+   "10.1038/s41586-026-11384-9"
+  ]
+ },
+ {
+  "id": "2026-09-08-2",
+  "press_title": "The secret life of a cell-cycle gatekeeper of breast cancer",
+  "root_title": "Rb-driven transcription limits its tumour-suppressive effects in breast cancer",
+  "root_doi": "10.1038/s41586-026-10886-w",
+  "candidate_dois": [
+   "10.1038/s41586-026-10886-w",
+   "10.1038%2fs41586-026-10886-w",
+   "10.1146%2fannurev-med-070909-182917",
+   "10.1038%2fs41571-023-00840-4",
+   "10.1038%2fs41573-026-01431-5"
+  ]
+ },
+ {
+  "id": "2026-09-17-2",
+  "press_title": "Transplanted human brain-tissue takes root in mice without a cortex",
+  "root_title": "Heterogeneity co-evolves with architecture to determine colon cancer outcome",
+  "root_doi": "10.1038/s41586-026-11301-0",
+  "candidate_dois": [
+   "10.1038/s41586-026-11301-0",
+   "10.1038/s41586-026-11326-5",
+   "10.1038/s41586-026-11397-4",
+   "10.1038/s41586-026-11362-1",
+   "10.1038/s41586-026-11415-5"
+  ]
+ },
+ {
+  "id": "2026-09-17-5",
+  "press_title": "Map of brain ‘microproteins’ could offer new clues to Alzheimer’s disease",
+  "root_title": "Prion strain evolution across a species barrier viewed at molecular scale",
+  "root_doi": "10.1038/s41586-026-11392-9",
+  "candidate_dois": [
+   "10.1038%2fs43587-026-01207-x",
+   "10.1038/s41586-026-11392-9",
+   "10.1038/s41586-026-11419-1",
+   "10.1038/s41586-026-11415-5",
+   "10.1038/s41586-026-11308-7"
+  ]
+ },
+ {
+  "id": "2026-09-20-3",
+  "press_title": "Molecular computation that rolls energetically downhill",
+  "root_title": "A thermodynamically favoured molecular computer",
+  "root_doi": "10.1038/s41586-026-10996-5",
+  "candidate_dois": [
+   "10.1038/s41586-026-10996-5",
+   "10.1007/bf02084158",
+   "10.1007/978-3-319-66799-7_16",
+   "10.1038%2fnature04586",
+   "10.1038/s41586-026-11289-7"
+  ]
+ },
+ {
+  "id": "2026-09-22-1",
+  "press_title": "'Epigenetic' editing is here: gene-tagging technique banishes hepatitis B virus",
+  "root_title": "Enabling CRISPR-mediated homology-directed repair in somatic cells in vivo",
+  "root_doi": "10.1038/s41586-026-11360-3",
+  "candidate_dois": [
+   "10.1038%2fs41551-026-01802-8",
+   "10.1038/s41586-026-11441-3",
+   "10.1038/s41586-026-11360-3",
+   "10.1038/s41586-026-11306-9",
+   "10.1038/d41586-026-02981-9"
+  ]
+ },
+ {
+  "id": "2026-09-25-2",
+  "press_title": "AlphaFold 'goes viral': database adds protein complexes of common viruses",
+  "root_title": "Systematic Validation of AlphaFold-Predicted Interactomes with LUCIA",
+  "root_doi": "10.64898/2026.04.02.716051",
+  "candidate_dois": [
+   "10.64898/2026.04.02.716051",
+   "10.1038/s41586-026-11412-8",
+   "10.1038/d41586-026-03022-1"
+  ]
+ },
+ {
+  "id": "2026-09-26-3",
+  "press_title": "CRISPR could help doctors attack blood cancer without destroying healthy cells",
+  "root_title": "CRISPR−Cas9 CD33-deleted allogeneic hematopoietic cell transplantation with gemtuzumab ozogamicin maintenance in AML: a phase 1/2 trial",
+  "root_doi": "10.1038/s41591-026-04362-1",
+  "candidate_dois": [
+   "10.1038/s41591-026-04362-1",
+   "10.1200/po-25-00556"
+  ]
+ },
+ {
+  "id": "2026-09-27-2",
+  "press_title": "Anthropic’s AI biolab finds ‘CRISPR-like’ DNA in viruses. What’s next?",
+  "root_title": "Coevolutionary mining of prokaryotic non-coding elements with a genome language model",
+  "root_doi": "10.64898/2026.09.22.753630",
+  "candidate_dois": [
+   "10.64898/2026.09.22.753630",
+   "10.1038/d41586-026-03039-6",
+   "10.64898/2026.09.22.753630v1?versioned=true"
+  ]
+ },
+ {
+  "id": "2026-09-30-4",
+  "press_title": "늙은 심장도 젊은 몸에서 회춘, 장기 기증자 연령 높인다",
+  "root_title": "Transplanted hearts assimilate the recipient’s biological age",
+  "root_doi": "10.64898/2026.09.15.751836",
+  "candidate_dois": [
+   "10.64898/2026.09.15.751836",
+   "10.1038/s43587-023-00451-9",
+   "10.1016/j.cmet.2023.03.015"
+  ]
+ },
+ {
+  "id": "2026-10-04-5",
+  "press_title": "Location, location, location: how to edit genes only in the cells you want",
+  "root_title": "Non-invasive control of gene editing in vivo by photoswitchable Cas12f and focused ultrasound",
+  "root_doi": "10.1016/j.cell.2026.09.005",
+  "candidate_dois": [
+   "10.1016%2fj.cell.2026.09.005",
+   "10.1038/d41586-026-03037-8",
+   "10.1016/j.cell.2026.09.005"
+  ]
+ },
+ {
+  "id": "2026-10-05-3",
+  "press_title": "Tuberculosis treatment has advanced — now we need to stop drug resistance dragging us backwards",
+  "root_title": "Lipid kinase PI5P4Kγ suppresses dendritic cell-driven anti-tumour immunity",
+  "root_doi": "10.1038/s41586-026-11130-1",
+  "candidate_dois": [
+   "10.1038/d41586-023-04077-0",
+   "10.1038/s41586-026-11130-1",
+   "10.1038/d41586-026-02963-x"
+  ]
+ },
+ {
+  "id": "2026-10-10-1",
+  "press_title": "Bacteria turn a virus’ own weapon against it",
+  "root_title": "Phage proteases activate CBASS antiphage immunity",
+  "root_doi": "10.1126/science.aeg3949",
+  "candidate_dois": [
+   "10.1126/science.aeg3949",
+   "10.2210/rcsb_pdb/goodsell-gallery-048"
+  ]
+ },
+ {
+  "id": "2026-10-19-5",
+  "press_title": "Scientists uncover 3 key brain pathways linked to lasting depression relief",
+  "root_title": "A connectomic approach for subcallosal cingulate deep brain stimulation surgery: prospective targeting in treatment-resistant depression",
+  "root_doi": "10.1038/mp.2017.59",
+  "candidate_dois": [
+   "10.1176/appi.ajp.20250449",
+   "10.1016/j.biopsych.2014.03.029",
+   "10.1038/mp.2017.59",
+   "10.1038/s41586-023-06541-3"
+  ]
+ },
+ {
+  "id": "2026-10-20-2",
+  "press_title": "Scientists win 2026 Nobel Prize for controlling brain cells with light",
+  "root_title": "Channelrhodopsin-2, a directly light-gated cation-selective membrane channel",
+  "root_doi": "10.1073/pnas.1936192100",
+  "candidate_dois": [
+   "10.1073/pnas.1936192100",
+   "10.1038/s41591-021-01351-4"
+  ]
+ },
+ {
+  "id": "2026-10-23-1",
+  "press_title": "A first for CRISPR: powerful prime editing alters DNA directly in the human body",
+  "root_title": "Rapid global growth and intensification of dengue since 1990",
+  "root_doi": "10.1038/s41586-026-11419-1",
+  "candidate_dois": [
+   "10.1038/s41586-026-11231-x",
+   "10.1038/s41586-026-11419-1",
+   "10.1038/s41586-026-11441-3",
+   "10.1038/d41586-026-03371-x"
+  ]
+ },
+ {
+  "id": "2026-10-27-1",
+  "press_title": "Nerve activity initiates autoimmune hair loss",
+  "root_title": "A two-hit mechanism triggers autoimmune hair loss",
+  "root_doi": "10.1038/s41586-026-11098-y",
+  "candidate_dois": [
+   "10.1038/s41586-026-11098-y",
+   "10.1038%2fs41586-026-11098-y",
+   "10.1111%2fj.1600-0560.1995.tb01391.x",
+   "10.1016%2fj.det.2012.08.001",
+   "10.1097%2f00007890-197010000-00024"
+  ]
+ },
+ {
+  "id": "2026-10-28-2",
+  "press_title": "1.7-billion-year-old fossils reveal a crucial clue to the rise of complex life",
+  "root_title": "A diverse Palaeoproterozoic microbial ecosystem implies early eukaryogenesis",
+  "root_doi": "10.1098/rstb.2024.0092",
+  "candidate_dois": [
+   "10.1038/s41586-026-10533-4",
+   "10.1126/sciadv.adk3208",
+   "10.1098/rstb.2024.0092",
+   "10.1038/s41564-022-01299-2",
+   "10.1073/pnas.2116101119"
+  ]
+ },
+ {
+  "id": "2026-10-28-3",
+  "press_title": "Mayo Clinic discovers new ways to fight the “zombie” cells that drive aging",
+  "root_title": "Mitochondrial metabolism and epigenetic crosstalk drive SASP",
+  "root_doi": "10.1038/s41586-026-10791-2",
+  "candidate_dois": [
+   "10.1038/s41586-026-10791-2",
+   "10.1038/s43587-024-00752-7",
+   "10.1038/s43587-026-01154-7",
+   "10.1038/s44318-025-00601-2",
+   "10.1038/s41467-025-66159-z"
+  ]
+ },
+ {
+  "id": "2026-10-29-3",
+  "press_title": "Clues about complex life come from freshly cultivated archaea",
+  "root_title": "Eukaryotes’ closest relatives are internally simple syntrophic peptidotrophic archaea",
+  "root_doi": "10.1038/s41586-026-11170-7",
+  "candidate_dois": [
+   "10.1038/s41586-026-11170-7",
+   "10.1038%2fs41586-024-07677-6",
+   "10.1038%2fs44318-026-00719-x",
+   "10.1038%2fs41586-023-06186-2",
+   "10.1038%2fs41586-025-08955-7"
+  ]
+ },
+ {
+  "id": "2026-10-30-3",
+  "press_title": "Genetic variants that alter gene regulation in specific cell types are closely tied to disease",
+  "root_title": "Genetic variants shape single-cell chromatin accessibility and disease risk",
+  "root_doi": "10.1038/s41586-026-11173-4",
+  "candidate_dois": [
+   "10.1038/s41586-026-11173-4",
+   "10.1038/s41586-026-10438-2",
+   "10.1126%2fscience.abf3041",
+   "10.1038%2fs41586-026-10721-2",
+   "10.1038%2fs41586-026-11173-4"
+  ]
+ },
+ {
+  "id": "2026-10-31-5",
+  "press_title": "대뇌피질 없는 까마귀, 파리, 원숭이의 같은 계산",
+  "root_title": "Ultrarapid decision-making in an avian brain",
+  "root_doi": "10.1126/science.aed6459",
+  "candidate_dois": [
+   "10.1126/science.aed6459",
+   "10.1126/science.1252114",
+   "10.1126/science.7777856",
+   "10.1523/jneurosci.22-21-09475.2002"
+  ]
+ },
+ {
+  "id": "2026-11-02-4",
+  "press_title": "Why some “lower-risk” childhood cancers turn deadly",
+  "root_title": "High-Risk Rhabdomyosarcomas Feature a Convergent Cell State",
+  "root_doi": "10.1158/0008-5472.can-25-4403",
+  "candidate_dois": [
+   "10.1158/0008-5472.can-25-4403",
+   "10.1002/pbc.24532"
+  ]
+ },
+ {
+  "id": "2026-11-03-4",
+  "press_title": "Measles made a stealthy return as another virus took the spotlight",
+  "root_title": "Global and regional burden of measles and vaccine coverage among children under 5 years, 1990−2023: a Global Burden of Disease Study",
+  "root_doi": "10.1038/s41591-026-04661-7",
+  "candidate_dois": [
+   "10.1038%2fs41591-026-04661-7",
+   "10.1038/d41586-026-03387-3",
+   "10.1038/s41591-026-04661-7"
+  ]
+ },
+ {
+  "id": "2026-11-04-4",
+  "press_title": "Scientists finally discover how a common gut bacterium can trigger colon cancer",
+  "root_title": "Association of Bacteroides fragilis with Childhood Diarrhea",
+  "root_doi": "10.3109/00365549509019011",
+  "candidate_dois": [
+   "10.3109/00365549509019011",
+   "10.1038/s41586-026-10375-0"
+  ]
+ },
+ {
+  "id": "2026-11-05-4",
+  "press_title": "A death sentence for ‘sloppy’ cancers",
+  "root_title": "Cancer-selective gene circuits via intrinsic ribosomal frameshifting",
+  "root_doi": "10.1038/s41586-026-11200-4",
+  "candidate_dois": [
+   "10.1038/s41586-026-11200-4",
+   "10.1038%2fs41586-026-11200-4",
+   "10.1016%2fj.molcel.2021.09.002",
+   "10.1038%2fs41586-020-03054-1",
+   "10.1016%2fj.ccell.2025.03.003"
+  ]
+ },
+ {
+  "id": "2026-11-09-1",
+  "press_title": "Daily briefing: See a tardigrade shed its skin",
+  "root_title": "Beneficial early, harmful later: age-dependent effects of testicular factors on male mortality",
+  "root_doi": "10.64898/2026.10.19.760267",
+  "candidate_dois": [
+   "10.64898/2026.10.19.760267",
+   "10.1038/d41586-026-03593-z"
+  ]
+ },
+ {
+  "id": "2026-11-09-2",
+  "press_title": "Rise of Germanic and Celtic languages is written in ancient DNA",
+  "root_title": "Language models transmit behavioural traits through hidden signals in data",
+  "root_doi": "10.1038/s41586-026-10319-8",
+  "candidate_dois": [
+   "10.1038%2fs41586-026-11198-9",
+   "10.1038%2fs41586-025-09064-1",
+   "10.1038/s41586-026-10319-8",
+   "10.1038/s41586-026-11386-7",
+   "10.1038/s41586-026-11383-w"
+  ]
+ },
+ {
+  "id": "2026-11-11-2",
+  "press_title": "Mongolia’s iconic grasslands are in crisis — invisible fungi could help save them",
+  "root_title": "AMOC weakening unlikely to cool large parts of Europe in a warming climate",
+  "root_doi": "10.1038/s41586-026-11361-2",
+  "candidate_dois": [
+   "10.1038/s41587-023-01903-8",
+   "10.1038/s41586-026-11361-2",
+   "10.1038/s41586-026-11389-4",
+   "10.1038/d41586-026-03589-9"
+  ]
+ },
+ {
+  "id": "2026-11-12-3",
+  "press_title": "When your gut bacteria run out of fiber, they may start eating your gut lining",
+  "root_title": "Digestion-resistant proteins support the healthy metabolite profiles associated with plant-based diets",
+  "root_doi": "10.1073/pnas.2605226123",
+  "candidate_dois": [
+   "10.1073/pnas.2605226123",
+   "10.1038/s42255-026-01550-8"
+  ]
+ },
+ {
+  "id": "2026-11-12-5",
+  "press_title": "DeepMind's ultra-powerful AI for genome mapping wows scientists",
+  "root_title": "Collateral mutagenesis funnels varied DNA damage types into signature SBS5",
+  "root_doi": "10.1038/s41586-026-11407-5",
+  "candidate_dois": [
+   "10.1038%2fs41586-024-07501-1",
+   "10.1038/s41586-026-11384-9",
+   "10.1038/s41586-026-11407-5",
+   "10.1038/s41586-026-11419-1",
+   "10.1038/s41586-026-11415-5"
+  ]
+ },
+ {
+  "id": "2026-11-13-2",
+  "press_title": "Who needs sex? Kelp reproduce asexually when no mate is nearby",
+  "root_title": "The oldest known elephant butchery event",
+  "root_doi": "10.1038/s41586-026-11386-7",
+  "candidate_dois": [
+   "10.1371%2fjournal.pbio.3004065",
+   "10.1080%2f09670262.2024.2314487",
+   "10.1038/s41586-026-11386-7",
+   "10.1038/s41586-026-11383-w",
+   "10.1038/s41586-026-11260-6"
+  ]
+ },
+ {
+  "id": "2026-11-14-1",
+  "press_title": "Even giant anteaters in remote Brazil have microplastics in their blood",
+  "root_title": "Land-use change undermines the stability of avian functional diversity",
+  "root_doi": "10.1038/s41586-025-09788-0",
+  "candidate_dois": [
+   "10.1038%2fs41586-026-11285-x",
+   "10.1038/s41586-025-09788-0",
+   "10.1038/s41586-019-1048-z",
+   "10.1038/s41586-026-11389-4",
+   "10.1038/s41586-026-11402-w"
+  ]
+ },
+ {
+  "id": "2026-11-14-2",
+  "press_title": "A revolutionary new microscope could reveal the hidden machinery of life",
+  "root_title": "Crossed laser phase plates for transmission electron microscopy",
+  "root_doi": "10.1038/s41467-026-74060-6",
+  "candidate_dois": [
+   "10.1038/s41467-026-74060-6",
+   "10.1126/science.aeh0665"
+  ]
+ },
+ {
+  "id": "2026-11-14-5",
+  "press_title": "Too dry for cacti: extreme droughts could push iconic species to extinction",
+  "root_title": "Validation of clinical and preclinical obesity across global cohorts",
+  "root_doi": "10.1038/s41586-026-11237-5",
+  "candidate_dois": [
+   "10.1038/s41586-026-11265-1",
+   "10.1038/s41586-026-11237-5",
+   "10.1038/s41586-026-10969-8",
+   "10.1038/s41586-026-11389-4",
+   "10.1038/s41586-026-11358-x"
+  ]
+ },
+ {
+  "id": "2026-11-15-3",
+  "press_title": "Found: a protein that drives ageing without unleashing inflammation",
+  "root_title": "Bistable regulation of adipocyte heterogeneity governs thermogenesis",
+  "root_doi": "10.1038/s41586-026-11308-7",
+  "candidate_dois": [
+   "10.1016%2fj.immuni.2026.10.013",
+   "10.1038/s41586-026-11308-7",
+   "10.1038/d41586-026-03638-3",
+   "10.1016/j.immuni.2026.10.013"
+  ]
+ },
+ {
+  "id": "2026-11-15-4",
+  "press_title": "New culprit in early Alzheimer’s: blood–brain barrier blocks protective proteins",
+  "root_title": "Rapid global growth and intensification of dengue since 1990",
+  "root_doi": "10.1038/s41586-026-11419-1",
+  "candidate_dois": [
+   "10.1016%2fj.cell.2026.10.039",
+   "10.1038/s41586-026-11419-1",
+   "10.1038/s41586-026-11415-5",
+   "10.1038/d41586-026-03655-2",
+   "10.1016/j.cell.2026.10.039"
+  ]
+ },
+ {
+  "id": "2026-11-17-2",
+  "press_title": "Is the sixth great extinction imminent? Scientists must draw on natural history for clues",
+  "root_title": "The contribution of animal pollinators to world crops",
+  "root_doi": "10.1038/s41586-026-11389-4",
+  "candidate_dois": [
+   "10.1038/s41587-025-02745-2",
+   "10.1038/s41586-026-11389-4",
+   "10.1038/d41586-026-03712-w"
+  ]
+ },
+ {
+  "id": "2026-11-17-3",
+  "press_title": "Genetic variant that reshaped the human brain was inherited from Neanderthals",
+  "root_title": "Effects of introgressed Neanderthal alleles on present-day brain morphology",
+  "root_doi": "10.64898/2026.04.14.718380",
+  "candidate_dois": [
+   "10.1073%2fpnas.2624837123",
+   "10.1038%2fs42003-019-0537-9",
+   "10.64898/2026.04.14.718380",
+   "10.1038/s41386-022-01396-0",
+   "10.1038/s41586-026-11341-6"
+  ]
+ },
+ {
+  "id": "2026-11-18-3",
+  "press_title": "Measles is back in the US: what worries scientists",
+  "root_title": "Rapid global growth and intensification of dengue since 1990",
+  "root_doi": "10.1038/s41586-026-11419-1",
+  "candidate_dois": [
+   "10.1038/s41586-026-11419-1",
+   "10.1038/d41586-026-03747-z"
+  ]
+ },
+ {
+  "id": "2026-11-18-4",
+  "press_title": "The world’s most precious brain samples — and what they teach us about being human",
+  "root_title": "Adolescent development accelerates responses to input in human neocortical neurons",
+  "root_doi": "10.64898/2026.09.16.746058",
+  "candidate_dois": [
+   "10.64898/2026.09.16.746058",
+   "10.1038%2fs41586-024-07310-6",
+   "10.1371%2fjournal.pbio.3003549",
+   "10.1016%2fj.jbiotec.2024.04.020",
+   "10.1016%2fj.cell.2024.11.022"
+  ]
+ },
+ {
+  "id": "2026-11-19-3",
+  "press_title": "Tropical land-use intensification reshapes biodiversity in expected and unexpected ways",
+  "root_title": "Tropical land-use intensification restructures biodiversity",
+  "root_doi": "10.1038/s41586-026-11298-6",
+  "candidate_dois": [
+   "10.1038/s41586-026-11298-6",
+   "10.1038%2fs41586-018-0301-1",
+   "10.1016%2fj.tree.2009.03.012",
+   "10.1038%2fs41586-023-06086-5",
+   "10.1038%2fs41893-023-01076-x"
+  ]
+ },
+ {
+  "id": "2026-11-20-4",
+  "press_title": "What do various cancers have in common?",
+  "root_title": "Conservation of the tumour microenvironment across organs and species",
+  "root_doi": "10.1038/s41586-026-11270-4",
+  "candidate_dois": [
+   "10.1038/s41586-026-11270-4",
+   "10.1016%2fj.cell.2018.03.022",
+   "10.1038%2fs41586-026-11270-4",
+   "10.1016%2fj.ccell.2023.02.016",
+   "10.1007/s13238-021-00868-1"
+  ]
+ },
+ {
+  "id": "2026-11-24-2",
+  "press_title": "A butterfly that fooled scientists for 200 years finally reveals its secrets",
+  "root_title": "Revisiting Colobura (Lepidoptera: Nymphalidae): Using integrative taxonomy to identify a new species, C. cryptica sp. nov., and revise geographic boundaries",
+  "root_doi": "10.11646/zootaxa.5802.2.4",
+  "candidate_dois": [
+   "10.1603/0013-8746(2001)094%5b0185:arocln%5d2.0.co",
+   "10.11646/zootaxa.5802.2.4"
+  ]
+ },
+ {
+  "id": "2026-11-25-1",
+  "press_title": "Himalayan disasters demand biodiversity conservation across borders",
+  "root_title": "The contribution of animal pollinators to world crops",
+  "root_doi": "10.1038/s41586-026-11389-4",
+  "candidate_dois": [
+   "10.1038/s41586-026-11389-4",
+   "10.1038/s41586-026-11298-6",
+   "10.1038/s41586-026-11361-2",
+   "10.1038/d41586-026-03825-2"
+  ]
+ },
+ {
+  "id": "2026-11-25-2",
+  "press_title": "Why don't weight-loss drugs like Ozempic and Wegovy work for everyone?",
+  "root_title": "Longitudinal Analysis of Obesity Drug Use and Public Awareness",
+  "root_doi": "10.1001/jamanetworkopen.2024.57232",
+  "candidate_dois": [
+   "10.1001/jamanetworkopen.2024.57232",
+   "10.1001/jama.2025.24288",
+   "10.1056/nejmoa2032183",
+   "10.1016/j.molmet.2019.09.010",
+   "10.1111/dom.15620"
+  ]
+ },
+ {
+  "id": "2026-11-25-4",
+  "press_title": "Watch out, AlphaFold: Claude and ChatGPT’s new biology skills wow scientists",
+  "root_title": "Collateral mutagenesis funnels varied DNA damage types into signature SBS5",
+  "root_doi": "10.1038/s41586-026-11407-5",
+  "candidate_dois": [
+   "10.1038/s41586-026-11384-9",
+   "10.1038/s41586-026-11407-5",
+   "10.1038/d41586-026-03836-z"
+  ]
+ },
+ {
+  "id": "2026-11-29-4",
+  "press_title": "Life-saving cancer drug pumped out by a plant",
+  "root_title": "Complete biosynthesis and production of paclitaxel in a plant host",
+  "root_doi": "10.1038/s41589-026-02376-x",
+  "candidate_dois": [
+   "10.1038%2fs41589-026-02376-x",
+   "10.1038/d41586-026-03801-w",
+   "10.1038/s41589-026-02376-x"
+  ]
+ },
+ {
+  "id": "2026-12-03-2",
+  "press_title": "Popular artificial sweetener contains a chemical that can break apart human DNA",
+  "root_title": "Re‐evaluation of sucralose (E 955) as a food additive and evaluation of a new application on extension of use of sucralose (E 955) in fine bakery wares",
+  "root_doi": "10.2903/j.efsa.2026.9854",
+  "candidate_dois": [
+   "10.2903/j.efsa.2026.9854",
+   "10.1080/10937404.2023.2213903",
+   "10.1038/s42255-025-01227-8",
+   "10.3390/ijms27188377",
+   "10.1016/j.fct.2026.116342"
+  ]
+ },
+ {
+  "id": "2026-12-03-5",
+  "press_title": "A common vitamin could help fight fatty liver disease at its roots",
+  "root_title": "Niacin Derivatives in MASLD: Metabolic and Therapeutic Insights",
+  "root_doi": "10.3390/nu18060996",
+  "candidate_dois": [
+   "10.1016/j.metabol.2025.156266",
+   "10.3390/nu18060996",
+   "10.1177/20406223221077958",
+   "10.1186/s12889-024-20161-0",
+   "10.1016/j.jhep.2026.08.028"
+  ]
+ },
+ {
+  "id": "2026-12-04-1",
+  "press_title": "Popular brain-boosting supplement ingredient linked to shorter lifespan in men",
+  "root_title": "Serum tyrosine increases all-cause mortality in an older population",
+  "root_doi": "10.3389/fendo.2025.1552752",
+  "candidate_dois": [
+   "10.18632/aging.206326",
+   "10.3389/fendo.2025.1552752",
+   "10.1186/s12986-026-01139-8"
+  ]
+ },
+ {
+  "id": "2026-12-04-4",
+  "press_title": "A drug to help keep common breast tumours at bay",
+  "root_title": "Lipid kinase PI5P4Kγ suppresses dendritic cell-driven anti-tumour immunity",
+  "root_doi": "10.1038/s41586-026-11130-1",
+  "candidate_dois": [
+   "10.1056%2fnejmoa2608669",
+   "10.1038/s41586-026-11404-8",
+   "10.1038/s41586-026-11130-1",
+   "10.1038/s41586-026-11419-1",
+   "10.1038/s41586-026-11441-3"
+  ]
+ },
+ {
+  "id": "2026-12-05-2",
+  "press_title": "New drug burns fat even on a diet packed with fat and sugar",
+  "root_title": "Closed and open structures of the eukaryotic magnesium channel Mrs2 reveal the auto-ligand-gating regulation mechanism",
+  "root_doi": "10.1038/s41594-024-01432-1",
+  "candidate_dois": [
+   "10.1016/j.celrep.2023.112155",
+   "10.1038/s41594-024-01432-1",
+   "10.1038/s41594-024-01420-5",
+   "10.1016/j.celrep.2026.117873"
+  ]
+ },
+ {
+  "id": "2026-12-07-1",
+  "press_title": "Popular brain-boosting supplement ingredient linked to shorter lifespan in men",
+  "root_title": "Serum tyrosine increases all-cause mortality in an older population",
+  "root_doi": "10.3389/fendo.2025.1552752",
+  "candidate_dois": [
+   "10.18632/aging.206326",
+   "10.3389/fendo.2025.1552752",
+   "10.1186/s12986-026-01139-8"
+  ]
+ },
+ {
+  "id": "2026-12-07-4",
+  "press_title": "Cooperation and conflict below ground",
+  "root_title": "Fungal–bacterial cooperation secures plant growth under nitrogen limitation",
+  "root_doi": "10.1038/s41586-026-11358-x",
+  "candidate_dois": [
+   "10.1038/s41586-026-11358-x",
+   "10.1038%2fs41586-026-11358-x",
+   "10.1038%2fs41586-022-05481-8",
+   "10.1038%2fnature03610",
+   "10.1016%2fj.tplants.2018.04.004"
+  ]
+ },
+ {
+  "id": "2026-12-08-3",
+  "press_title": "The oncologist who helped to develop a treatment for ‘undruggable’ pancreatic cancer",
+  "root_title": "Lipid kinase PI5P4Kγ suppresses dendritic cell-driven anti-tumour immunity",
+  "root_doi": "10.1038/s41586-026-11130-1",
+  "candidate_dois": [
+   "10.1056/nejmoa2605555",
+   "10.1038/s41586-026-11404-8",
+   "10.1038/s41586-026-11130-1",
+   "10.1038/s41586-026-11441-3",
+   "10.1038/d41586-026-03734-4"
+  ]
+ }
+]
