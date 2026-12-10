@@ -25,6 +25,9 @@ from pathlib import Path
 from threading import Lock
 
 import source_first as sf
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+from concept_map_svg import to_svg  # noqa: E402
 from pipeline import locate
 
 OUT = Path("source_first_out")
@@ -279,6 +282,9 @@ def cmd_view() -> None:
                     f"<p><b>교과</b> {E((c.get('achievement_standards') or {}).get('primary_subject',''))}</p>"
                     f"<p><b>사실 확인</b></p><ul>{facts}</ul><p><b>핵심 개념</b></p><ul>{concepts}</ul>"
                     f"<p><b>탐구 질문</b></p><ol>{qs}</ol>"
+                    + (f"<p><b>개념 지도</b></p>{to_svg(c.get('concept_map',''), c.get('title',''))}"
+                       if c.get("concept_map") else "")
+                    +
                     f"<p><b>윤리 질문</b> {E((c.get('ethical_issues') or {}).get('discussion_question',''))}</p></details>")
             src = (f"<p class=src>원자료: {E(att.get('journal_or_publisher',''))} 「{E(att.get('title',''))}」 "
                    f"<a href='{E(att.get('url',''))}'>원자료 읽으러 가기</a><br>이용 조건: {E(att.get('license',''))}<br>{E(att.get('notice',''))}</p>")
@@ -295,7 +301,7 @@ section{{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin:24px 0;borde
 @media(max-width:800px){{section{{grid-template-columns:1fr}}}}.new{{background:#fff;border:1px solid #cfe3cf;border-radius:10px;padding:14px}}
 .old{{background:#f1f1f1;border-radius:10px;padding:14px;font-size:.9em;color:#555}}.tag{{background:#2e7d32;color:#fff;padding:2px 8px;border-radius:8px;font-size:.8em}}
 .tag2{{background:#888;color:#fff;padding:2px 8px;border-radius:8px;font-size:.8em}}.meta{{color:#777;font-size:.85em}}h2{{margin:.4em 0;font-size:1.25em}}
-.why2{{background:#fff8e1;padding:8px;border-radius:6px}}.why{{color:#2e7d32}}.weak{{color:#999;text-decoration:line-through}}.src{{font-size:.85em;color:#666}}.btn{{color:#999}}</style>
+.why2{{background:#fff8e1;padding:8px;border-radius:6px}}.why{{color:#2e7d32}}.weak{{color:#999;text-decoration:line-through}}.src{{font-size:.85em;color:#666}}.btn{{color:#999}}svg{{max-width:100%;height:auto}}.cmwrap{{overflow-x:auto;padding-bottom:4px}}</style>
 <h1>리보솜 페이퍼 새 양식 시험 {len(parts)}편</h1><p>왼쪽: 새 글(카드 → 펼친 모습). 오른쪽: 같은 소식의 옛 글. 고칠 점은 글 번호와 함께 알려 주세요.</p>{''.join(parts)}</html>"""
     (OUT / "sample_20.html").write_text(page, encoding="utf-8")
     print(OUT / "sample_20.html", len(parts), "편")
