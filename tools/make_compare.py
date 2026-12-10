@@ -56,6 +56,19 @@ def sub(label, body):
     return f"<div class=sub><span class=lab>{E(label)}</span>{body}</div>" if body else ""
 
 
+def chips(items, name_key, body_keys):
+    """단어만 먼저 보이고, 누르면 설명이 펼쳐지는 꼴. 지면을 적게 쓴다."""
+    out = []
+    for x in items or []:
+        if not isinstance(x, dict):
+            continue
+        body = "".join(sub(lab, p(x[k])) if lab else p(x[k])
+                       for k, lab in body_keys if x.get(k))
+        out.append(f"<details class=chip><summary>{E(str(x.get(name_key,'')))}</summary>"
+                   f"<div class=chipbody>{body}</div></details>")
+    return f"<div class=chips>{''.join(out)}</div>" if out else ""
+
+
 # ---------- 새 글 ----------
 def render_new(ID, c):
     att = c.get("attribution") or {}
@@ -98,15 +111,14 @@ def render_new(ID, c):
         + block("원문에서 확인할 점", ul(fc.get("requires_verification")))
         + block("교과 연결", p(ach.get("primary_subject", "")) + ul(ach.get("standards"))
                 + sub("다른 교과", ul(ach.get("cross_subject"))))
-        + block("핵심 개념", ul(c.get("key_concepts")))
+        + block("핵심 개념 — 눌러서 뜻 보기",
+                chips(c.get("key_concepts"), "term", [("definition", "")]))
         + block("탐구 질문", f"<ol class=q>{qs}</ol>")
         + block("윤리 쟁점", p(eth.get("main_issue", "")) + ul(eth.get("perspectives"))
                 + sub("토론 질문", p(eth.get("discussion_question", ""))))
-        + block("진로", "<ul>" + "".join(
-            f"<li><b>{E(str(j.get('job','')))}</b> — {E(str(j.get('description','')))}"
-            + (f"<div class=sub><span class=lab>함께 일하는 사람</span>{E(str(j['works_with']))}</div>"
-               if j.get("works_with") else "") + "</li>"
-            for j in (car.get("related_jobs") or []) if isinstance(j, dict)) + "</ul>"
+        + block("진로 — 눌러서 펼쳐 보세요",
+                chips(car.get("related_jobs"), "job",
+                      [("description", ""), ("works_with", "함께 일하는 사람")])
                 + sub("어떻게 맞물리나", p(car.get("teamwork", "")))
                 + sub("관련 학과", p(car.get("university_departments", ""))))
         + block("더 공부할 것", ul(c.get("related_study_topics")))
@@ -179,6 +191,16 @@ ul,ol{padding-left:1.2em;margin:.3em 0} li{margin:.3em 0}
 .lab{display:inline-block;background:#eef3ee;color:#2e7d32;border-radius:5px;padding:0 6px;font-size:.82em;margin-right:4px}
 .old .lab{background:#e0e0e0;color:#666}
 .sub p{display:inline;margin:0} .sub ul{margin:.2em 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0}
+.chip{flex:0 0 auto}
+.chip>summary{list-style:none;cursor:pointer;background:#eef5ee;border:1px solid #cfe0cf;color:#2e7d32;
+  border-radius:999px;padding:3px 12px;font-size:.92em;white-space:nowrap}
+.chip>summary::-webkit-details-marker{display:none}
+.chip>summary::after{content:' +';color:#9ab79a}
+.chip[open]{flex:1 1 100%}
+.chip[open]>summary{border-radius:10px 10px 0 0;background:#2e7d32;color:#fff;border-color:#2e7d32}
+.chip[open]>summary::after{content:' −';color:#cfe0cf}
+.chipbody{border:1px solid #cfe0cf;border-top:none;border-radius:0 0 10px 10px;padding:8px 12px;background:#fbfdfb}
 pre{white-space:pre-wrap;background:#fafafa;padding:8px;border-radius:6px;font-size:.85em;font-family:inherit}
 .old pre{background:#e3e3e3}
 """
