@@ -4882,5 +4882,32 @@
       "page_file": "2026-12-09-5.html",
       "subject": "암·종양학"
     }
+  ],
+  "2026-12-10": [
+    {
+      "title": "Four tiny molecular changes reveal a new way to rewire living cells",
+      "page_file": "2026-12-10-1.html",
+      "subject": "세포생물학·이미징"
+    },
+    {
+      "title": "“Zombie cells” reveal a hidden weakness that could help fight aging",
+      "page_file": "2026-12-10-2.html",
+      "subject": "세포생물학·이미징"
+    },
+    {
+      "title": "Scientists discover a hidden way to control blood sugar without insulin",
+      "page_file": "2026-12-10-3.html",
+      "subject": "내분비·대사질환"
+    },
+    {
+      "title": "노화에 따른 혈액 줄기세포 돌연변이, 염증 및 암 발생 위험 높일 가능성",
+      "page_file": "2026-12-10-4.html",
+      "subject": "면역학·면역치료"
+    },
+    {
+      "title": "New cancer drug shrinks tumors by targeting a once “undruggable” mutation",
+      "page_file": "2026-12-10-5.html",
+      "subject": "암·종양학"
+    }
   ]
 }
