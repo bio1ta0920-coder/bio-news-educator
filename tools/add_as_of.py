@@ -17,6 +17,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from status_korean import ko_phases, ko_status
+
 OUT = Path("source_first_out")
 GEN = OUT / "regenerated"
 CACHE = OUT / "cache" / "roots"
@@ -59,9 +61,10 @@ def status_of(root: dict) -> str:
     rec = root.get("record") or {}
     bits = []
     if rec.get("phases"):
-        bits.append("단계 " + ", ".join(rec["phases"]) if isinstance(rec["phases"], list) else str(rec["phases"]))
+        raw = ", ".join(rec["phases"]) if isinstance(rec["phases"], list) else str(rec["phases"])
+        bits.append("임상 단계 " + ko_phases(raw))
     if rec.get("status"):
-        bits.append("상태 " + str(rec["status"]))
+        bits.append("진행 상태 " + ko_status(str(rec["status"])))
     if rec.get("primary_completion"):
         bits.append("주요 완료 예정 " + str(rec["primary_completion"]))
     return " · ".join(bits)
