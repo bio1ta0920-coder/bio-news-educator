@@ -1,0 +1,498 @@
+{
+ "found": [
+  {
+   "id": "2026-06-11-6",
+   "nct": "NCT07753993",
+   "sponsor": "AstraZeneca"
+  },
+  {
+   "id": "2026-09-25-5",
+   "nct": "NCT07380165",
+   "sponsor": "IntraBio Inc"
+  },
+  {
+   "id": "2026-09-28-5",
+   "nct": "NCT06794996",
+   "sponsor": "Vertex Pharmaceuticals Incorporated"
+  },
+  {
+   "id": "2026-09-29-4",
+   "nct": "NCT05595473",
+   "sponsor": "Rznomics, Inc."
+  },
+  {
+   "id": "2026-09-30-5",
+   "nct": "NCT05547061",
+   "sponsor": "Cellbion Co., Ltd."
+  },
+  {
+   "id": "2026-10-08-2",
+   "nct": "NCT00322387",
+   "sponsor": "Genzyme, a Sanofi Company"
+  },
+  {
+   "id": "2026-10-08-3",
+   "nct": "NCT03353350",
+   "sponsor": "Hanmi Pharmaceutical Company Limited"
+  },
+  {
+   "id": "2026-10-09-2",
+   "nct": "NCT06775041",
+   "sponsor": "PRG Science & Technology Co., Ltd."
+  },
+  {
+   "id": "2026-10-11-1",
+   "nct": "NCT05239741",
+   "sponsor": "Merck Sharp & Dohme LLC"
+  },
+  {
+   "id": "2026-10-12-5",
+   "nct": "NCT05952375",
+   "sponsor": "The Affiliated Hospital of Qingdao University"
+  },
+  {
+   "id": "2026-10-26-3",
+   "nct": "NCT05952375",
+   "sponsor": "The Affiliated Hospital of Qingdao University"
+  },
+  {
+   "id": "2026-10-27-3",
+   "nct": "NCT07088211",
+   "sponsor": "Shanghai Ninth People's Hospital Affiliated to Shanghai Jiao Tong University"
+  },
+  {
+   "id": "2026-10-28-4",
+   "nct": "NCT00823368",
+   "sponsor": "Seaside Therapeutics, Inc."
+  },
+  {
+   "id": "2026-10-31-1",
+   "nct": "NCT05643118",
+   "sponsor": "Olix Pharmaceuticals, Inc."
+  },
+  {
+   "id": "2026-11-06-1",
+   "nct": "NCT07514338",
+   "sponsor": "Pharming Technologies B.V."
+  },
+  {
+   "id": "2026-11-08-2",
+   "nct": "NCT06252220",
+   "sponsor": "NeuroBo Pharmaceuticals Inc."
+  },
+  {
+   "id": "2026-11-10-5",
+   "nct": "NCT06019637",
+   "sponsor": "Novartis Pharmaceuticals"
+  },
+  {
+   "id": "2026-11-12-1",
+   "nct": "NCT06204809",
+   "sponsor": "PepGen Inc"
+  },
+  {
+   "id": "2026-11-26-1",
+   "nct": "NCT06813911",
+   "sponsor": "Novartis Pharmaceuticals"
+  },
+  {
+   "id": "2026-06-26-5",
+   "nct": "NCT07952672",
+   "sponsor": "Legend Biotech USA Inc"
+  },
+  {
+   "id": "2026-06-28-1",
+   "nct": "NCT05681351",
+   "sponsor": "Ionis Pharmaceuticals, Inc."
+  },
+  {
+   "id": "2026-06-30-4",
+   "nct": "NCT07805954",
+   "sponsor": "Revolution Medicines, Inc."
+  },
+  {
+   "id": "2026-07-04-5",
+   "nct": "NCT05338931",
+   "sponsor": "AbClon"
+  },
+  {
+   "id": "2026-07-06-4",
+   "nct": "NCT07719361",
+   "sponsor": "Flare Therapeutics Inc."
+  },
+  {
+   "id": "2026-07-09-4",
+   "nct": "NCT07161310",
+   "sponsor": "Goethe University"
+  },
+  {
+   "id": "2026-07-11-4",
+   "nct": "NCT07342244",
+   "sponsor": "Donghua Zhang"
+  },
+  {
+   "id": "2026-07-14-5",
+   "nct": "NCT07947121",
+   "sponsor": "GlaxoSmithKline"
+  },
+  {
+   "id": "2026-07-15-4",
+   "nct": "NCT05656235",
+   "sponsor": "Sidney Kimmel Comprehensive Cancer Center at Johns Hopkins"
+  },
+  {
+   "id": "2026-07-17-3",
+   "nct": "NCT07088211",
+   "sponsor": "Shanghai Ninth People's Hospital Affiliated to Shanghai Jiao Tong University"
+  },
+  {
+   "id": "2026-07-20-1",
+   "nct": "NCT05399888",
+   "sponsor": "Biogen"
+  },
+  {
+   "id": "2026-07-25-5",
+   "nct": "NCT06353022",
+   "sponsor": "Nantes University Hospital"
+  },
+  {
+   "id": "2026-07-30-2",
+   "nct": "NCT00992199",
+   "sponsor": "Fudan University"
+  },
+  {
+   "id": "2026-08-01-4",
+   "nct": "NCT06531109",
+   "sponsor": "Pfizer"
+  },
+  {
+   "id": "2026-08-04-4",
+   "nct": "NCT04428476",
+   "sponsor": "Capricor Inc."
+  },
+  {
+   "id": "2026-08-07-3",
+   "nct": "NCT06864143",
+   "sponsor": "ModernaTX, Inc."
+  },
+  {
+   "id": "2026-08-08-4",
+   "nct": "NCT06590480",
+   "sponsor": "Replimune, Inc."
+  },
+  {
+   "id": "2026-08-08-5",
+   "nct": "NCT06864143",
+   "sponsor": "ModernaTX, Inc."
+  },
+  {
+   "id": "2026-08-10-1",
+   "nct": "NCT06470828",
+   "sponsor": "Takeda"
+  },
+  {
+   "id": "2026-08-16-3",
+   "nct": "NCT07229339",
+   "sponsor": "Jonsson Comprehensive Cancer Center"
+  },
+  {
+   "id": "2026-08-18-2",
+   "nct": "NCT04686305",
+   "sponsor": "AstraZeneca"
+  },
+  {
+   "id": "2026-08-20-4",
+   "nct": "NCT02731001",
+   "sponsor": "Technische Universität Dresden"
+  },
+  {
+   "id": "2026-08-21-2",
+   "nct": "NCT06322667",
+   "sponsor": "Eisai Co., Ltd."
+  },
+  {
+   "id": "2026-08-21-4",
+   "nct": "NCT06623422",
+   "sponsor": "Merck Sharp & Dohme LLC"
+  },
+  {
+   "id": "2026-08-28-2",
+   "nct": "NCT06282575",
+   "sponsor": "Jazz Pharmaceuticals"
+  },
+  {
+   "id": "2026-09-02-2",
+   "nct": "NCT05630807",
+   "sponsor": "GlaxoSmithKline"
+  },
+  {
+   "id": "2026-09-05-2",
+   "nct": "NCT07224763",
+   "sponsor": "United Therapeutics"
+  },
+  {
+   "id": "2026-09-05-5",
+   "nct": "NCT06864143",
+   "sponsor": "ModernaTX, Inc."
+  },
+  {
+   "id": "2026-09-07-2",
+   "nct": "NCT06128551",
+   "sponsor": "Revolution Medicines, Inc."
+  },
+  {
+   "id": "2026-09-08-4",
+   "nct": "NCT07960355",
+   "sponsor": "Ionis Pharmaceuticals, Inc."
+  },
+  {
+   "id": "2026-09-14-3",
+   "nct": "NCT07885332",
+   "sponsor": "Ruijin Hospital"
+  },
+  {
+   "id": "2026-09-14-4",
+   "nct": "NCT07803783",
+   "sponsor": "MediLink Therapeutics (Suzhou) Co., Ltd."
+  },
+  {
+   "id": "2026-09-15-4",
+   "nct": "NCT06616766",
+   "sponsor": "Yuhan Corporation"
+  }
+ ],
+ "miss": [
+  {
+   "id": "2026-06-08-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-06-09-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-06-10-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-06-11-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-06-16-4",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-09-25-3",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-09-25-4",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-10-01-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-10-02-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-10-04-1",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-10-04-2",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-10-04-3",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-10-12-2",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-10-13-1",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-10-13-4",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-10-13-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-10-26-4",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-10-26-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-10-27-2",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-11-06-2",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-11-06-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-11-12-4",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-11-18-2",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-11-18-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-11-24-3",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-12-08-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-06-18-3",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-06-19-4",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-06-19-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-06-22-1",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-06-23-1",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-06-27-2",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-06-28-2",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-06-28-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-06-29-4",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-07-08-3",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-07-10-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-07-16-1",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-07-17-4",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-07-21-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-07-27-4",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-08-01-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-08-09-3",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-08-15-3",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-08-16-1",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-08-25-3",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-08-25-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-08-28-1",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-08-29-2",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-08-30-3",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-09-01-2",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-09-01-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-09-11-2",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-09-12-3",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-09-13-1",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-09-16-5",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-09-19-2",
+   "why": "맞는 임상 기록 없음"
+  },
+  {
+   "id": "2026-09-19-5",
+   "why": "맞는 임상 기록 없음"
+  }
+ ]
+}

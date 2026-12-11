@@ -292,18 +292,23 @@ def cmd_view() -> None:
                     f"<details><summary>기업 생태계 — 어디서 일하게 되나</summary>"
                     f"<p>{E((c.get('industry_map') or {}).get('who_made_it',''))}</p>"
                     f"<p>{E((c.get('industry_map') or {}).get('ecosystem',''))}</p>"
-                    f"<p>{E((c.get('industry_map') or {}).get('money_and_scale',''))}</p></details>"
+                    f"<p>{E((c.get('industry_map') or {}).get('money_and_scale',''))}</p>"
+                    + (f"<p class=src>일반 지식으로 덧붙인 이름: "
+                       f"{E(' · '.join((c.get('industry_map') or {}).get('names_from_general_knowledge') or []))}"
+                       f" — {E((c.get('industry_map') or {}).get('names_note',''))}</p>"
+                       if (c.get('industry_map') or {}).get('names_from_general_knowledge') else "")
+                    + "</details>"
                     f"<details><summary>펼쳐 보기 (교과 연결·탐구 질문)</summary>"
                     f"<p><b>교과</b> {E((c.get('achievement_standards') or {}).get('primary_subject',''))}</p>"
                     f"<p><b>사실 확인</b></p><ul>{facts}</ul><p><b>핵심 개념</b></p><ul>{concepts}</ul>"
                     f"<p><b>탐구 질문</b></p><ol>{qs}</ol>"
                     f"<p><b>윤리 질문</b> {E((c.get('ethical_issues') or {}).get('discussion_question',''))}</p></details>")
             rel = c.get("related_by_root") or {}
-        if rel.get("글"):
-            links = " · ".join(f"{E(o['id'])} 「{E(o['title'])}」" for o in rel["글"])
-            body += (f"<p class=src>같은 논문을 다룬 다른 글: {links}<br>"
-                     f"{E(rel.get('안내',''))}</p>")
-        src = (f"<p class=src>원자료: {E(att.get('journal_or_publisher',''))} 「{E(att.get('title',''))}」 "
+            if rel.get("글"):
+                links = " · ".join(f"{E(o['id'])} 「{E(o['title'])}」" for o in rel["글"])
+                body += (f"<p class=src>같은 논문을 다룬 다른 글: {links}<br>"
+                         f"{E(rel.get('안내',''))}</p>")
+            src = (f"<p class=src>원자료: {E(att.get('journal_or_publisher',''))} 「{E(att.get('title',''))}」 "
                    f"<a href='{E(att.get('url',''))}'>원자료 읽으러 가기</a><br>이용 조건: {E(att.get('license',''))}<br>{E(att.get('notice',''))}</p>")
         else:
             src = "".join(f"<p class=src><a href='{E(l['url'])}'>{E(l['label'])}</a></p>" for l in c.get("links", []))
