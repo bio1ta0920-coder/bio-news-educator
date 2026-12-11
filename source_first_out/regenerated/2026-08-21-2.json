@@ -308,5 +308,15 @@
  "press_removed_reason": "원자료가 이 소식과 같은 일인지 확인되지 않아 링크를 뗌",
  "press_removed_on": "2026-12-11",
  "root_match": "의심",
- "root_match_why": "에자이 레켐비는 맞지만 ARIA 안전성 관찰, 혈액 바이오마커 아님"
+ "root_match_why": "에자이 레켐비는 맞지만 ARIA 안전성 관찰, 혈액 바이오마커 아님",
+ "as_of": {
+  "made_on": "2026-12-11",
+  "source_published": "2024-02",
+  "source_checked_on": "2026-12-11",
+  "status_then": "상태 RECRUITING · 주요 완료 예정 2027-12-31",
+  "lookup": {
+   "임상시험 등록번호": "NCT06322667"
+  },
+  "안내": "이 글은 2026-12-11에 만들었습니다. 원자료는 2024-02 기준이라, 그 뒤로 상황이 바뀌었을 수 있습니다."
+ }
 }

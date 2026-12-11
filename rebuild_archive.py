@@ -308,6 +308,12 @@ def cmd_view() -> None:
                 links = " · ".join(f"{E(o['id'])} 「{E(o['title'])}」" for o in rel["글"])
                 body += (f"<p class=src>같은 논문을 다룬 다른 글: {links}<br>"
                          f"{E(rel.get('안내',''))}</p>")
+            ao = c.get("as_of") or {}
+            if ao.get("안내"):
+                keys = " · ".join(f"{E(k)} {E(v)}" for k, v in (ao.get("lookup") or {}).items())
+                body += (f"<p class=src>{E(ao['안내'])}"
+                         + (f"<br>그때 원자료에 적힌 상태: {E(ao.get('status_then',''))}" if ao.get("status_then") else "")
+                         + (f"<br>다시 찾아볼 때: {keys}" if keys else "") + "</p>")
             src = (f"<p class=src>원자료: {E(att.get('journal_or_publisher',''))} 「{E(att.get('title',''))}」 "
                    f"<a href='{E(att.get('url',''))}'>원자료 읽으러 가기</a><br>이용 조건: {E(att.get('license',''))}<br>{E(att.get('notice',''))}</p>")
         else:

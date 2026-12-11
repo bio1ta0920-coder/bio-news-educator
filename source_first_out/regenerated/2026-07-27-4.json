@@ -318,5 +318,15 @@
  "press_removed_reason": "원자료가 이 소식과 같은 일인지 확인되지 않아 링크를 뗌",
  "press_removed_on": "2026-12-11",
  "root_match": "의심",
- "root_match_why": "같은 국산 mRNA 백신이나 원자료는 1상 개시가 담긴 1주년 성과 보고"
+ "root_match_why": "같은 국산 mRNA 백신이나 원자료는 1상 개시가 담긴 1주년 성과 보고",
+ "as_of": {
+  "made_on": "2026-12-11",
+  "source_published": "2026-12-11",
+  "source_checked_on": "2026-12-11",
+  "status_then": "",
+  "lookup": {
+   "원자료 주소": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156764891&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-11&endDate=2026-12-11&srchWord=질병청 국산&period="
+  },
+  "안내": "이 글은 2026-12-11에 만들었습니다. 원자료는 2026-12-11 기준이라, 그 뒤로 상황이 바뀌었을 수 있습니다."
+ }
 }

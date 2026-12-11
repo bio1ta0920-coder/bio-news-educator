@@ -302,5 +302,15 @@
  "press_removed_reason": "원자료가 이 소식과 같은 일인지 확인되지 않아 링크를 뗌",
  "press_removed_on": "2026-12-11",
  "root_match": "의심",
- "root_match_why": "허가받은 mRNA-1010이 아니라 mRNA-1083 복합백신 2상 기록"
+ "root_match_why": "허가받은 mRNA-1010이 아니라 mRNA-1083 복합백신 2상 기록",
+ "as_of": {
+  "made_on": "2026-12-11",
+  "source_published": "2025-03",
+  "source_checked_on": "2026-12-11",
+  "status_then": "단계 PHASE2 · 상태 COMPLETED · 주요 완료 예정 2025-10-13",
+  "lookup": {
+   "임상시험 등록번호": "NCT06864143"
+  },
+  "안내": "이 글은 2026-12-11에 만들었습니다. 원자료는 2025-03 기준이라, 그 뒤로 상황이 바뀌었을 수 있습니다."
+ }
 }

@@ -318,5 +318,15 @@
  "press_removed_reason": "원자료가 이 소식과 같은 일인지 확인되지 않아 링크를 뗌",
  "press_removed_on": "2026-12-11",
  "root_match": "의심",
- "root_match_why": "dMMR 대장암 면역치료 분야만 같고 약을 확인 못 함"
+ "root_match_why": "dMMR 대장암 면역치료 분야만 같고 약을 확인 못 함",
+ "as_of": {
+  "made_on": "2026-12-11",
+  "source_published": "2022-04",
+  "source_checked_on": "2026-12-11",
+  "status_then": "단계 PHASE3 · 상태 ACTIVE_NOT_RECRUITING · 주요 완료 예정 2028-09-19",
+  "lookup": {
+   "임상시험 등록번호": "NCT05239741"
+  },
+  "안내": "이 글은 2026-12-11에 만들었습니다. 원자료는 2022-04 기준이라, 그 뒤로 상황이 바뀌었을 수 있습니다."
+ }
 }

@@ -311,5 +311,15 @@
  "press_removed_reason": "원자료가 이 소식과 같은 일인지 확인되지 않아 링크를 뗌",
  "press_removed_on": "2026-12-11",
  "root_match": "의심",
- "root_match_why": "둘 다 첨단재생바이오 산업화지만 원자료는 기업 간담회 개최 소식"
+ "root_match_why": "둘 다 첨단재생바이오 산업화지만 원자료는 기업 간담회 개최 소식",
+ "as_of": {
+  "made_on": "2026-12-11",
+  "source_published": "2026-12-11",
+  "source_checked_on": "2026-12-11",
+  "status_then": "",
+  "lookup": {
+   "원자료 주소": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156740682&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-11&endDate=2026-12-11&srchWord=세포 유전자치료제&period="
+  },
+  "안내": "이 글은 2026-12-11에 만들었습니다. 원자료는 2026-12-11 기준이라, 그 뒤로 상황이 바뀌었을 수 있습니다."
+ }
 }

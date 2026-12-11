@@ -292,5 +292,15 @@
  "press_removed_reason": "원자료가 이 소식과 같은 일인지 확인되지 않아 링크를 뗌",
  "press_removed_on": "2026-12-11",
  "root_match": "의심",
- "root_match_why": "둘 다 수술로봇 특허지만 원자료는 기업 방문 간담회, 보고서는 각주로만 인용"
+ "root_match_why": "둘 다 수술로봇 특허지만 원자료는 기업 방문 간담회, 보고서는 각주로만 인용",
+ "as_of": {
+  "made_on": "2026-12-11",
+  "source_published": "2026-12-11",
+  "source_checked_on": "2026-12-11",
+  "status_then": "",
+  "lookup": {
+   "원자료 주소": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790326&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-11&endDate=2026-12-11&srchWord=수술로봇의 정밀제어&period="
+  },
+  "안내": "이 글은 2026-12-11에 만들었습니다. 원자료는 2026-12-11 기준이라, 그 뒤로 상황이 바뀌었을 수 있습니다."
+ }
 }
