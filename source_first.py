@@ -285,7 +285,7 @@ def _europepmc_once(doi: str):
     }
 
 
-def europepmc_fulltext(pmcid: str, limit: int = 12000) -> str:
+def europepmc_fulltext(pmcid: str, limit: int = 24000) -> str:
     """이용 조건이 확인된(CC BY) 공개본의 본문 글. 그림·표·참고문헌은 빼고 글만."""
     if not pmcid:
         return ""
@@ -309,7 +309,7 @@ def europepmc_fulltext(pmcid: str, limit: int = 12000) -> str:
     return text
 
 
-def _funding_text(soup, limit: int = 900) -> str:
+def _funding_text(soup, limit: int = 1500) -> str:
     """공개본에서 연구비 출처와 감사의 말만 모은다. 본문을 자를 때 함께 잘리지 않게."""
     parts = []
     for tag in soup.find_all(["funding-statement", "award-group", "funding-source", "ack"]):
