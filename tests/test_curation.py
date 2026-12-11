@@ -166,5 +166,27 @@ class CurationTests(unittest.TestCase):
                 namespace['parse_args']()
 
 
+class FieldGroupTest(unittest.TestCase):
+    """분야를 늘리거나 큰 갈래를 바꿀 때 한쪽만 고치고 넘어가지 못하게 막는다."""
+
+    def test_every_field_belongs_to_exactly_one_group(self):
+        from curation import BIO_FIELDS, FIELD_GROUPS
+        listed = [f for fields in FIELD_GROUPS.values() for f in fields]
+        self.assertEqual(sorted(listed), sorted(set(listed)), '한 분야가 두 갈래에 들어 있습니다')
+        self.assertEqual(set(listed), set(BIO_FIELDS),
+                         f'갈래 표에 없는 분야: {set(BIO_FIELDS) - set(listed)} / '
+                         f'분야 목록에 없는 이름: {set(listed) - set(BIO_FIELDS)}')
+
+    def test_no_group_is_too_small_to_make_a_report(self):
+        """큰 갈래는 레포트 한 편 거리가 되게 분야를 둘 이상 품는다."""
+        from curation import FIELD_GROUPS
+        thin = {g: fs for g, fs in FIELD_GROUPS.items() if len(fs) < 2}
+        self.assertEqual(thin, {}, f'분야가 하나뿐인 갈래: {thin}')
+
+    def test_group_of_does_not_crash_on_unknown_field(self):
+        from curation import NO_GROUP, group_of
+        self.assertEqual(group_of('없는 분야'), NO_GROUP)
+
+
 if __name__ == '__main__':
     unittest.main()

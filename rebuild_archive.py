@@ -25,6 +25,7 @@ from pathlib import Path
 from threading import Lock
 
 import source_first as sf
+from curation import group_of
 
 from pipeline import locate
 
@@ -320,7 +321,7 @@ def cmd_view() -> None:
             src = "".join(f"<p class=src><a href='{E(l['url'])}'>{E(l['label'])}</a></p>" for l in c.get("links", []))
             src += f"<p class=src>카드가 된 까닭: {E(c.get('reason',''))}</p>"
         oldq = "".join(f"<li>{E(q)}</li>" for q in (o.get("inquiry_questions") or [])[:5]) if isinstance(o.get("inquiry_questions"), list) else E(str(o.get("inquiry_questions", ""))[:600])
-        parts.append(f"""<section><div class=new><span class=tag>{E(c.get('kind',''))}</span> <span class=meta>{E(i)} · {E(c.get('bio_field',''))}</span>
+        parts.append(f"""<section><div class=new><span class=tag>{E(c.get('kind',''))}</span> <span class=meta>{E(i)} · {E(group_of(c.get('bio_field','')))} ▸ {E(c.get('bio_field',''))}</span>
 <h2>{E(c.get('title',''))}</h2><p>{E(c.get('what_happened',''))}</p><p class=btn>👍 좋아요 · 👎 싫어요</p>{body}{src}</div>
 <div class=old><span class=tag2>옛 글</span><h3>{E(o.get('title',''))}</h3><p>{E(str(o.get('summary',''))[:500])}</p><ul>{oldq}</ul><p class=src>{E(o.get('source',''))}</p></div></section>""")
     page = f"""<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>리보솜 페이퍼 새 양식 시험 20편</title>
