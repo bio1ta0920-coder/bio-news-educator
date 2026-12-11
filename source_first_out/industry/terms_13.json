@@ -1,0 +1,649 @@
+{
+ "2026-10-25-5": {
+  "type": "동향",
+  "en": [
+   "photosynthesis",
+   "energy transfer",
+   "light harvesting"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "광합성",
+   "에너지 전달"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-26-3": {
+  "type": "임상",
+  "en": [
+   "arcotatug tabatecan",
+   "Takeda",
+   "claudin 18.2",
+   "gastric cancer"
+  ],
+  "drugs": [
+   "arcotatug tabatecan"
+  ],
+  "orgs": [
+   "Takeda"
+  ],
+  "ko": [
+   "클라우딘18.2",
+   "항체-약물접합체"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-26-4": {
+  "type": "허가",
+  "en": [
+   "tovecimig",
+   "Compass Therapeutics",
+   "biliary tract cancer"
+  ],
+  "drugs": [
+   "tovecimig"
+  ],
+  "orgs": [
+   "Compass Therapeutics"
+  ],
+  "ko": [
+   "담도암",
+   "이중항체"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-26-5": {
+  "type": "임상",
+  "en": [
+   "ivonescimab",
+   "Summit Therapeutics",
+   "tumor microenvironment"
+  ],
+  "drugs": [
+   "ivonescimab"
+  ],
+  "orgs": [
+   "Summit Therapeutics"
+  ],
+  "ko": [
+   "이중항체",
+   "종양미세환경"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-27-2": {
+  "type": "거래",
+  "en": [
+   "Roche",
+   "lung cancer",
+   "acquisition"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Roche"
+  ],
+  "ko": [
+   "로슈",
+   "폐암",
+   "인수"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-27-3": {
+  "type": "임상",
+  "en": [
+   "sacituzumab tirumotecan",
+   "Merck",
+   "Sichuan Kelun-Biotech",
+   "TROP2"
+  ],
+  "drugs": [
+   "sacituzumab tirumotecan"
+  ],
+  "orgs": [
+   "Merck",
+   "Sichuan Kelun-Biotech"
+  ],
+  "ko": [
+   "항체-약물접합체",
+   "공동개발"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-27-4": {
+  "type": "기관발표",
+  "en": [
+   "Alteogen",
+   "subcutaneous",
+   "antibody-drug conjugate"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Alteogen"
+  ],
+  "ko": [
+   "알테오젠",
+   "피하주사",
+   "ESMO"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-28-4": {
+  "type": "임상",
+  "en": [
+   "gene therapy",
+   "safety",
+   "efficacy"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "유전자치료제",
+   "사망",
+   "유효성"
+  ],
+  "sure": "낮음"
+ },
+ "2026-10-28-5": {
+  "type": "동향",
+  "en": [
+   "immune health",
+   "immune profiling"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "면역 건강",
+   "의료"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-29-2": {
+  "type": "동향",
+  "en": [
+   "mRNA therapeutics",
+   "market"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "mRNA 치료제",
+   "시장 동향"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-29-4": {
+  "type": "기관발표",
+  "en": [
+   "artificial skin",
+   "skin substitute",
+   "contraction"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "인공피부",
+   "피부 이식"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-30-1": {
+  "type": "기관발표",
+  "en": [
+   "mini ecosystem",
+   "mesocosm",
+   "environmental pollution",
+   "plant"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "미니 생태계",
+   "환경오염"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-30-2": {
+  "type": "기관발표",
+  "en": [
+   "microplastics",
+   "polystyrene",
+   "lung inflammation"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "플라스틱",
+   "폐 염증"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-30-4": {
+  "type": "기관발표",
+  "en": [
+   "CRISPR",
+   "DNA damage",
+   "DNA repair"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "유전자 가위",
+   "DNA 복구"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-31-1": {
+  "type": "임상",
+  "en": [
+   "OliX Pharmaceuticals",
+   "macular degeneration",
+   "RNAi"
+  ],
+  "drugs": [],
+  "orgs": [
+   "OliX Pharmaceuticals"
+  ],
+  "ko": [
+   "올릭스",
+   "황반변성",
+   "임상2a상"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-01-2": {
+  "type": "동향",
+  "en": [
+   "leucine",
+   "mitochondria",
+   "muscle"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "류신",
+   "근육",
+   "세포"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-02-2": {
+  "type": "동향",
+  "en": [
+   "ape fossil",
+   "Egypt",
+   "human origins"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "유인원 화석",
+   "인류 기원"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-03-1": {
+  "type": "동향",
+  "en": [
+   "siRNA",
+   "licensing",
+   "big pharma"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "siRNA",
+   "빅파마",
+   "기술이전"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-03-2": {
+  "type": "동향",
+  "en": [
+   "wildlife trade",
+   "species",
+   "monitoring"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "생물 거래",
+   "야생생물"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-03-3": {
+  "type": "기관발표",
+  "en": [
+   "obesity",
+   "type 2 diabetes",
+   "adipose tissue inflammation"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "비만",
+   "당뇨병",
+   "염증"
+  ],
+  "sure": "보통"
+ },
+ "2026-11-03-5": {
+  "type": "동향",
+  "en": [
+   "genome editing therapeutics",
+   "market"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "유전자 가위",
+   "치료제",
+   "시장 동향"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-04-5": {
+  "type": "동향",
+  "en": [
+   "personalized cancer vaccine",
+   "neoantigen"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "항암백신",
+   "맞춤형"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-05-1": {
+  "type": "동향",
+  "en": [
+   "ecosystems",
+   "conservation",
+   "rewilding"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "생태계",
+   "보전"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-06-1": {
+  "type": "거래",
+  "en": [
+   "napazimone",
+   "Pharming Group",
+   "Yungjin Pharmaceutical",
+   "mitochondrial disease"
+  ],
+  "drugs": [
+   "napazimone"
+  ],
+  "orgs": [
+   "Pharming Group",
+   "Yungjin Pharmaceutical"
+  ],
+  "ko": [
+   "미토콘드리아 질환",
+   "기술이전"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-06-2": {
+  "type": "허가",
+  "en": [
+   "obesity drug",
+   "pediatric myopia",
+   "approval"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "비만치료제",
+   "소아근시",
+   "허가"
+  ],
+  "sure": "낮음"
+ },
+ "2026-11-06-3": {
+  "type": "동향",
+  "en": [
+   "stem cell",
+   "Parkinson's disease",
+   "dopaminergic neuron"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "줄기세포",
+   "파킨슨병"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-06-5": {
+  "type": "임상",
+  "en": [
+   "Verismo Therapeutics",
+   "CAR-T",
+   "hematologic malignancy"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Verismo Therapeutics",
+   "HLB Innovation"
+  ],
+  "ko": [
+   "카티 치료제",
+   "혈액암"
+  ],
+  "sure": "보통"
+ },
+ "2026-11-08-1": {
+  "type": "동향",
+  "en": [
+   "biodiversity",
+   "land abandonment"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "생물다양성",
+   "인간 활동"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-08-2": {
+  "type": "임상",
+  "en": [
+   "DA-1726",
+   "MetaVia",
+   "obesity",
+   "liver fat"
+  ],
+  "drugs": [
+   "DA-1726"
+  ],
+  "orgs": [
+   "MetaVia",
+   "Dong-A ST"
+  ],
+  "ko": [
+   "비만",
+   "임상1상",
+   "간 지방"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-09-4": {
+  "type": "동향",
+  "en": [
+   "organoid",
+   "cell therapy",
+   "overgrowth"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "오가노이드",
+   "치료제",
+   "이상 증식"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-10-1": {
+  "type": "동향",
+  "en": [
+   "bird",
+   "conservation",
+   "extinction"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "멸종",
+   "보전 노력"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-10-5": {
+  "type": "임상",
+  "en": [
+   "Zolgensma",
+   "onasemnogene abeparvovec",
+   "Novartis",
+   "spinal muscular atrophy"
+  ],
+  "drugs": [
+   "Zolgensma",
+   "onasemnogene abeparvovec"
+  ],
+  "orgs": [
+   "Novartis"
+  ],
+  "ko": [
+   "졸겐스마",
+   "척수성근위축증",
+   "벡터 삽입"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-12-1": {
+  "type": "임상",
+  "en": [
+   "PGN-EDODM1",
+   "PepGen",
+   "myotonic dystrophy"
+  ],
+  "drugs": [
+   "PGN-EDODM1"
+  ],
+  "orgs": [
+   "PepGen"
+  ],
+  "ko": [
+   "근긴장이영양증",
+   "임상2상"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-12-2": {
+  "type": "동향",
+  "en": [
+   "biodiversity",
+   "depopulation",
+   "rural"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "생물다양성",
+   "농촌 쇠퇴"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-12-4": {
+  "type": "임상",
+  "en": [
+   "ristoglogene autotemcel",
+   "Beam Therapeutics",
+   "base editing"
+  ],
+  "drugs": [
+   "ristoglogene autotemcel"
+  ],
+  "orgs": [
+   "Beam Therapeutics"
+  ],
+  "ko": [
+   "염기편집",
+   "세포치료제"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-13-4": {
+  "type": "동향",
+  "en": [
+   "RSV vaccine",
+   "respiratory syncytial virus",
+   "infection"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "RSV 백신",
+   "감염 감소"
+  ],
+  "sure": "높음"
+ },
+ "2026-11-13-5": {
+  "type": "동향",
+  "en": [
+   "brain atlas",
+   "single-cell",
+   "disease"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "뇌 지도",
+   "질병"
+  ],
+  "sure": "보통"
+ },
+ "2026-11-15-1": {
+  "type": "기관발표",
+  "en": [
+   "muscle on a chip",
+   "organ-on-a-chip",
+   "glucose"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "근육 칩",
+   "혈당",
+   "운동"
+  ],
+  "sure": "보통"
+ },
+ "2026-11-15-2": {
+  "type": "동향",
+  "en": [
+   "body mass index",
+   "obesity diagnosis"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "체질량지수",
+   "비만 진단"
+  ],
+  "sure": "높음"
+ }
+}

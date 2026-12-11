@@ -1,0 +1,314 @@
+{
+  "2026-10-14-1": {
+    "type": "기관발표",
+    "en": ["National Cancer Center Korea", "organoid", "metastatic colorectal cancer", "tumor evolution"],
+    "drugs": [],
+    "orgs": ["National Cancer Center Korea"],
+    "ko": ["국립암센터", "오가노이드", "전이성 대장암"],
+    "sure": "높음"
+  },
+  "2026-10-14-2": {
+    "type": "기관발표",
+    "en": ["Chonnam National University Hwasun Hospital", "CAR-NK", "regulator"],
+    "drugs": [],
+    "orgs": ["Chonnam National University Hwasun Hospital"],
+    "ko": ["화순전남대학교병원", "CAR-NK", "조절인자"],
+    "sure": "높음"
+  },
+  "2026-10-14-3": {
+    "type": "정책",
+    "en": ["ARPA-H Korea", "long-term immunity vaccine", "latent infection"],
+    "drugs": [],
+    "orgs": ["Korea ARPA-H Project"],
+    "ko": ["한국형 ARPA-H", "장기면역 백신", "잠복감염"],
+    "sure": "보통"
+  },
+  "2026-10-14-4": {
+    "type": "동향",
+    "en": ["artificial intelligence", "cancer detection", "disease risk prediction"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["AI 진단", "암 예측"],
+    "sure": "높음"
+  },
+  "2026-10-14-5": {
+    "type": "임상",
+    "en": ["alpha emitter", "radiopharmaceutical", "phase 3", "cancer"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["알파선", "항암제", "3상"],
+    "sure": "낮음"
+  },
+  "2026-10-15-1": {
+    "type": "기관발표",
+    "en": ["fluorescent cuttlefish", "gene editing", "Sepia", "germline"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["형광 갑오징어", "유전자 편집"],
+    "sure": "보통"
+  },
+  "2026-10-15-2": {
+    "type": "기관발표",
+    "en": ["idursulfase beta", "Hunterase", "GC Biopharma", "Hunter syndrome", "hypersensitivity"],
+    "drugs": ["idursulfase beta", "Hunterase"],
+    "orgs": ["GC Biopharma"],
+    "ko": ["헌터증후군 치료제", "과민반응", "분석법"],
+    "sure": "높음"
+  },
+  "2026-10-15-3": {
+    "type": "동향",
+    "en": ["gene editing", "CRISPR", "GMO regulation", "patent"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["유전자 가위", "GMO", "원천특허"],
+    "sure": "높음"
+  },
+  "2026-10-16-1": {
+    "type": "동향",
+    "en": ["Korean biotech", "next-generation drug development"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["K바이오", "차세대 신약"],
+    "sure": "보통"
+  },
+  "2026-10-16-2": {
+    "type": "동향",
+    "en": ["cancer immunotherapy", "obesity drug", "biomedical data", "drug candidate"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["바이오데이터", "신약 후보물질", "비만치료"],
+    "sure": "보통"
+  },
+  "2026-10-16-3": {
+    "type": "동향",
+    "en": ["artificial intelligence", "biotechnology innovation", "big pharma"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["AI", "바이오 혁신", "빅파마"],
+    "sure": "보통"
+  },
+  "2026-10-16-4": {
+    "type": "임상",
+    "en": ["Artiva Biotherapeutics", "CAR-NK", "autoimmune disease", "GC Cell"],
+    "drugs": [],
+    "orgs": ["Artiva Biotherapeutics", "GC Cell"],
+    "ko": ["아티바", "CAR-NK", "류마티스학회"],
+    "sure": "보통"
+  },
+  "2026-10-16-5": {
+    "type": "동향",
+    "en": ["tumor microenvironment", "cancer ecosystem", "treatment"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["종양 미세환경", "암세포"],
+    "sure": "보통"
+  },
+  "2026-10-17-1": {
+    "type": "정책",
+    "en": ["embryo genetic testing", "prenatal genetic testing", "Pearson syndrome"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["배아·태아 유전자검사", "피어슨 증후군", "질환 확대"],
+    "sure": "높음"
+  },
+  "2026-10-17-2": {
+    "type": "동향",
+    "en": ["recombinant biopharmaceutical", "export", "Korea"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["유전자재조합의약품", "수출"],
+    "sure": "보통"
+  },
+  "2026-10-17-4": {
+    "type": "기관발표",
+    "en": ["KRIBB", "theranostic", "anticancer compound", "cancer diagnosis"],
+    "drugs": [],
+    "orgs": ["Korea Research Institute of Bioscience and Biotechnology"],
+    "ko": ["생명연", "항암 효능물질", "진단·치료"],
+    "sure": "높음"
+  },
+  "2026-10-17-5": {
+    "type": "임상",
+    "en": ["VCB-1102", "Vaxcell-Bio", "hepatocellular carcinoma", "phase 2a"],
+    "drugs": ["VCB-1102"],
+    "orgs": ["Vaxcell-Bio Therapeutics"],
+    "ko": ["박셀바이오", "간암", "2a상"],
+    "sure": "높음"
+  },
+  "2026-10-19-1": {
+    "type": "임상",
+    "en": ["Artiva Biotherapeutics", "NK cell therapy", "autoimmune disease", "GC Cell"],
+    "drugs": [],
+    "orgs": ["Artiva Biotherapeutics", "GC Cell"],
+    "ko": ["아티바", "NK세포", "자가면역"],
+    "sure": "보통"
+  },
+  "2026-10-19-3": {
+    "type": "허가",
+    "en": ["lirafugratinib", "Lyrfigtu", "FGFR2", "HLB", "accelerated approval"],
+    "drugs": ["lirafugratinib", "Lyrfigtu"],
+    "orgs": ["HLB"],
+    "ko": ["가속승인", "FGFR2 저해제", "리픽투"],
+    "sure": "높음"
+  },
+  "2026-10-19-4": {
+    "type": "거래",
+    "en": ["AstraZeneca", "insitro", "MASH", "cardiomyopathy"],
+    "drugs": [],
+    "orgs": ["AstraZeneca", "insitro"],
+    "ko": ["아스트라제네카", "대사이상지방간염", "공동연구"],
+    "sure": "높음"
+  },
+  "2026-10-20-3": {
+    "type": "기관발표",
+    "en": ["Y-Biologics", "antibody cytokine fusion", "multispecific antibody", "SITC"],
+    "drugs": [],
+    "orgs": ["Y-Biologics"],
+    "ko": ["와이바이오", "다중항체", "사이토카인 융합체"],
+    "sure": "보통"
+  },
+  "2026-10-20-4": {
+    "type": "임상",
+    "en": ["VS-7375", "Verastem Oncology", "KRAS G12D", "solid tumor"],
+    "drugs": ["VS-7375"],
+    "orgs": ["Verastem Oncology"],
+    "ko": ["베라스템", "고형암", "임상 1/2상"],
+    "sure": "높음"
+  },
+  "2026-10-20-5": {
+    "type": "임상",
+    "en": ["ABL Bio", "4-1BB bispecific antibody", "phase 1", "ESMO"],
+    "drugs": [],
+    "orgs": ["ABL Bio"],
+    "ko": ["에이비엘", "4-1BB 이중항체", "1상"],
+    "sure": "보통"
+  },
+  "2026-10-21-1": {
+    "type": "기관발표",
+    "en": ["LG Chem", "cancer vaccine", "artificial intelligence", "patient selection"],
+    "drugs": [],
+    "orgs": ["LG Chem"],
+    "ko": ["LG화학", "항암백신", "AI 신약"],
+    "sure": "높음"
+  },
+  "2026-10-21-2": {
+    "type": "허가",
+    "en": ["Samsung Bioepis", "fast track designation", "FDA", "oncology drug candidate"],
+    "drugs": [],
+    "orgs": ["Samsung Bioepis"],
+    "ko": ["삼성바이오에피스", "패스트 트랙", "항암 신약"],
+    "sure": "보통"
+  },
+  "2026-10-21-3": {
+    "type": "임상",
+    "en": ["petrelintide", "Roche", "Zealand Pharma", "obesity", "amylin"],
+    "drugs": ["petrelintide"],
+    "orgs": ["Roche", "Zealand Pharma"],
+    "ko": ["로슈", "비만신약", "국내 임상"],
+    "sure": "보통"
+  },
+  "2026-10-21-4": {
+    "type": "동향",
+    "en": ["drug delivery technology", "Korean biotech"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["약물전달기술", "K-바이오"],
+    "sure": "보통"
+  },
+  "2026-10-21-5": {
+    "type": "기관발표",
+    "en": ["CHA Bundang Medical Center", "hepatocellular carcinoma", "immunotherapy response", "artificial intelligence"],
+    "drugs": [],
+    "orgs": ["CHA Bundang Medical Center"],
+    "ko": ["분당차병원", "간암", "면역항암제 AI"],
+    "sure": "높음"
+  },
+  "2026-10-22-2": {
+    "type": "동향",
+    "en": ["long-acting injectable", "schizophrenia", "dementia", "obesity drug"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["월 1회 주사", "조현병", "치매"],
+    "sure": "보통"
+  },
+  "2026-10-22-3": {
+    "type": "동향",
+    "en": ["medical AI", "breast cancer screening", "lung cancer screening", "public health"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["AI 의료기업", "검진", "해외 진출"],
+    "sure": "보통"
+  },
+  "2026-10-22-4": {
+    "type": "동향",
+    "en": ["ESMO", "Korean biotech", "anticancer drug", "medical AI"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["유럽 암학회", "차세대 항암제", "의료AI"],
+    "sure": "보통"
+  },
+  "2026-10-22-5": {
+    "type": "동향",
+    "en": ["antibody-drug conjugate", "ADC", "targeted cancer therapy"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["유도탄 항암제", "ADC", "개발 경쟁"],
+    "sure": "보통"
+  },
+  "2026-10-23-2": {
+    "type": "거래",
+    "en": ["Celltrion", "APRIL antibody", "licensing deal", "IgA nephropathy"],
+    "drugs": [],
+    "orgs": ["Celltrion"],
+    "ko": ["셀트리온", "APRIL 항체", "기술도입"],
+    "sure": "낮음"
+  },
+  "2026-10-23-3": {
+    "type": "임상",
+    "en": ["EXO-CD24", "Nano24", "acute respiratory distress syndrome", "inhaled exosome"],
+    "drugs": ["EXO-CD24"],
+    "orgs": ["Nano24"],
+    "ko": ["흡입형 엑소좀", "급성호흡곤란증후군"],
+    "sure": "높음"
+  },
+  "2026-10-24-1": {
+    "type": "동향",
+    "en": ["artificial intelligence", "drug development lifecycle", "industry report"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["의약품 전주기", "AI 기술", "자료집"],
+    "sure": "높음"
+  },
+  "2026-10-24-2": {
+    "type": "동향",
+    "en": ["mRNA therapeutics", "market report"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["mRNA 치료제", "시장 분석"],
+    "sure": "높음"
+  },
+  "2026-10-24-3": {
+    "type": "기관발표",
+    "en": ["Huntington disease", "CAG repeat", "gene editing", "repeat expansion"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["헌팅턴병", "유전자편집", "반복서열"],
+    "sure": "보통"
+  },
+  "2026-10-24-4": {
+    "type": "임상",
+    "en": ["metastatic colorectal cancer", "adoptive cell therapy", "personalized immune cell therapy"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["말기 대장암", "면역세포 치료", "맞춤형"],
+    "sure": "보통"
+  },
+  "2026-10-24-5": {
+    "type": "임상",
+    "en": ["Alpha DaRT", "Alpha Tau Medical", "Samsung Medical Center", "pancreatic cancer"],
+    "drugs": ["Alpha DaRT"],
+    "orgs": ["Alpha Tau Medical", "Samsung Medical Center"],
+    "ko": ["삼성서울병원", "췌장암", "방사선 치료"],
+    "sure": "높음"
+  }
+}

@@ -1,0 +1,266 @@
+{
+ "2026-11-15-5": {
+   "type": "기관발표",
+   "en": ["cancer cell", "metastatic niche", "tumor vasculature"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["암세포", "전이", "혈관"],
+   "sure": "보통"
+ },
+ "2026-11-16-4": {
+   "type": "기관발표",
+   "en": ["broad-spectrum antibiotic", "multidrug-resistant bacteria", "antibiotic candidate"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["항생제", "슈퍼박테리아", "다제내성"],
+   "sure": "보통"
+ },
+ "2026-11-16-5": {
+   "type": "동향",
+   "en": ["AI hypothesis generation", "wet lab automation", "AI drug discovery"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["인공지능", "가설", "습식실험실"],
+   "sure": "낮음"
+ },
+ "2026-11-17-5": {
+   "type": "동향",
+   "en": ["Siberian crane", "Leucogeranus leucogeranus", "pollution", "population"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["시베리아흰두루미", "개체 수", "오염"],
+   "sure": "높음"
+ },
+ "2026-11-18-2": {
+   "type": "임상",
+   "en": ["MC4R agonist", "Huons", "obesity", "oral"],
+   "drugs": [],
+   "orgs": ["Huons"],
+   "ko": ["휴온스", "경구", "비만"],
+   "sure": "높음"
+ },
+ "2026-11-18-5": {
+   "type": "임상",
+   "en": ["MetaVia", "Dong-A ST", "GLP-1", "glucagon", "obesity"],
+   "drugs": [],
+   "orgs": ["MetaVia", "Dong-A ST"],
+   "ko": ["동아에스티", "메타비아", "전임상"],
+   "sure": "높음"
+ },
+ "2026-11-19-1": {
+   "type": "동향",
+   "en": ["early human", "archaic human", "survival", "hominin"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["초기 인류", "고인류", "생존"],
+   "sure": "보통"
+ },
+ "2026-11-19-4": {
+   "type": "기관발표",
+   "en": ["stem cell transplantation", "dementia", "mouse model", "motor function"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["치매", "줄기세포 이식", "운동능력"],
+   "sure": "보통"
+ },
+ "2026-11-21-3": {
+   "type": "동향",
+   "en": ["Alzheimer's disease", "chronic pain", "biological difference"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["알츠하이머", "만성통증", "생물학적 차이"],
+   "sure": "보통"
+ },
+ "2026-11-21-4": {
+   "type": "동향",
+   "en": ["walking", "blood glucose", "exercise bouts"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["걷기", "혈당", "운동"],
+   "sure": "높음"
+ },
+ "2026-11-22-3": {
+   "type": "기관발표",
+   "en": ["nanoparticle", "diabetic kidney disease", "renal vasculature"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["나노입자", "당뇨병콩팥병", "신장 혈관"],
+   "sure": "높음"
+ },
+ "2026-11-23-3": {
+   "type": "동향",
+   "en": ["in vivo CAR-T", "CAR-T cell therapy", "lipid nanoparticle"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["인비보 카티", "세포치료제", "제약사 경쟁"],
+   "sure": "높음"
+ },
+ "2026-11-24-3": {
+   "type": "허가",
+   "en": ["in vivo gene editing", "CRISPR", "FDA approval"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["유전자 가위", "생체 내", "허가"],
+   "sure": "보통"
+ },
+ "2026-11-24-5": {
+   "type": "기관발표",
+   "en": ["Korean genome", "whole genome sequencing", "genetic variants"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["한국인", "유전체", "유전변이"],
+   "sure": "보통"
+ },
+ "2026-11-26-1": {
+   "type": "임상",
+   "en": ["inclisiran", "Leqvio", "Novartis", "PCSK9", "cardiovascular disease"],
+   "drugs": ["inclisiran", "Leqvio"],
+   "orgs": ["Novartis"],
+   "ko": ["렉비오", "심혈관질환", "표준치료 병용"],
+   "sure": "높음"
+ },
+ "2026-11-26-2": {
+   "type": "동향",
+   "en": ["circadian clock", "misfolded protein", "protein aggregation"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["생체시계", "불량 단백질", "수면"],
+   "sure": "보통"
+ },
+ "2026-11-26-3": {
+   "type": "동향",
+   "en": ["HIV vaccine", "broadly neutralizing antibodies", "immunogen"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["에이즈 백신", "중화항체", "면역"],
+   "sure": "높음"
+ },
+ "2026-11-27-1": {
+   "type": "정책",
+   "en": ["PARIS", "antisense oligonucleotide", "Parkinson's disease"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["국가신약개발사업", "파킨슨병", "안티센스"],
+   "sure": "낮음"
+ },
+ "2026-11-28-3": {
+   "type": "기관발표",
+   "en": ["stem cell", "bone defect", "bone regeneration"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["줄기세포", "골 결손", "재생"],
+   "sure": "보통"
+ },
+ "2026-11-28-4": {
+   "type": "정책",
+   "en": ["advanced regenerative medicine", "in vivo gene therapy", "regulation"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["첨단재생의료", "생체 내 유전자치료", "범위 확대"],
+   "sure": "높음"
+ },
+ "2026-11-29-1": {
+   "type": "기관발표",
+   "en": ["probiotics", "prebiotics", "gut microbiome", "constipation"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["유산균", "장내 미생물", "배변"],
+   "sure": "보통"
+ },
+ "2026-11-29-2": {
+   "type": "동향",
+   "en": ["leaf shape", "leaf complexity", "plant development"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["식물", "잎 모양", "단순한 잎"],
+   "sure": "높음"
+ },
+ "2026-11-30-1": {
+   "type": "정책",
+   "en": ["Samyang Biopharm", "CFTR mRNA", "cystic fibrosis"],
+   "drugs": [],
+   "orgs": ["Samyang Biopharm"],
+   "ko": ["삼양바이오팜", "낭포성섬유증", "국가신약개발사업"],
+   "sure": "보통"
+ },
+ "2026-11-30-2": {
+   "type": "정책",
+   "en": ["Samyang Biopharm", "CFTR mRNA", "cystic fibrosis", "RNA therapeutics"],
+   "drugs": [],
+   "orgs": ["Samyang Biopharm"],
+   "ko": ["삼양바이오팜", "낭포성 섬유증", "국가신약개발사업"],
+   "sure": "보통"
+ },
+ "2026-11-30-3": {
+   "type": "동향",
+   "en": ["new approach methodologies", "stem cell 3D model", "organoid", "AI platform"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["동물대체시험법", "3차원 모델", "인공지능"],
+   "sure": "높음"
+ },
+ "2026-11-30-5": {
+   "type": "기관발표",
+   "en": ["persister cells", "bacterial dormancy", "antibiotic tolerance"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["항생제", "난치성 세균", "휴면"],
+   "sure": "보통"
+ },
+ "2026-12-04-2": {
+   "type": "기관발표",
+   "en": ["Institute for Basic Science", "Kyung Hee University", "plant peptide receptor", "danger signaling"],
+   "drugs": [],
+   "orgs": ["Institute for Basic Science", "Kyung Hee University"],
+   "ko": ["기초과학연구원", "경희대", "펩타이드 수용체"],
+   "sure": "높음"
+ },
+ "2026-12-04-5": {
+   "type": "동향",
+   "en": ["agricultural biotechnology", "climate change", "crop improvement"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["기후변화", "농업 생명공학", "전망"],
+   "sure": "높음"
+ },
+ "2026-12-05-3": {
+   "type": "임상",
+   "en": ["stem cell therapy", "heart failure", "cardiomyocyte", "clinical trial"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["줄기세포 치료", "심부전", "임상"],
+   "sure": "높음"
+ },
+ "2026-12-05-4": {
+   "type": "기관발표",
+   "en": ["DGIST", "TSPO", "Parkinson's disease", "dopaminergic neuron"],
+   "drugs": [],
+   "orgs": ["DGIST"],
+   "ko": ["디지스트", "파킨슨병", "보상기전"],
+   "sure": "높음"
+ },
+ "2026-12-05-5": {
+   "type": "기관발표",
+   "en": ["Korea University", "cell therapy", "tumor microenvironment", "cancer"],
+   "drugs": [],
+   "orgs": ["Korea University"],
+   "ko": ["고려대", "세포치료제", "암 조직"],
+   "sure": "높음"
+ },
+ "2026-12-08-5": {
+   "type": "임상",
+   "en": ["cancer drug", "undruggable mutation", "tumor shrinkage", "solid tumor"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["항암제", "종양 축소", "변이"],
+   "sure": "낮음"
+ },
+ "2026-12-09-3": {
+   "type": "기관발표",
+   "en": ["mitochondrial transplantation", "hereditary hearing loss", "mitochondrial DNA"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["유전성 난청", "미토콘드리아 이식", "정상 DNA"],
+   "sure": "보통"
+ }
+}

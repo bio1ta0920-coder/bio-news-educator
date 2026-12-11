@@ -1,0 +1,314 @@
+{
+  "2026-06-17-4": {
+    "type": "정책",
+    "en": ["Ministry of Food and Drug Safety", "Korea", "new drug approval", "240 days"],
+    "drugs": [],
+    "orgs": ["Ministry of Food and Drug Safety"],
+    "ko": ["식약처", "신약 허가", "240일"],
+    "sure": "높음"
+  },
+  "2026-06-17-5": {
+    "type": "기관발표",
+    "en": ["lung organoid", "smoking", "lung cancer", "three-dimensional"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["폐 오가노이드", "흡연", "폐암"],
+    "sure": "높음"
+  },
+  "2026-06-18-2": {
+    "type": "동향",
+    "en": ["vaccine platform", "epidemic", "mRNA vaccine"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["백신 플랫폼", "에피데믹", "백신 기술"],
+    "sure": "높음"
+  },
+  "2026-06-18-3": {
+    "type": "임상",
+    "en": ["kidney transplantation", "immune rejection", "desensitization"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["신장 이식", "면역 거부", "치료법"],
+    "sure": "보통"
+  },
+  "2026-06-18-4": {
+    "type": "정책",
+    "en": ["Korea Disease Control and Prevention Agency", "rare disease", "prenatal care", "family history"],
+    "drugs": [],
+    "orgs": ["Korea Disease Control and Prevention Agency"],
+    "ko": ["질병관리청", "희귀질환", "산전관리"],
+    "sure": "높음"
+  },
+  "2026-06-18-5": {
+    "type": "기관발표",
+    "en": ["Korea Institute of Materials Science", "colorectal cancer", "liquid biopsy", "oncogene detection"],
+    "drugs": [],
+    "orgs": ["Korea Institute of Materials Science"],
+    "ko": ["재료연구원", "대장암", "암유전자 검출"],
+    "sure": "보통"
+  },
+  "2026-06-19-4": {
+    "type": "거래",
+    "en": ["Jazz Pharmaceuticals", "AbCellera", "T cell engager", "solid tumor"],
+    "drugs": [],
+    "orgs": ["Jazz Pharmaceuticals", "AbCellera"],
+    "ko": ["옵션딜", "고형암", "기술이전"],
+    "sure": "높음"
+  },
+  "2026-06-19-5": {
+    "type": "거래",
+    "en": ["TCTP", "MDSC", "antibody", "Japan patent"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["부스트이뮨", "항체기술", "일본 특허"],
+    "sure": "낮음"
+  },
+  "2026-06-21-1": {
+    "type": "동향",
+    "en": ["dengue virus", "dengue vaccine", "antiviral"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["뎅기바이러스", "백신", "치료제"],
+    "sure": "높음"
+  },
+  "2026-06-21-2": {
+    "type": "동향",
+    "en": ["Korea", "pharmaceutical industry", "technology licensing", "drug approval"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["제약바이오", "기술수출", "하반기 전망"],
+    "sure": "보통"
+  },
+  "2026-06-21-3": {
+    "type": "기관발표",
+    "en": ["immune cell senescence", "Parkinson disease", "neuroinflammation"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["면역세포 노화", "파킨슨병", "질병 진행"],
+    "sure": "높음"
+  },
+  "2026-06-21-4": {
+    "type": "정책",
+    "en": ["FDA", "biosimilar", "interchangeable", "United States"],
+    "drugs": [],
+    "orgs": ["FDA"],
+    "ko": ["바이오시밀러", "인터체인저블", "미국 규제"],
+    "sure": "높음"
+  },
+  "2026-06-21-5": {
+    "type": "기관발표",
+    "en": ["Parkinson disease", "progression", "biomarker", "early screening"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["파킨슨병", "조기 선별", "맞춤관리"],
+    "sure": "높음"
+  },
+  "2026-06-22-1": {
+    "type": "임상",
+    "en": ["ILM01", "Illimis Therapeutics", "amyloid beta", "Alzheimer disease"],
+    "drugs": ["ILM01"],
+    "orgs": ["Illimis Therapeutics"],
+    "ko": ["일리미스테라퓨틱스", "알츠하이머병", "임상 진입"],
+    "sure": "높음"
+  },
+  "2026-06-22-2": {
+    "type": "기관발표",
+    "en": ["longevity", "healthy aging", "rare genetic variant", "long-lived families"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["장수 가계", "건강 노화", "유전 변이"],
+    "sure": "높음"
+  },
+  "2026-06-23-1": {
+    "type": "임상",
+    "en": ["HIV", "lung transplantation", "HIV-positive donor", "organ transplant"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["HIV 감염인", "폐 이식", "장기 부족"],
+    "sure": "높음"
+  },
+  "2026-06-23-2": {
+    "type": "기관발표",
+    "en": ["Alzheimer disease", "blood test", "plasma biomarker", "early detection"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["혈액검사", "알츠하이머병", "조기 발견"],
+    "sure": "높음"
+  },
+  "2026-06-23-3": {
+    "type": "정책",
+    "en": ["human adipose tissue", "biomaterial", "human-derived material", "Korea"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["인체유래 지방", "바이오소재", "재활용"],
+    "sure": "보통"
+  },
+  "2026-06-23-4": {
+    "type": "동향",
+    "en": ["obesity drug", "GLP-1", "cancer", "addiction"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["비만치료제", "만병통치약", "적응증 확대"],
+    "sure": "보통"
+  },
+  "2026-06-23-5": {
+    "type": "기관발표",
+    "en": ["natural killer cell", "NK cell", "cancer targeting", "Korea"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["킬러 세포", "암 추적", "한국 연구진"],
+    "sure": "보통"
+  },
+  "2026-06-24-1": {
+    "type": "동향",
+    "en": ["climate change", "species extinction", "temperate region", "biodiversity loss"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["기후변화", "생물 멸종", "온대 지역"],
+    "sure": "높음"
+  },
+  "2026-06-24-2": {
+    "type": "정책",
+    "en": ["LNP", "SARS-CoV-2 mRNA vaccine", "RNA content", "encapsulation efficiency"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["생물학적제제", "품질관리시험", "mRNA 백신"],
+    "sure": "높음"
+  },
+  "2026-06-24-3": {
+    "type": "동향",
+    "en": ["colorectal cancer", "immune checkpoint inhibitor", "Korea", "new drug development"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["면역항암제", "대장암", "신약 개발"],
+    "sure": "높음"
+  },
+  "2026-06-24-4": {
+    "type": "동향",
+    "en": ["BIO International Convention", "Korea", "biotechnology", "big pharma"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["바이오USA", "K바이오", "빅파마"],
+    "sure": "보통"
+  },
+  "2026-06-24-5": {
+    "type": "기관발표",
+    "en": ["schizophrenia", "gene network", "genome-wide association", "risk genes"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["조현병", "유전자 네트워크", "발병 유전자"],
+    "sure": "높음"
+  },
+  "2026-06-26-5": {
+    "type": "임상",
+    "en": ["LB2501", "Legend Biotech", "in vivo CAR-T", "complete response"],
+    "drugs": ["LB2501"],
+    "orgs": ["Legend Biotech"],
+    "ko": ["레전드바이오텍", "인비보 CAR-T", "완전관해"],
+    "sure": "높음"
+  },
+  "2026-06-27-1": {
+    "type": "동향",
+    "en": ["organoid", "animal testing alternative", "new approach methodologies"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["동물실험 대체", "오가노이드", "현황과 시사점"],
+    "sure": "높음"
+  },
+  "2026-06-27-2": {
+    "type": "임상",
+    "en": ["senescent cells", "cellular rejuvenation", "aging", "first-in-human"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["노화세포", "재생", "임상시험"],
+    "sure": "보통"
+  },
+  "2026-06-27-3": {
+    "type": "정책",
+    "en": ["Ministry of Health and Welfare", "Korea", "autologous immune cell therapy", "approval procedure"],
+    "drugs": [],
+    "orgs": ["Ministry of Health and Welfare"],
+    "ko": ["복지부", "자가 면역세포 치료", "절차 간소화"],
+    "sure": "높음"
+  },
+  "2026-06-27-4": {
+    "type": "정책",
+    "en": ["advanced regenerative medicine", "clinical research approval", "Korea", "intractable disease"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["첨단재생의료", "임상연구 승인", "난치질환"],
+    "sure": "보통"
+  },
+  "2026-06-28-1": {
+    "type": "허가",
+    "en": ["Tryngolza", "olezarsen", "Ionis Pharmaceuticals", "hypertriglyceridemia"],
+    "drugs": ["Tryngolza", "olezarsen"],
+    "orgs": ["Ionis Pharmaceuticals"],
+    "ko": ["아이오니스", "트린골자", "적응증 확대"],
+    "sure": "높음"
+  },
+  "2026-06-28-2": {
+    "type": "거래",
+    "en": ["Novartis", "Antares Therapeutics", "oncology", "option deal"],
+    "drugs": [],
+    "orgs": ["Novartis", "Antares Therapeutics"],
+    "ko": ["노바티스", "옵션딜", "항암제"],
+    "sure": "보통"
+  },
+  "2026-06-28-4": {
+    "type": "동향",
+    "en": ["Samsung Biologics", "antibody drug conjugate", "blood brain barrier", "CDMO"],
+    "drugs": [],
+    "orgs": ["Samsung Biologics"],
+    "ko": ["삼성바이오", "ADC 플랫폼", "CDMO"],
+    "sure": "높음"
+  },
+  "2026-06-28-5": {
+    "type": "거래",
+    "en": ["AimedBio", "Inocras", "antibody drug conjugate", "strategic investment"],
+    "drugs": [],
+    "orgs": ["AimedBio", "Inocras"],
+    "ko": ["에임드", "이노크라스", "공동연구"],
+    "sure": "보통"
+  },
+  "2026-06-29-4": {
+    "type": "거래",
+    "en": ["Eli Lilly", "Samsung Biologics", "Lilly Gateway Labs", "Incheon"],
+    "drugs": [],
+    "orgs": ["Eli Lilly", "Samsung Biologics"],
+    "ko": ["릴리", "삼성바이오", "공동운영"],
+    "sure": "높음"
+  },
+  "2026-06-30-3": {
+    "type": "기관발표",
+    "en": ["OLX301A", "OliX Pharmaceuticals", "macular degeneration", "RNAi"],
+    "drugs": ["OLX301A"],
+    "orgs": ["OliX Pharmaceuticals"],
+    "ko": ["올릭스", "황반변성", "전임상 논문"],
+    "sure": "높음"
+  },
+  "2026-06-30-4": {
+    "type": "임상",
+    "en": ["daraxonrasib", "zoldonrasib", "Revolution Medicines", "pancreatic"],
+    "drugs": ["daraxonrasib", "zoldonrasib"],
+    "orgs": ["Revolution Medicines"],
+    "ko": ["췌장암", "병용", "반응률"],
+    "sure": "높음"
+  },
+  "2026-07-01-1": {
+    "type": "동향",
+    "en": ["PROTAC", "targeted protein degradation", "chemical biology", "approved drug"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["PROTAC", "임상 승인", "표적 단백질 분해"],
+    "sure": "높음"
+  },
+  "2026-07-01-3": {
+    "type": "동향",
+    "en": ["AI drug discovery", "pharmaceutical industry", "Korea", "partnership"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["AI 신약 발굴", "제약바이오", "제휴"],
+    "sure": "높음"
+  }
+}

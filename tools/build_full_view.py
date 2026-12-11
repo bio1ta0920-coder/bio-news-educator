@@ -15,8 +15,13 @@ OUT = Path("source_first_out")
 
 def main():
     rows = [json.loads(l) for l in (OUT / "roots_944.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-    ids = sorted(r["id"] for r in rows
-                 if r.get("kind") in ("풀이 글", "소재 글") and (OUT / "regenerated" / f"{r['id']}.json").exists())
+    def shown(rid):
+        p = OUT / "regenerated" / f"{rid}.json"
+        if not p.exists():
+            return False
+        return json.loads(p.read_text(encoding="utf-8")).get("publish", True)   # 뺀 글 제외
+
+    ids = sorted(r["id"] for r in rows if r.get("kind") in ("풀이 글", "소재 글", "산업 소식") and shown(r["id"]))
     print(f"볼 글 {len(ids)}편")
 
     full = OUT / "all_ids.json"

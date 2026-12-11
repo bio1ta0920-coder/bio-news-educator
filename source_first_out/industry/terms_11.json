@@ -1,0 +1,688 @@
+{
+ "2026-10-03-5": {
+  "type": "동향",
+  "en": [
+   "infertility",
+   "Korea",
+   "in vitro fertilization",
+   "fertility clinic"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "난임",
+   "시술",
+   "한국"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-04-1": {
+  "type": "거래",
+  "en": [
+   "Peptron",
+   "GLP-1",
+   "obesity",
+   "long-acting formulation"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Peptron"
+  ],
+  "ko": [
+   "펩트론",
+   "GLP-1",
+   "특허"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-04-2": {
+  "type": "거래",
+  "en": [
+   "Dong-A ST",
+   "Galux",
+   "antibody-drug conjugate",
+   "antibody design"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Dong-A ST",
+   "Galux"
+  ],
+  "ko": [
+   "동아에스티",
+   "ADC",
+   "공동연구"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-04-3": {
+  "type": "거래",
+  "en": [
+   "Rznomics",
+   "RNA therapeutics",
+   "co-development"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Rznomics"
+  ],
+  "ko": [
+   "알지노믹스",
+   "RNA 치료제",
+   "공동개발"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-05-1": {
+  "type": "동향",
+  "en": [
+   "fungi",
+   "decomposer",
+   "mushroom",
+   "biodiversity"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "곰팡이",
+   "분해자",
+   "생물다양성"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-05-2": {
+  "type": "동향",
+  "en": [
+   "PD-1",
+   "gene editing",
+   "immune cell",
+   "immunotherapy"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "유전자편집",
+   "면역세포",
+   "PD-1"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-06-1": {
+  "type": "동향",
+  "en": [
+   "multivalency",
+   "weak binding",
+   "biomolecular condensate",
+   "phase separation"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "분자",
+   "결합",
+   "세포"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-06-2": {
+  "type": "동향",
+  "en": [
+   "optogenetics",
+   "channelrhodopsin",
+   "neuron",
+   "Nobel Prize"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "광유전학",
+   "신경세포",
+   "노벨상"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-06-3": {
+  "type": "동향",
+  "en": [
+   "RNA cancer vaccine",
+   "mRNA vaccine",
+   "side effects",
+   "immunotherapy"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "암 백신",
+   "RNA",
+   "부작용"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-06-4": {
+  "type": "동향",
+  "en": [
+   "target selectivity",
+   "off-target",
+   "drug specificity"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "표적 선택성",
+   "치료제",
+   "정밀도"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-07-1": {
+  "type": "동향",
+  "en": [
+   "polycythemia vera",
+   "siRNA",
+   "hepcidin",
+   "TMPRSS6"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "진성적혈구증가증",
+   "siRNA",
+   "철분"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-07-2": {
+  "type": "정책",
+  "en": [
+   "Advanced Regenerative Bio Act",
+   "human cells",
+   "regenerative medicine",
+   "Korea"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "첨단재생바이오법",
+   "개정안",
+   "인체세포"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-07-3": {
+  "type": "동향",
+  "en": [
+   "xenotransplantation",
+   "transgenic pig",
+   "organ transplant",
+   "minipig"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "형질전환 미니돼지",
+   "장기 이식",
+   "대안"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-07-4": {
+  "type": "기관발표",
+  "en": [
+   "hepatocellular carcinoma",
+   "artificial intelligence",
+   "treatment strategy",
+   "survival"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "간암",
+   "AI",
+   "치료전략"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-07-5": {
+  "type": "동향",
+  "en": [
+   "antimicrobial resistance",
+   "antibiotic shortage",
+   "essential medicines",
+   "Korea"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "슈퍼박테리아",
+   "항생제",
+   "공급"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-08-1": {
+  "type": "동향",
+  "en": [
+   "homochirality",
+   "L-amino acid",
+   "origin of life",
+   "Nobel Prize"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "아미노산",
+   "생명 기원",
+   "노벨상"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-08-2": {
+  "type": "임상",
+  "en": [
+   "hematopoietic stem cell mobilization",
+   "lymphoma",
+   "multiple myeloma",
+   "apheresis"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "조혈모세포",
+   "림프종",
+   "다발골수종"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-08-3": {
+  "type": "허가",
+  "en": [
+   "efpeglenatide",
+   "Hanmi Pharmaceutical",
+   "GLP-1",
+   "obesity"
+  ],
+  "drugs": [
+   "efpeglenatide"
+  ],
+  "orgs": [
+   "Hanmi Pharmaceutical"
+  ],
+  "ko": [
+   "식약처",
+   "비만",
+   "GLP-1"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-08-4": {
+  "type": "동향",
+  "en": [
+   "coral bleaching",
+   "coral restoration",
+   "probiotics",
+   "reef soundscape"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "산호초",
+   "백화",
+   "유익균"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-08-5": {
+  "type": "동향",
+  "en": [
+   "extracellular matrix",
+   "injectable",
+   "skin aging",
+   "dermal filler"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "인체조직",
+   "노화",
+   "피부"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-09-1": {
+  "type": "동향",
+  "en": [
+   "gastrointestinal infection",
+   "vaccine",
+   "research and development trends"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "위장관 감염병",
+   "백신",
+   "동향"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-09-2": {
+  "type": "임상",
+  "en": [
+   "progerinin",
+   "PRG S&Tech",
+   "progeria",
+   "Hutchinson-Gilford"
+  ],
+  "drugs": [
+   "progerinin"
+  ],
+  "orgs": [
+   "PRG S&Tech"
+  ],
+  "ko": [
+   "조로증",
+   "프로제리닌",
+   "2상"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-09-3": {
+  "type": "동향",
+  "en": [
+   "Rznomics",
+   "trans-splicing ribozyme",
+   "RNA editing"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Rznomics"
+  ],
+  "ko": [
+   "알지노믹스",
+   "RNA 교정",
+   "촉매"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-09-4": {
+  "type": "기관발표",
+  "en": [
+   "Cirsium",
+   "thistle",
+   "anticancer",
+   "multi-target"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "엉겅퀴",
+   "항암",
+   "다중표적"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-09-5": {
+  "type": "동향",
+  "en": [
+   "clinical trial failure",
+   "artificial intelligence",
+   "drug development",
+   "risk prediction"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "신약",
+   "임상 실패",
+   "AI"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-10-4": {
+  "type": "동향",
+  "en": [
+   "natural compounds",
+   "cancer cells",
+   "cytotoxicity",
+   "screening"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "천연물",
+   "암세포",
+   "비교"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-11-1": {
+  "type": "임상",
+  "en": [
+   "bowel cancer",
+   "immunotherapy",
+   "mismatch repair deficient",
+   "colorectal cancer"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "대장암",
+   "면역치료",
+   "완전관해"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-11-3": {
+  "type": "동향",
+  "en": [
+   "Korea",
+   "biotechnology",
+   "Japan market",
+   "technology transfer"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "K-바이오",
+   "일본 시장",
+   "투자유치"
+  ],
+  "sure": "낮음"
+ },
+ "2026-10-11-4": {
+  "type": "기관발표",
+  "en": [
+   "Quercus acuta",
+   "acorn shell",
+   "wound healing",
+   "skin regeneration"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "붉가시나무",
+   "도토리 껍질",
+   "피부재생"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-12-1": {
+  "type": "동향",
+  "en": [
+   "patent cliff",
+   "biosimilar",
+   "Korea",
+   "biologics"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "특허 절벽",
+   "바이오시밀러",
+   "품목"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-12-2": {
+  "type": "거래",
+  "en": [
+   "Chan Zuckerberg Biohub",
+   "Google",
+   "artificial intelligence",
+   "disease prevention"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Chan Zuckerberg Biohub",
+   "Google"
+  ],
+  "ko": [
+   "바이오허브",
+   "AI",
+   "질병예방"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-12-3": {
+  "type": "동향",
+  "en": [
+   "cell lineage tracing",
+   "mouse embryo",
+   "single-cell",
+   "cell fate"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "수정란",
+   "생쥐",
+   "세포 계보"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-12-4": {
+  "type": "동향",
+  "en": [
+   "infection-attributable cancer",
+   "oncogenic virus",
+   "Helicobacter pylori",
+   "global cancer burden"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "암 환자",
+   "바이러스",
+   "세균"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-12-5": {
+  "type": "임상",
+  "en": [
+   "Helixmith",
+   "CAR-T",
+   "ovarian cancer",
+   "gastric cancer"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Helixmith"
+  ],
+  "ko": [
+   "헬릭스미스",
+   "CAR-T",
+   "전임상"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-13-1": {
+  "type": "거래",
+  "en": [
+   "advanced regenerative medicine",
+   "Korea",
+   "partnership",
+   "artificial intelligence"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "첨단재생의료",
+   "해외 진출",
+   "연구 인프라"
+  ],
+  "sure": "낮음"
+ },
+ "2026-10-13-2": {
+  "type": "기관발표",
+  "en": [
+   "Korea University",
+   "rejuvenation",
+   "reverse aging",
+   "partial reprogramming"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Korea University"
+  ],
+  "ko": [
+   "역노화",
+   "고려대",
+   "노화"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-13-3": {
+  "type": "동향",
+  "en": [
+   "clinical trial",
+   "artificial intelligence",
+   "drug development",
+   "Korea"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "신약개발",
+   "AI",
+   "임상시험"
+  ],
+  "sure": "높음"
+ },
+ "2026-10-13-4": {
+  "type": "거래",
+  "en": [
+   "Lumipulse",
+   "Daewoong Bio",
+   "LabGenomics",
+   "Alzheimer blood test"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Daewoong Bio",
+   "LabGenomics"
+  ],
+  "ko": [
+   "알츠하이머",
+   "혈액진단",
+   "루미펄스"
+  ],
+  "sure": "보통"
+ },
+ "2026-10-13-5": {
+  "type": "임상",
+  "en": [
+   "macular degeneration",
+   "anti-VEGF",
+   "gene therapy",
+   "intravitreal injection"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "이연제약",
+   "황반변성",
+   "주사횟수"
+  ],
+  "sure": "낮음"
+ }
+}

@@ -1,0 +1,699 @@
+{
+ "2026-07-01-4": {
+  "type": "기관발표",
+  "en": [
+   "Korea Institute of Science and Technology",
+   "artificial vision",
+   "retinal electrode",
+   "neural interface"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Korea Institute of Science and Technology"
+  ],
+  "ko": [
+   "인공시각",
+   "전극",
+   "KIST"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-01-5": {
+  "type": "정책",
+  "en": [
+   "Ministry of Health and Welfare",
+   "rare disease",
+   "reimbursement listing",
+   "Korea"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Ministry of Health and Welfare"
+  ],
+  "ko": [
+   "희귀질환 치료제",
+   "건강보험 등재",
+   "복지부"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-02-1": {
+  "type": "동향",
+  "en": [
+   "Korean biopharmaceutical",
+   "clinical trial readout",
+   "second half 2026"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "임상 성적표",
+   "하반기",
+   "국내 바이오"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-02-2": {
+  "type": "동향",
+  "en": [
+   "cell maintenance",
+   "regeneration",
+   "Minister of Science and ICT Award",
+   "Korea"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "과기인상",
+   "세포 유지·재생",
+   "노성훈 교수"
+  ],
+  "sure": "낮음"
+ },
+ "2026-07-02-3": {
+  "type": "기관발표",
+  "en": [
+   "Severance Hospital",
+   "biliary atresia",
+   "robotic surgery",
+   "neonate"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Severance Hospital",
+   "Yonsei University Health System"
+  ],
+  "ko": [
+   "세브란스병원",
+   "담도폐쇄증",
+   "로봇수술"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-02-4": {
+  "type": "기관발표",
+  "en": [
+   "rare cancer",
+   "immunotherapy response",
+   "prediction",
+   "artificial intelligence"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "희귀암",
+   "면역치료 반응",
+   "AI 예측"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-02-5": {
+  "type": "동향",
+  "en": [
+   "in vivo CAR-T",
+   "lupus",
+   "cancer",
+   "chimeric antigen receptor"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "인 비보 카티",
+   "루푸스",
+   "빅파마 투자"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-03-1": {
+  "type": "동향",
+  "en": [
+   "AlphaFold",
+   "virtual cell",
+   "whole-cell simulation",
+   "artificial intelligence"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "가상 세포",
+   "알파폴드",
+   "세포 시뮬레이션"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-03-3": {
+  "type": "동향",
+  "en": [
+   "SK Biopharmaceuticals",
+   "Hanmi Pharmaceutical",
+   "Nature",
+   "innovation leader"
+  ],
+  "drugs": [],
+  "orgs": [
+   "SK Biopharmaceuticals",
+   "Hanmi Pharmaceutical"
+  ],
+  "ko": [
+   "SK바이오팜",
+   "한미약품",
+   "혁신 선도기업"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-03-4": {
+  "type": "기관발표",
+  "en": [
+   "synthetic cell",
+   "artificial cell",
+   "self-replication",
+   "synthetic biology"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "인공세포",
+   "복제",
+   "합성생물학"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-03-5": {
+  "type": "동향",
+  "en": [
+   "dementia",
+   "Alzheimer disease",
+   "licensing deal",
+   "clinical trial"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "치매 치료제",
+   "기술수출",
+   "임상"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-04-1": {
+  "type": "기관발표",
+  "en": [
+   "Plasmodium falciparum",
+   "erythrocyte invasion",
+   "malaria",
+   "red blood cell"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "말라리아 원충",
+   "적혈구 침입",
+   "기전 규명"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-04-3": {
+  "type": "기관발표",
+  "en": [
+   "LucasBio",
+   "Institut Pasteur Korea",
+   "severe fever with thrombocytopenia syndrome",
+   "tick-borne"
+  ],
+  "drugs": [],
+  "orgs": [
+   "LucasBio",
+   "Institut Pasteur Korea"
+  ],
+  "ko": [
+   "루카스바이오",
+   "SFTS",
+   "후보물질"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-04-5": {
+  "type": "임상",
+  "en": [
+   "AbClon",
+   "CAR-T",
+   "chimeric antigen receptor",
+   "phase 2"
+  ],
+  "drugs": [],
+  "orgs": [
+   "AbClon"
+  ],
+  "ko": [
+   "앱클론",
+   "카티 2상",
+   "허가신청"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-06-4": {
+  "type": "임상",
+  "en": [
+   "FX-111",
+   "Flare Therapeutics",
+   "androgen receptor",
+   "degrader"
+  ],
+  "drugs": [
+   "FX-111"
+  ],
+  "orgs": [
+   "Flare Therapeutics"
+  ],
+  "ko": [
+   "플레어 테라퓨틱스",
+   "안드로겐수용체",
+   "분해약물"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-07-1": {
+  "type": "동향",
+  "en": [
+   "FDA guidance",
+   "prior knowledge",
+   "cell and gene therapy",
+   "development cost"
+  ],
+  "drugs": [],
+  "orgs": [
+   "U.S. Food and Drug Administration"
+  ],
+  "ko": [
+   "글로벌 바이오헬스산업 동향",
+   "FDA 가이드라인",
+   "세포·유전자치료제"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-07-2": {
+  "type": "동향",
+  "en": [
+   "CDMO",
+   "biologics manufacturing capacity",
+   "Korea",
+   "contract manufacturing"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "생산능력",
+   "위탁생산",
+   "국내 바이오"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-07-3": {
+  "type": "동향",
+  "en": [
+   "Keytruda",
+   "pembrolizumab",
+   "biosimilar",
+   "patent expiry"
+  ],
+  "drugs": [
+   "Keytruda",
+   "pembrolizumab"
+  ],
+  "orgs": [],
+  "ko": [
+   "키트루다",
+   "바이오시밀러",
+   "특허 만료"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-07-4": {
+  "type": "기관발표",
+  "en": [
+   "glaucoma",
+   "genetic risk",
+   "polygenic risk score",
+   "progression"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "녹내장",
+   "유전정보",
+   "위험 예측"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-07-5": {
+  "type": "동향",
+  "en": [
+   "memory T cell",
+   "immunological memory",
+   "vaccine",
+   "cancer immunotherapy"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "면역세포 기억",
+   "백신",
+   "암 치료"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-08-1": {
+  "type": "동향",
+  "en": [
+   "pharmaceutical exports",
+   "Korea",
+   "biopharmaceutical",
+   "10 billion dollars"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "의약품 수출",
+   "100억달러",
+   "국내 제약"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-08-2": {
+  "type": "정책",
+  "en": [
+   "Korea Disease Control and Prevention Agency",
+   "CEPI",
+   "vaccine research",
+   "artificial intelligence"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Korea Disease Control and Prevention Agency",
+   "CEPI"
+  ],
+  "ko": [
+   "질병관리청",
+   "감염병혁신연합",
+   "백신 연구개발"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-08-3": {
+  "type": "거래",
+  "en": [
+   "Novartis",
+   "radioligand therapy",
+   "radiopharmaceutical",
+   "Korea plant"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Novartis"
+  ],
+  "ko": [
+   "노바티스",
+   "방사성의약품",
+   "공장 투자"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-08-4": {
+  "type": "기관발표",
+  "en": [
+   "Korea Brain Research Institute",
+   "3D electronic chip",
+   "neural signal",
+   "neuroinflammation"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Korea Brain Research Institute"
+  ],
+  "ko": [
+   "한국뇌연구원",
+   "3D 전자칩",
+   "염증 신호"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-08-5": {
+  "type": "기관발표",
+  "en": [
+   "DNA synthesis",
+   "enzymatic DNA synthesis",
+   "temperature control",
+   "oligonucleotide"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "DNA 합성",
+   "원천기술",
+   "온도"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-09-1": {
+  "type": "기관발표",
+  "en": [
+   "hydrogel",
+   "diabetic wound",
+   "chronic wound healing",
+   "sprayable"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "하이드로겔",
+   "당뇨병 만성 상처",
+   "스프레이"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-09-2": {
+  "type": "동향",
+  "en": [
+   "biopharmaceutical exports",
+   "Korea",
+   "record high",
+   "first half"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "바이오의약품 수출",
+   "상반기",
+   "사상 최대"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-09-3": {
+  "type": "기관발표",
+  "en": [
+   "Parkinson disease",
+   "astrocyte",
+   "sex difference",
+   "glia"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "파킨슨병",
+   "성별 차이",
+   "뇌 지지세포"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-09-4": {
+  "type": "임상",
+  "en": [
+   "non-small cell lung cancer",
+   "immune checkpoint inhibitor",
+   "treatment discontinuation",
+   "two years"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "폐암",
+   "면역항암제",
+   "치료 중단"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-10-1": {
+  "type": "동향",
+  "en": [
+   "self-driving laboratory",
+   "physical AI",
+   "drug discovery",
+   "R&D productivity"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "자율실험실",
+   "신약개발",
+   "생산성"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-10-2": {
+  "type": "동향",
+  "en": [
+   "biosimilar",
+   "global market",
+   "Korea",
+   "market opportunity"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "바이오시밀러",
+   "글로벌 시장",
+   "기회"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-10-3": {
+  "type": "정책",
+  "en": [
+   "Limkato",
+   "CAR-T",
+   "lymphoma",
+   "Korea reimbursement"
+  ],
+  "drugs": [
+   "Limkato"
+  ],
+  "orgs": [],
+  "ko": [
+   "림카토",
+   "암질심",
+   "급여"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-10-4": {
+  "type": "동향",
+  "en": [
+   "progressive supranuclear palsy",
+   "tau",
+   "drug development",
+   "neurodegenerative"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "PSP",
+   "뇌질환",
+   "신약 경쟁"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-10-5": {
+  "type": "허가",
+  "en": [
+   "immune checkpoint inhibitor",
+   "PD-1 inhibitor",
+   "China",
+   "Korea approval"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "면역관문억제제",
+   "국내 허가",
+   "중국"
+  ],
+  "sure": "낮음"
+ },
+ "2026-07-11-1": {
+  "type": "동향",
+  "en": [
+   "base editing",
+   "gene therapy",
+   "personalized",
+   "CRISPR"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "염기 교정",
+   "유전자 치료",
+   "맞춤형"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-11-2": {
+  "type": "동향",
+  "en": [
+   "Samsung Bioepis",
+   "antibody",
+   "artificial intelligence",
+   "drug discovery"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Samsung Bioepis"
+  ],
+  "ko": [
+   "삼성바이오에피스",
+   "AI 항체",
+   "신약 개발"
+  ],
+  "sure": "높음"
+ },
+ "2026-07-11-3": {
+  "type": "기관발표",
+  "en": [
+   "cellular stress response",
+   "apoptosis",
+   "gene regulation",
+   "cell survival"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "세포 스트레스",
+   "생존",
+   "사멸"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-11-4": {
+  "type": "임상",
+  "en": [
+   "Parkinson disease",
+   "stem cell transplantation",
+   "dopaminergic neuron",
+   "safety"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "파킨슨병",
+   "줄기세포 치료",
+   "이식 안전성"
+  ],
+  "sure": "보통"
+ },
+ "2026-07-11-5": {
+  "type": "기관발표",
+  "en": [
+   "HIV vaccine",
+   "nonhuman primate",
+   "immunogen",
+   "candidate"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "HIV 백신",
+   "영장류",
+   "후보물질"
+  ],
+  "sure": "보통"
+ }
+}

@@ -1,0 +1,314 @@
+{
+  "2026-06-04-1": {
+    "type": "동향",
+    "en": ["Craig Venter", "synthetic biology", "synthetic genome"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["크레이그 벤터", "합성생물학", "바이오산업"],
+    "sure": "높음"
+  },
+  "2026-06-04-5": {
+    "type": "정책",
+    "en": ["Ministry of Food and Drug Safety", "biological products", "Korea"],
+    "drugs": [],
+    "orgs": ["Ministry of Food and Drug Safety"],
+    "ko": ["식약처", "생물학적제제", "기준 및 시험방법"],
+    "sure": "높음"
+  },
+  "2026-06-05-1": {
+    "type": "동향",
+    "en": ["hantavirus", "hemorrhagic fever with renal syndrome", "vaccine"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["한타바이러스", "백신", "치료제"],
+    "sure": "높음"
+  },
+  "2026-06-05-3": {
+    "type": "정책",
+    "en": ["Kunming-Montreal Global Biodiversity Framework", "biodiversity", "Convention on Biological Diversity"],
+    "drugs": [],
+    "orgs": ["Convention on Biological Diversity"],
+    "ko": ["생물다양성", "쿤밍-몬트리올", "이행 전략"],
+    "sure": "높음"
+  },
+  "2026-06-05-5": {
+    "type": "동향",
+    "en": ["surgical robot", "precision control", "patent"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["수술로봇", "정밀제어", "특허 동향"],
+    "sure": "높음"
+  },
+  "2026-06-08-1": {
+    "type": "동향",
+    "en": ["human embryo", "gene editing", "base editing", "germline"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["인간 배아", "유전자 교정", "생명윤리"],
+    "sure": "보통"
+  },
+  "2026-06-08-2": {
+    "type": "동향",
+    "en": ["Prix Galien", "Korea", "pharmaceutical industry award"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["K바이오", "제약업계 노벨상", "제약바이오"],
+    "sure": "보통"
+  },
+  "2026-06-08-3": {
+    "type": "기관발표",
+    "en": ["vaccine", "single injection", "immune durability", "adjuvant"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["백신 기술", "면역 지속", "주사 한 번"],
+    "sure": "낮음"
+  },
+  "2026-06-08-4": {
+    "type": "정책",
+    "en": ["European Commission", "EU Biotech Act", "biotechnology"],
+    "drugs": [],
+    "orgs": ["European Commission"],
+    "ko": ["유럽집행위원회", "EU바이오기술법", "추진"],
+    "sure": "높음"
+  },
+  "2026-06-08-5": {
+    "type": "거래",
+    "en": ["antibody-drug conjugate", "obesity drug", "Korea", "licensing deal"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["제약바이오", "ADC", "비만신약"],
+    "sure": "보통"
+  },
+  "2026-06-09-4": {
+    "type": "동향",
+    "en": ["artificial intelligence", "antibiotic resistance", "antimicrobial discovery"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["인공지능", "항생제 내성", "신약 탐색"],
+    "sure": "높음"
+  },
+  "2026-06-09-5": {
+    "type": "임상",
+    "en": ["GD2 CAR-NK", "ViGenCell", "glioblastoma"],
+    "drugs": [],
+    "orgs": ["ViGenCell"],
+    "ko": ["바이젠셀", "교모세포종", "전임상"],
+    "sure": "보통"
+  },
+  "2026-06-10-1": {
+    "type": "동향",
+    "en": ["artificial intelligence", "protein design", "de novo protein", "drug discovery"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["인공지능", "단백질 신약", "개발"],
+    "sure": "높음"
+  },
+  "2026-06-10-2": {
+    "type": "동향",
+    "en": ["World Vaccine Congress", "vaccine industry", "Washington"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["백신 산업", "글로벌", "현장 보고"],
+    "sure": "높음"
+  },
+  "2026-06-10-4": {
+    "type": "기관발표",
+    "en": ["POSTECH", "riboswitch", "synthetic gene circuit", "ribosome"],
+    "drugs": [],
+    "orgs": ["POSTECH"],
+    "ko": ["포스텍", "리보솜 스위치", "유전자 회로"],
+    "sure": "높음"
+  },
+  "2026-06-10-5": {
+    "type": "허가",
+    "en": ["subcutaneous injection", "cancer", "immunotherapy", "administration time"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["항암제", "피하주사", "투여 시간"],
+    "sure": "낮음"
+  },
+  "2026-06-11-2": {
+    "type": "동향",
+    "en": ["stem cell therapy", "commercialization", "Korea", "regulatory approval"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["줄기세포 치료제", "상용화", "규제"],
+    "sure": "보통"
+  },
+  "2026-06-11-3": {
+    "type": "기관발표",
+    "en": ["Argonaute", "RNA therapeutics", "RISC assembly", "microRNA"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["RNA 치료제", "아고넛", "단백질 조립"],
+    "sure": "높음"
+  },
+  "2026-06-11-4": {
+    "type": "동향",
+    "en": ["personalized cancer vaccine", "neoantigen", "recurrence", "mRNA vaccine"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["맞춤형 암 백신", "재발률", "신항원"],
+    "sure": "낮음"
+  },
+  "2026-06-11-5": {
+    "type": "임상",
+    "en": ["xenotransplantation", "pig liver", "pig kidney", "gene-edited pig"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["돼지 장기", "동시 이식", "장기 부족"],
+    "sure": "높음"
+  },
+  "2026-06-11-6": {
+    "type": "임상",
+    "en": ["elecoglipron", "AZD5004", "AstraZeneca", "obesity", "GLP-1"],
+    "drugs": ["elecoglipron", "AZD5004"],
+    "orgs": ["AstraZeneca"],
+    "ko": ["엘레코글리프론", "비만", "체중감량"],
+    "sure": "높음"
+  },
+  "2026-06-12-1": {
+    "type": "동향",
+    "en": ["CAR-T", "cell therapy", "market outlook"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["CAR-T", "세포치료제", "시장 전망"],
+    "sure": "높음"
+  },
+  "2026-06-12-2": {
+    "type": "정책",
+    "en": ["World Health Organization", "Bundibugyo ebolavirus", "public health emergency of international concern"],
+    "drugs": [],
+    "orgs": ["World Health Organization"],
+    "ko": ["WHO", "에볼라바이러스병", "국제공중보건위기상황"],
+    "sure": "높음"
+  },
+  "2026-06-12-4": {
+    "type": "정책",
+    "en": ["Korea", "R&D funding", "clinical trial", "commercialization"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["연구개발", "정책자금", "임상 장벽"],
+    "sure": "보통"
+  },
+  "2026-06-12-5": {
+    "type": "동향",
+    "en": ["global pharmaceutical market", "platform competition", "new drug"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["글로벌 제약시장", "플랫폼 경쟁", "신약"],
+    "sure": "높음"
+  },
+  "2026-06-13-3": {
+    "type": "기관발표",
+    "en": ["Argonaute", "RNA therapeutics", "Seoul National University", "V. Narry Kim"],
+    "drugs": [],
+    "orgs": ["Seoul National University"],
+    "ko": ["RNA 치료제", "김빛내리", "단백질 조립"],
+    "sure": "보통"
+  },
+  "2026-06-13-4": {
+    "type": "정책",
+    "en": ["Korea Disease Control and Prevention Agency", "stem cell bank", "cell therapy", "stem cell line"],
+    "drugs": [],
+    "orgs": ["Korea Disease Control and Prevention Agency"],
+    "ko": ["질병관리청", "줄기세포은행", "세포치료제 원료"],
+    "sure": "높음"
+  },
+  "2026-06-13-5": {
+    "type": "기관발표",
+    "en": ["nanowire", "microRNA", "antibody capture", "tumor-derived"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["나노와이어", "마이크로RNA", "종양 유래"],
+    "sure": "보통"
+  },
+  "2026-06-15-1": {
+    "type": "기관발표",
+    "en": ["mycorrhizal fungi", "soil fungal network", "hyphal length"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["땅 속 곰팡이", "균사", "길이"],
+    "sure": "보통"
+  },
+  "2026-06-15-2": {
+    "type": "동향",
+    "en": ["El Nino", "forecast", "heatwave", "extreme rainfall"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["슈퍼 엘니뇨", "폭염", "전망"],
+    "sure": "높음"
+  },
+  "2026-06-15-5": {
+    "type": "기관발표",
+    "en": ["sugar-free diet", "artificial sweetener", "metabolism"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["무설탕", "인공 감미료", "식단"],
+    "sure": "보통"
+  },
+  "2026-06-16-1": {
+    "type": "기관발표",
+    "en": ["glaucoma", "retinal ganglion cell", "epigenetic reprogramming", "optic nerve"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["녹내장", "시신경세포", "되돌리기"],
+    "sure": "보통"
+  },
+  "2026-06-16-2": {
+    "type": "동향",
+    "en": ["targeted protein degradation", "protein quality control", "PROTAC", "ubiquitin"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["표적 단백질 분해", "단백질 품질 관리", "치료제 개발"],
+    "sure": "높음"
+  },
+  "2026-06-16-3": {
+    "type": "정책",
+    "en": ["hepatitis B", "treatment guideline", "antiviral therapy"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["B형간염", "치료 권고", "진료지침"],
+    "sure": "보통"
+  },
+  "2026-06-16-4": {
+    "type": "임상",
+    "en": ["inhaled chemotherapy", "Seoul St. Mary's Hospital", "intranasal delivery", "cancer"],
+    "drugs": [],
+    "orgs": ["Seoul St. Mary's Hospital"],
+    "ko": ["항암제", "코 흡입", "서울성모병원"],
+    "sure": "보통"
+  },
+  "2026-06-16-5": {
+    "type": "기관발표",
+    "en": ["Soonchunhyang University", "diabetes", "insulin injection", "beta cell"],
+    "drugs": [],
+    "orgs": ["Soonchunhyang University"],
+    "ko": ["순천향대", "당뇨병 치료", "인슐린 주사"],
+    "sure": "보통"
+  },
+  "2026-06-17-1": {
+    "type": "기관발표",
+    "en": ["glaucoma", "retinal ganglion cell", "epigenetic reprogramming", "optic nerve"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["녹내장", "시신경세포", "되돌리기"],
+    "sure": "보통"
+  },
+  "2026-06-17-2": {
+    "type": "동향",
+    "en": ["effective population size", "habitat fragmentation", "genetic diversity"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["유효개체군 크기", "생태계 단절", "유전적 다양성"],
+    "sure": "높음"
+  },
+  "2026-06-17-3": {
+    "type": "동향",
+    "en": ["targeted protein degradation", "protein quality control", "PROTAC", "ubiquitin"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["표적 단백질 분해", "단백질 품질 관리", "치료제 개발"],
+    "sure": "높음"
+  }
+}

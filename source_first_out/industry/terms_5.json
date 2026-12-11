@@ -1,0 +1,314 @@
+{
+  "2026-07-25-3": {
+    "type": "기관발표",
+    "en": ["CRISPR enzyme", "cancer cell", "DNA shredding", "Cas nuclease"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["크리스퍼", "암세포", "DNA"],
+    "sure": "보통"
+  },
+  "2026-07-25-5": {
+    "type": "임상",
+    "en": ["teclistamab", "Tecvayli", "Johnson & Johnson", "GPRC5D", "multiple myeloma"],
+    "drugs": ["teclistamab", "Tecvayli"],
+    "orgs": ["Johnson & Johnson"],
+    "ko": ["텍베일리", "T세포 인게이저", "다발골수종"],
+    "sure": "높음"
+  },
+  "2026-07-26-3": {
+    "type": "기관발표",
+    "en": ["microplastics", "deep sea", "snail", "mussel"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["미세플라스틱", "심해", "홍합"],
+    "sure": "높음"
+  },
+  "2026-07-27-1": {
+    "type": "동향",
+    "en": ["artificial intelligence", "drug development", "regulatory review", "guidance"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["인공지능", "의약품 개발", "규제"],
+    "sure": "높음"
+  },
+  "2026-07-27-2": {
+    "type": "동향",
+    "en": ["CAR-T", "CAR-NK", "cell therapy", "clinical application"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["세포 치료제", "차세대", "임상"],
+    "sure": "높음"
+  },
+  "2026-07-27-3": {
+    "type": "정책",
+    "en": ["bio-health industry", "national technology", "Korea", "government support"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["바이오헬스산업", "보건의료", "국가대표기술"],
+    "sure": "보통"
+  },
+  "2026-07-27-4": {
+    "type": "임상",
+    "en": ["mRNA vaccine", "phase 2", "Korea Disease Control and Prevention Agency", "Korea"],
+    "drugs": [],
+    "orgs": ["Korea Disease Control and Prevention Agency"],
+    "ko": ["mRNA 백신", "임상2상", "질병관리청"],
+    "sure": "보통"
+  },
+  "2026-07-27-5": {
+    "type": "동향",
+    "en": ["lung transplantation", "gene therapy", "organ preservation", "ex vivo perfusion"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["폐 이식", "장기 보존", "유전자 기술"],
+    "sure": "보통"
+  },
+  "2026-07-28-1": {
+    "type": "동향",
+    "en": ["artificial intelligence", "drug discovery", "patent landscape", "trends"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["신약 개발", "인공지능", "특허 동향"],
+    "sure": "높음"
+  },
+  "2026-07-28-2": {
+    "type": "기관발표",
+    "en": ["KAIST", "cell growth signaling", "molecular switch", "cancer target"],
+    "drugs": [],
+    "orgs": ["KAIST"],
+    "ko": ["세포성장", "신호", "항암 표적"],
+    "sure": "높음"
+  },
+  "2026-07-28-3": {
+    "type": "기관발표",
+    "en": ["Seoul National University Hospital", "stem cell", "xenogeneic heart valve", "recellularization"],
+    "drugs": [],
+    "orgs": ["Seoul National University Hospital"],
+    "ko": ["줄기세포", "이종조직판막", "재세포화"],
+    "sure": "높음"
+  },
+  "2026-07-28-4": {
+    "type": "정책",
+    "en": ["K-MELLODDY", "artificial intelligence", "drug discovery", "Korea", "federated learning"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["K멜로디", "AI 신약개발", "수행기관"],
+    "sure": "보통"
+  },
+  "2026-07-28-5": {
+    "type": "기관발표",
+    "en": ["microRNA", "biomarker", "canine cancer", "cachexia"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["마이크로RNA", "바이오마커", "악액질"],
+    "sure": "높음"
+  },
+  "2026-07-29-1": {
+    "type": "동향",
+    "en": ["V. Narry Kim", "Nakasone Award", "microRNA", "Human Frontier Science Program"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["김빛내리", "나카소네상", "mRNA 연구"],
+    "sure": "높음"
+  },
+  "2026-07-29-2": {
+    "type": "동향",
+    "en": ["European Union", "life sciences strategy", "biotechnology", "2030"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["유럽", "생명과학", "바이오 산업 전략"],
+    "sure": "높음"
+  },
+  "2026-07-29-3": {
+    "type": "기관발표",
+    "en": ["cancer immunotherapy", "immune attack", "tumor cell", "platform"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["암세포", "면역공격", "항암 플랫폼"],
+    "sure": "보통"
+  },
+  "2026-07-29-5": {
+    "type": "동향",
+    "en": ["circulating tumor DNA", "ctDNA", "liquid biopsy", "cancer treatment"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["순환종양 DNA", "혈액", "암 치료"],
+    "sure": "높음"
+  },
+  "2026-07-30-1": {
+    "type": "동향",
+    "en": ["Korea", "biopharmaceutical", "clinical trial", "quarterly trends"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["바이오의약품", "임상동향", "2분기"],
+    "sure": "높음"
+  },
+  "2026-07-30-2": {
+    "type": "임상",
+    "en": ["intraperitoneal chemotherapy", "gastric cancer", "stage IV", "conversion surgery"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["복강내 항암제", "4기 위암", "수술"],
+    "sure": "보통"
+  },
+  "2026-07-30-3": {
+    "type": "기관발표",
+    "en": ["immune balance", "immune regulation", "inflammation", "brake"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["면역 균형", "브레이크", "면역 조절"],
+    "sure": "낮음"
+  },
+  "2026-07-30-4": {
+    "type": "기관발표",
+    "en": ["UNIST", "University of Ulsan", "retinal barrier", "drug delivery"],
+    "drugs": [],
+    "orgs": ["UNIST", "University of Ulsan"],
+    "ko": ["망막 장벽", "약물전달", "신약"],
+    "sure": "높음"
+  },
+  "2026-07-30-5": {
+    "type": "기관발표",
+    "en": ["gut microbiome", "microbial metabolite", "neuroinflammation", "brain"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["장내 미생물", "뇌 신경 염증", "기전"],
+    "sure": "높음"
+  },
+  "2026-07-31-2": {
+    "type": "기관발표",
+    "en": ["bacterial antigen", "cancer immunotherapy", "immune cell", "tumor labeling"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["암세포", "세균", "면역세포"],
+    "sure": "보통"
+  },
+  "2026-07-31-3": {
+    "type": "기관발표",
+    "en": ["brain tumor", "immunotherapy", "immune cell infiltration", "sequence"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["뇌종양", "면역치료", "면역세포"],
+    "sure": "보통"
+  },
+  "2026-07-31-4": {
+    "type": "기관발표",
+    "en": ["Sungkyunkwan University", "glioblastoma", "3D tumor chip", "immune response"],
+    "drugs": [],
+    "orgs": ["Sungkyunkwan University"],
+    "ko": ["교모세포종", "암 조직 칩", "면역반응"],
+    "sure": "높음"
+  },
+  "2026-07-31-5": {
+    "type": "기관발표",
+    "en": ["Inha University", "cancer immunotherapy", "bacteria recognition", "tumor"],
+    "drugs": [],
+    "orgs": ["Inha University"],
+    "ko": ["암세포", "세균 인식", "항암기술"],
+    "sure": "높음"
+  },
+  "2026-08-01-4": {
+    "type": "임상",
+    "en": ["ritlecitinib", "Litfulo", "Pfizer", "nonsegmental vitiligo", "phase 3"],
+    "drugs": ["ritlecitinib", "Litfulo"],
+    "orgs": ["Pfizer"],
+    "ko": ["백반증", "임상3상", "화이자"],
+    "sure": "높음"
+  },
+  "2026-08-01-5": {
+    "type": "거래",
+    "en": ["LigaChem Biosciences", "Iksuda Therapeutics", "partnership"],
+    "drugs": [],
+    "orgs": ["LigaChem Biosciences", "Iksuda Therapeutics"],
+    "ko": ["리가켐바이오사이언스", "익수다", "파트너사"],
+    "sure": "보통"
+  },
+  "2026-08-03-1": {
+    "type": "동향",
+    "en": ["GLP-1 receptor", "therapeutics", "research trends", "National Research Foundation of Korea"],
+    "drugs": [],
+    "orgs": ["National Research Foundation of Korea"],
+    "ko": ["GLP-1 수용체", "치료제", "연구동향"],
+    "sure": "높음"
+  },
+  "2026-08-03-2": {
+    "type": "동향",
+    "en": ["Korea", "biotech", "clinical data readout", "new drug"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["신약", "임상발표", "K바이오"],
+    "sure": "보통"
+  },
+  "2026-08-03-4": {
+    "type": "동향",
+    "en": ["dementia", "brain donation", "brain bank", "research"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["치매", "뇌 기증", "연구"],
+    "sure": "높음"
+  },
+  "2026-08-03-5": {
+    "type": "정책",
+    "en": ["human bioresources", "biobank", "chronic disease", "rare cancer", "Korea"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["인체자원", "만성질환", "희귀암"],
+    "sure": "보통"
+  },
+  "2026-08-04-4": {
+    "type": "허가",
+    "en": ["deramiocel", "Capricor Therapeutics", "Duchenne muscular dystrophy", "cell therapy", "BLA resubmission"],
+    "drugs": ["deramiocel"],
+    "orgs": ["Capricor Therapeutics"],
+    "ko": ["뒤센근이영양증", "세포치료제", "승인"],
+    "sure": "높음"
+  },
+  "2026-08-04-5": {
+    "type": "기관발표",
+    "en": ["wild boar", "rabbit", "predation", "island ecology"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["멧돼지", "토끼", "사냥"],
+    "sure": "보통"
+  },
+  "2026-08-05-1": {
+    "type": "동향",
+    "en": ["All of Us Research Program", "National Institutes of Health", "multi-omics", "precision medicine"],
+    "drugs": [],
+    "orgs": ["National Institutes of Health"],
+    "ko": ["바이오헬스산업 동향", "정밀의료", "멀티오믹스"],
+    "sure": "높음"
+  },
+  "2026-08-05-2": {
+    "type": "동향",
+    "en": ["mosquito", "genetic modification", "vector control", "eradication"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["모기", "박멸", "생명공학"],
+    "sure": "높음"
+  },
+  "2026-08-05-3": {
+    "type": "동향",
+    "en": ["Korea", "biopharmaceutical", "clinical trial", "quarterly trends"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["바이오의약품", "임상동향", "2분기"],
+    "sure": "높음"
+  },
+  "2026-08-05-4": {
+    "type": "기관발표",
+    "en": ["Rural Development Administration", "pig", "xenotransplantation", "immune rejection", "patent"],
+    "drugs": [],
+    "orgs": ["Rural Development Administration"],
+    "ko": ["농진청", "돼지 장기 이식", "거부반응"],
+    "sure": "높음"
+  },
+  "2026-08-05-5": {
+    "type": "기관발표",
+    "en": ["dementia", "protein biomarker", "motor protein", "systemic disease"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["치매 예측", "단백질 농도", "전신 질환"],
+    "sure": "낮음"
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "2026-09-24-1": {
+    "type": "동향",
+    "en": ["generative AI", "drug discovery", "biotechnology"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["생성형 AI", "신약개발", "동향"],
+    "sure": "높음"
+  },
+  "2026-09-24-2": {
+    "type": "동향",
+    "en": ["RNA therapeutics", "mRNA vaccine", "alopecia", "Korea"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["RNA 신약", "백신", "탈모"],
+    "sure": "보통"
+  },
+  "2026-09-24-3": {
+    "type": "기관발표",
+    "en": ["KRIBB", "glioblastoma", "brain tumor"],
+    "drugs": [],
+    "orgs": ["KRIBB", "Korea Research Institute of Bioscience and Biotechnology"],
+    "ko": ["생명연", "교모세포종", "뇌암"],
+    "sure": "높음"
+  },
+  "2026-09-24-4": {
+    "type": "기관발표",
+    "en": ["Korean population", "coronary heart disease", "genetic risk score"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["유전자", "심장병", "한국인"],
+    "sure": "보통"
+  },
+  "2026-09-24-5": {
+    "type": "기관발표",
+    "en": ["cell reprogramming", "regenerative medicine", "non-genetic stimulation"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["세포 제어", "재생의학", "유전자 조작"],
+    "sure": "보통"
+  },
+  "2026-09-25-1": {
+    "type": "기관발표",
+    "en": ["Sungkyunkwan University", "cancer cell growth", "anticancer therapy"],
+    "drugs": [],
+    "orgs": ["Sungkyunkwan University"],
+    "ko": ["성균관대", "암세포", "항암"],
+    "sure": "높음"
+  },
+  "2026-09-25-3": {
+    "type": "허가",
+    "en": ["HLB", "FGFR2 inhibitor", "cholangiocarcinoma", "FDA approval"],
+    "drugs": [],
+    "orgs": ["HLB"],
+    "ko": ["담관암", "FDA 승인", "저해제"],
+    "sure": "보통"
+  },
+  "2026-09-25-4": {
+    "type": "거래",
+    "en": ["Progeneer", "TLR7/8 agonist"],
+    "drugs": [],
+    "orgs": ["Progeneer"],
+    "ko": ["프로지니어", "TLR7/8", "중기부 과제"],
+    "sure": "보통"
+  },
+  "2026-09-25-5": {
+    "type": "허가",
+    "en": ["levacetylleucine", "Aqneursa", "IntraBio", "Niemann-Pick"],
+    "drugs": ["levacetylleucine", "Aqneursa"],
+    "orgs": ["IntraBio"],
+    "ko": ["악뉴사", "FDA", "변형아미노산"],
+    "sure": "높음"
+  },
+  "2026-09-26-1": {
+    "type": "동향",
+    "en": ["advanced regenerative medicine", "clinical trials", "Korea"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["첨단재생의료", "임상", "동향"],
+    "sure": "높음"
+  },
+  "2026-09-26-2": {
+    "type": "정책",
+    "en": ["Seoul National University Hospital", "ARPA-H", "Korea"],
+    "drugs": [],
+    "orgs": ["Seoul National University Hospital"],
+    "ko": ["서울대병원", "ARPA-H", "과제 선정"],
+    "sure": "높음"
+  },
+  "2026-09-27-1": {
+    "type": "동향",
+    "en": ["primate evolution", "human evolution", "paleontology"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["영장류", "진화", "인류"],
+    "sure": "높음"
+  },
+  "2026-09-27-3": {
+    "type": "정책",
+    "en": ["horseshoe crab", "recombinant factor C", "endotoxin test", "animal testing alternative"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["동물대체시험법", "투구게", "국제규제기관"],
+    "sure": "보통"
+  },
+  "2026-09-28-2": {
+    "type": "동향",
+    "en": ["oncology dealmaking", "licensing", "mergers and acquisitions"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["항암", "기술거래", "해외동향"],
+    "sure": "높음"
+  },
+  "2026-09-28-3": {
+    "type": "동향",
+    "en": ["Daewon Pharmaceutical", "P-CAB", "gastroesophageal reflux disease"],
+    "drugs": [],
+    "orgs": ["Daewon Pharmaceutical"],
+    "ko": ["대원제약", "파도프라잔", "P-CAB"],
+    "sure": "낮음"
+  },
+  "2026-09-28-5": {
+    "type": "임상",
+    "en": ["inaxaplin", "VX-147", "Vertex Pharmaceuticals", "APOL1"],
+    "drugs": ["inaxaplin", "VX-147"],
+    "orgs": ["Vertex Pharmaceuticals"],
+    "ko": ["이낙사플린", "신장질환", "경구용"],
+    "sure": "높음"
+  },
+  "2026-09-29-1": {
+    "type": "동향",
+    "en": ["genomics companies", "AI drug discovery", "Korea", "United States market"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["유전체 분석", "AI 신약", "미국 진출"],
+    "sure": "높음"
+  },
+  "2026-09-29-2": {
+    "type": "동향",
+    "en": ["Korean pharmaceutical companies", "oncology", "alopecia", "AI"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["제약바이오", "기술 공개", "항암"],
+    "sure": "높음"
+  },
+  "2026-09-29-3": {
+    "type": "기관발표",
+    "en": ["alcoholic liver disease", "gut antibody", "liver inflammation"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["알코올성 간질환", "항체", "기전 규명"],
+    "sure": "보통"
+  },
+  "2026-09-29-4": {
+    "type": "허가",
+    "en": ["RZ-001", "Rznomics", "orphan drug designation", "hepatocellular carcinoma"],
+    "drugs": ["RZ-001"],
+    "orgs": ["Rznomics"],
+    "ko": ["알지노믹스", "희귀의약품 지정", "유럽"],
+    "sure": "높음"
+  },
+  "2026-09-29-5": {
+    "type": "기관발표",
+    "en": ["KAIST", "Escherichia coli", "yeast", "gene regulation"],
+    "drugs": [],
+    "orgs": ["KAIST"],
+    "ko": ["대장균", "효모", "유전자 조절"],
+    "sure": "높음"
+  },
+  "2026-09-30-1": {
+    "type": "동향",
+    "en": ["citizen science", "food web", "ecosystem"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["시민과학", "생태계", "먹이그물"],
+    "sure": "높음"
+  },
+  "2026-09-30-2": {
+    "type": "동향",
+    "en": ["virtual cell", "AI model", "breast cancer treatment prediction"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["가상 세포", "유방암", "치료제 예측"],
+    "sure": "높음"
+  },
+  "2026-09-30-3": {
+    "type": "동향",
+    "en": ["obesity drug", "oncology", "biotech funding", "licensing deals"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["비만", "항암 신약", "글로벌 자금"],
+    "sure": "높음"
+  },
+  "2026-09-30-5": {
+    "type": "임상",
+    "en": ["177Lu-DGUL", "Cellbion", "prostate cancer", "phase 3"],
+    "drugs": ["177Lu-DGUL"],
+    "orgs": ["Cellbion"],
+    "ko": ["셀비온", "전립선암", "3상 IND"],
+    "sure": "높음"
+  },
+  "2026-10-01-1": {
+    "type": "동향",
+    "en": ["synthetic cell", "synthetic biology"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["합성세포", "연구 동향"],
+    "sure": "높음"
+  },
+  "2026-10-01-2": {
+    "type": "동향",
+    "en": ["infertility treatment", "in vitro fertilization", "Korea"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["난임 시술", "한국", "시험관"],
+    "sure": "높음"
+  },
+  "2026-10-01-3": {
+    "type": "기관발표",
+    "en": ["mocaciclib", "Qurient", "antibody-drug conjugate", "CDK inhibitor"],
+    "drugs": ["mocaciclib"],
+    "orgs": ["Qurient"],
+    "ko": ["큐리언트", "모카시클립", "ADC"],
+    "sure": "보통"
+  },
+  "2026-10-01-4": {
+    "type": "동향",
+    "en": ["norovirus vaccine", "virus-like particle", "VLP"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["인테라", "노로바이러스 백신", "VLP"],
+    "sure": "낮음"
+  },
+  "2026-10-01-5": {
+    "type": "거래",
+    "en": ["Dong-A ST", "Galux", "antibody-drug conjugate", "AI antibody design"],
+    "drugs": [],
+    "orgs": ["Dong-A ST", "Galux"],
+    "ko": ["동아에스티", "갤럭스", "공동 연구"],
+    "sure": "높음"
+  },
+  "2026-10-02-1": {
+    "type": "동향",
+    "en": ["in vivo CAR-T", "cell therapy"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["CAR-T", "세포치료", "동향"],
+    "sure": "높음"
+  },
+  "2026-10-02-2": {
+    "type": "기관발표",
+    "en": ["lymphangiogenesis", "edema", "cancer metastasis"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["림프관 생성", "부종", "암 전이"],
+    "sure": "보통"
+  },
+  "2026-10-02-3": {
+    "type": "기관발표",
+    "en": ["head and neck cancer", "immune evasion", "metastasis"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["두경부암", "면역회피", "단백질"],
+    "sure": "높음"
+  },
+  "2026-10-02-4": {
+    "type": "동향",
+    "en": ["Peptron", "GLP-1", "long-acting formulation", "obesity"],
+    "drugs": [],
+    "orgs": ["Peptron"],
+    "ko": ["펩트론", "장기지속형", "특허"],
+    "sure": "높음"
+  },
+  "2026-10-02-5": {
+    "type": "임상",
+    "en": ["GC Cell", "cytokine-induced killer cells", "glioblastoma", "real-world data"],
+    "drugs": [],
+    "orgs": ["GC Cell"],
+    "ko": ["지씨셀", "교모세포종", "세포치료"],
+    "sure": "높음"
+  },
+  "2026-10-03-1": {
+    "type": "동향",
+    "en": ["Daewoong Pharmaceutical", "clinical trial approvals", "phase 3", "Korea"],
+    "drugs": [],
+    "orgs": ["Daewoong Pharmaceutical"],
+    "ko": ["임상 승인", "3상", "대웅제약"],
+    "sure": "높음"
+  },
+  "2026-10-03-2": {
+    "type": "동향",
+    "en": ["proteomics", "drug mechanism of action", "drug discovery"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["프로테오믹스", "단백질", "신약"],
+    "sure": "높음"
+  },
+  "2026-10-03-3": {
+    "type": "동향",
+    "en": ["GLP-1", "incretin", "obesity drug", "Gila monster venom"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["GLP-1", "비만약", "도마뱀 독"],
+    "sure": "높음"
+  },
+  "2026-10-03-4": {
+    "type": "정책",
+    "en": ["MFDS", "organoid", "animal testing alternative", "Korea"],
+    "drugs": [],
+    "orgs": ["MFDS", "Ministry of Food and Drug Safety"],
+    "ko": ["식약처", "미니 장기", "동물실험"],
+    "sure": "높음"
+  }
+}

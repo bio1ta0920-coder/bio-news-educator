@@ -298,7 +298,12 @@ def cmd_view() -> None:
                     f"<p><b>사실 확인</b></p><ul>{facts}</ul><p><b>핵심 개념</b></p><ul>{concepts}</ul>"
                     f"<p><b>탐구 질문</b></p><ol>{qs}</ol>"
                     f"<p><b>윤리 질문</b> {E((c.get('ethical_issues') or {}).get('discussion_question',''))}</p></details>")
-            src = (f"<p class=src>원자료: {E(att.get('journal_or_publisher',''))} 「{E(att.get('title',''))}」 "
+            rel = c.get("related_by_root") or {}
+        if rel.get("글"):
+            links = " · ".join(f"{E(o['id'])} 「{E(o['title'])}」" for o in rel["글"])
+            body += (f"<p class=src>같은 논문을 다룬 다른 글: {links}<br>"
+                     f"{E(rel.get('안내',''))}</p>")
+        src = (f"<p class=src>원자료: {E(att.get('journal_or_publisher',''))} 「{E(att.get('title',''))}」 "
                    f"<a href='{E(att.get('url',''))}'>원자료 읽으러 가기</a><br>이용 조건: {E(att.get('license',''))}<br>{E(att.get('notice',''))}</p>")
         else:
             src = "".join(f"<p class=src><a href='{E(l['url'])}'>{E(l['label'])}</a></p>" for l in c.get("links", []))

@@ -1,0 +1,680 @@
+{
+ "2026-08-18-3": {
+  "type": "동향",
+  "en": [
+   "Alzheimer",
+   "dementia",
+   "surgery",
+   "China",
+   "lymphaticovenous anastomosis"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "알츠하이머",
+   "치매 수술"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-18-5": {
+  "type": "기관발표",
+  "en": [
+   "breast cancer",
+   "nerve network",
+   "innervation",
+   "tumor microenvironment"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "유방암",
+   "신경"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-19-1": {
+  "type": "동향",
+  "en": [
+   "Alzheimer",
+   "amyloid",
+   "anti-amyloid antibody",
+   "drug price"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "치매 치료제",
+   "약값"
+  ],
+  "sure": "낮음"
+ },
+ "2026-08-19-2": {
+  "type": "동향",
+  "en": [
+   "AI drug discovery",
+   "preclinical",
+   "pharmaceutical company",
+   "collaboration"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "AI 신약",
+   "전임상",
+   "협업"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-19-4": {
+  "type": "기관발표",
+  "en": [
+   "brain tumor",
+   "glioblastoma",
+   "organ-on-a-chip",
+   "drug response prediction"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "뇌종양",
+   "맞춤형 치료"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-19-5": {
+  "type": "기관발표",
+  "en": [
+   "inherited retinal disease",
+   "causative gene",
+   "artificial intelligence",
+   "variant"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "유전성 망막질환",
+   "원인 유전자"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-20-1": {
+  "type": "동향",
+  "en": [
+   "in vivo gene therapy",
+   "gene editing",
+   "lipid nanoparticle"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "생체 내 유전자 치료",
+   "유전자 치료"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-20-3": {
+  "type": "기관발표",
+  "en": [
+   "androgenetic mouse",
+   "cloning",
+   "genomic imprinting",
+   "sperm DNA"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "복제",
+   "수컷 DNA"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-20-4": {
+  "type": "임상",
+  "en": [
+   "proton therapy",
+   "lung cancer",
+   "pulmonary fibrosis",
+   "radiation pneumonitis"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "양성자 치료",
+   "폐암"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-20-5": {
+  "type": "기관발표",
+  "en": [
+   "sepsis",
+   "trained immunity",
+   "organ injury",
+   "surgery"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "패혈증",
+   "면역 훈련"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-21-2": {
+  "type": "임상",
+  "en": [
+   "lecanemab",
+   "Leqembi",
+   "blood biomarker",
+   "Alzheimer",
+   "treatment response"
+  ],
+  "drugs": [
+   "lecanemab",
+   "Leqembi"
+  ],
+  "orgs": [],
+  "ko": [
+   "레켐비",
+   "혈액 바이오마커"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-21-3": {
+  "type": "기관발표",
+  "en": [
+   "POSTECH",
+   "artificial lung",
+   "lung-on-a-chip",
+   "viral infection"
+  ],
+  "drugs": [],
+  "orgs": [
+   "POSTECH"
+  ],
+  "ko": [
+   "인공 폐",
+   "포스텍"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-21-4": {
+  "type": "임상",
+  "en": [
+   "mRNA-4157",
+   "V940",
+   "Moderna",
+   "Merck",
+   "melanoma"
+  ],
+  "drugs": [
+   "mRNA-4157",
+   "V940"
+  ],
+  "orgs": [
+   "Moderna",
+   "Merck"
+  ],
+  "ko": [
+   "암백신",
+   "3상"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-21-5": {
+  "type": "기관발표",
+  "en": [
+   "Seoul St. Mary's Hospital",
+   "immune disease",
+   "drug development",
+   "Korea-US research"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Seoul St. Mary's Hospital",
+   "Catholic University of Korea"
+  ],
+  "ko": [
+   "서울성모병원",
+   "면역질환 신약"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-22-2": {
+  "type": "동향",
+  "en": [
+   "gene editing therapy",
+   "next-generation sequencing",
+   "safety assessment",
+   "off-target"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "유전자편집 치료제",
+   "안전성 평가"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-22-3": {
+  "type": "기관발표",
+  "en": [
+   "cellular senescence",
+   "chromatin",
+   "cancer",
+   "aging"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "세포 노화",
+   "암"
+  ],
+  "sure": "낮음"
+ },
+ "2026-08-22-4": {
+  "type": "정책",
+  "en": [
+   "zebrafish embryo",
+   "OECD test guideline",
+   "alternative test method",
+   "animal testing"
+  ],
+  "drugs": [],
+  "orgs": [
+   "OECD"
+  ],
+  "ko": [
+   "동물대체시험법",
+   "제브라피쉬"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-22-5": {
+  "type": "동향",
+  "en": [
+   "stem cell",
+   "pluripotent",
+   "regenerative medicine",
+   "intractable disease"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "줄기세포",
+   "난치질환"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-23-1": {
+  "type": "기관발표",
+  "en": [
+   "keratin",
+   "sheep wool",
+   "bone regeneration",
+   "scaffold"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "양털",
+   "뼈 재생"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-25-3": {
+  "type": "허가",
+  "en": [
+   "4-1BB",
+   "CD137",
+   "new drug application",
+   "China",
+   "NMPA"
+  ],
+  "drugs": [],
+  "orgs": [
+   "NMPA"
+  ],
+  "ko": [
+   "4-1BB",
+   "신약승인신청"
+  ],
+  "sure": "낮음"
+ },
+ "2026-08-25-4": {
+  "type": "기관발표",
+  "en": [
+   "Geninus",
+   "Asan Medical Center",
+   "Korea-US joint research",
+   "genomics"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Geninus",
+   "Asan Medical Center"
+  ],
+  "ko": [
+   "지니너스",
+   "공동연구과제"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-25-5": {
+  "type": "허가",
+  "en": [
+   "pembrolizumab",
+   "Keytruda",
+   "Celltrion",
+   "biosimilar"
+  ],
+  "drugs": [
+   "pembrolizumab",
+   "Keytruda"
+  ],
+  "orgs": [
+   "Celltrion"
+  ],
+  "ko": [
+   "셀트리온",
+   "시판허가 신청"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-26-1": {
+  "type": "정책",
+  "en": [
+   "New Genomic Techniques",
+   "gene-edited crops",
+   "European Union",
+   "deregulation"
+  ],
+  "drugs": [],
+  "orgs": [
+   "European Union"
+  ],
+  "ko": [
+   "유전자 편집 작물",
+   "규제 완화"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-26-2": {
+  "type": "기관발표",
+  "en": [
+   "de novo protein design",
+   "artificial intelligence",
+   "autonomous laboratory",
+   "drug candidate"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "단백질 설계",
+   "AI 신약"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-26-3": {
+  "type": "동향",
+  "en": [
+   "HK inno.N",
+   "Ildong Pharmaceutical",
+   "Dong-A ST",
+   "obesity",
+   "GLP-1"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Hanmi Pharmaceutical",
+   "HK inno.N",
+   "Ildong Pharmaceutical",
+   "Dong-A ST"
+  ],
+  "ko": [
+   "비만약",
+   "K바이오"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-26-4": {
+  "type": "동향",
+  "en": [
+   "Korea",
+   "biopharmaceutical",
+   "market forecast"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "K바이오",
+   "시장"
+  ],
+  "sure": "낮음"
+ },
+ "2026-08-26-5": {
+  "type": "허가",
+  "en": [
+   "Alzheimer",
+   "blood test",
+   "FDA clearance",
+   "p-tau217",
+   "in vitro diagnostic"
+  ],
+  "drugs": [],
+  "orgs": [
+   "FDA"
+  ],
+  "ko": [
+   "알츠하이머 진단",
+   "FDA 승인"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-27-1": {
+  "type": "동향",
+  "en": [
+   "Korea",
+   "biopharmaceutical industry",
+   "key data",
+   "statistics"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "바이오의약품 산업",
+   "통계"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-27-2": {
+  "type": "동향",
+  "en": [
+   "organoid",
+   "nonclinical evaluation",
+   "preclinical model"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "오가노이드",
+   "비임상 평가"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-27-3": {
+  "type": "기관발표",
+  "en": [
+   "Alzheimer",
+   "tau",
+   "amyloid beta",
+   "pathology cascade"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "알츠하이머병",
+   "병리"
+  ],
+  "sure": "낮음"
+ },
+ "2026-08-27-4": {
+  "type": "동향",
+  "en": [
+   "Korea",
+   "pharmaceutical",
+   "R&D investment",
+   "obesity",
+   "antibody-drug conjugate"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "제약바이오",
+   "R&D"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-27-5": {
+  "type": "기관발표",
+  "en": [
+   "androgenetic mouse",
+   "cloning",
+   "genomic imprinting",
+   "male DNA"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "쥐 복제",
+   "수컷 DNA"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-28-1": {
+  "type": "거래",
+  "en": [
+   "Proteina",
+   "Twist Bioscience",
+   "memorandum of understanding",
+   "AI drug discovery"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Proteina",
+   "Twist Bioscience"
+  ],
+  "ko": [
+   "프로티나",
+   "MOU"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-28-2": {
+  "type": "임상",
+  "en": [
+   "zanidatamab",
+   "Ziihera",
+   "Jazz Pharmaceuticals",
+   "HER2",
+   "gastroesophageal adenocarcinoma"
+  ],
+  "drugs": [
+   "zanidatamab",
+   "Ziihera"
+  ],
+  "orgs": [
+   "Jazz Pharmaceuticals"
+  ],
+  "ko": [
+   "지헤라",
+   "HER2 이중항체"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-28-3": {
+  "type": "동향",
+  "en": [
+   "Daewoong Pharmaceutical",
+   "lipid nanoparticle",
+   "ionizable lipid",
+   "US patent"
+  ],
+  "drugs": [],
+  "orgs": [
+   "Daewoong Pharmaceutical"
+  ],
+  "ko": [
+   "대웅제약",
+   "특허등록"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-28-4": {
+  "type": "동향",
+  "en": [
+   "Alzheimer",
+   "dementia",
+   "surgery",
+   "China",
+   "lymphaticovenous anastomosis"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "알츠하이머",
+   "치매 수술"
+  ],
+  "sure": "보통"
+ },
+ "2026-08-29-1": {
+  "type": "기관발표",
+  "en": [
+   "KAIST",
+   "protein structure prediction",
+   "AlphaFold",
+   "deep learning"
+  ],
+  "drugs": [],
+  "orgs": [
+   "KAIST"
+  ],
+  "ko": [
+   "카이스트",
+   "알파폴드"
+  ],
+  "sure": "높음"
+ },
+ "2026-08-29-2": {
+  "type": "임상",
+  "en": [
+   "pancreatic cancer",
+   "KRAS",
+   "RAS inhibitor",
+   "targeted therapy"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "췌장암",
+   "표적치료"
+  ],
+  "sure": "낮음"
+ },
+ "2026-08-29-3": {
+  "type": "동향",
+  "en": [
+   "AI drug discovery",
+   "self-driving laboratory",
+   "Korea",
+   "Japan"
+  ],
+  "drugs": [],
+  "orgs": [],
+  "ko": [
+   "AI 신약 개발",
+   "한일"
+  ],
+  "sure": "보통"
+ }
+}

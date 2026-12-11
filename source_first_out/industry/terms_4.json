@@ -1,0 +1,314 @@
+{
+  "2026-07-13-5": {
+    "type": "동향",
+    "en": ["LigaChem Biosciences", "antibody-drug conjugate", "low DAR", "ADC platform"],
+    "drugs": [],
+    "orgs": ["LigaChem Biosciences"],
+    "ko": ["리가켐바이오", "항체-약물접합체", "약물항체비율"],
+    "sure": "보통"
+  },
+  "2026-07-14-1": {
+    "type": "정책",
+    "en": ["Hongneung innovation cluster", "surgical robot", "drug development", "investment"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["홍릉 특구", "투자유치", "사업화"],
+    "sure": "낮음"
+  },
+  "2026-07-14-5": {
+    "type": "임상",
+    "en": ["risvutatug rezetecan", "GSK", "B7-H3", "lung cancer", "phase 3"],
+    "drugs": ["risvutatug rezetecan"],
+    "orgs": ["GSK"],
+    "ko": ["폐암", "임상3상", "항체-약물접합체"],
+    "sure": "높음"
+  },
+  "2026-07-15-1": {
+    "type": "동향",
+    "en": ["Kim V. Narry", "mRNA", "Nakasone Award", "microRNA"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["김빛내리", "mRNA", "나카소네상"],
+    "sure": "보통"
+  },
+  "2026-07-15-3": {
+    "type": "동향",
+    "en": ["thymus", "longevity", "immune aging", "involution"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["가슴샘", "노화", "수명"],
+    "sure": "높음"
+  },
+  "2026-07-15-4": {
+    "type": "임상",
+    "en": ["pembrolizumab", "enfortumab vedotin", "Keytruda", "Padcev", "bladder cancer"],
+    "drugs": ["Keytruda", "Padcev", "pembrolizumab", "enfortumab vedotin"],
+    "orgs": ["Merck", "MSD"],
+    "ko": ["방광암", "병용요법", "키트루다"],
+    "sure": "높음"
+  },
+  "2026-07-15-5": {
+    "type": "정책",
+    "en": ["Genome and Company", "ITGB4", "TROP2", "antibody-drug conjugate"],
+    "drugs": [],
+    "orgs": ["Genome and Company"],
+    "ko": ["지놈앤컴퍼니", "국가신약개발사업단", "과제선정"],
+    "sure": "보통"
+  },
+  "2026-07-16-1": {
+    "type": "거래",
+    "en": ["Daewoong Pharmaceutical", "KRIBB", "liver organoid", "technology transfer"],
+    "drugs": [],
+    "orgs": ["Daewoong Pharmaceutical", "Korea Research Institute of Bioscience and Biotechnology"],
+    "ko": ["대웅제약", "간 오가노이드", "기술이전"],
+    "sure": "높음"
+  },
+  "2026-07-16-3": {
+    "type": "동향",
+    "en": ["cancer vaccine", "all-in-one vaccine", "tumor immunotherapy"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["암 백신", "암세포", "면역치료"],
+    "sure": "보통"
+  },
+  "2026-07-16-4": {
+    "type": "동향",
+    "en": ["quantum computing", "AI drug discovery", "disease target", "Daedeok"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["대덕", "퀀텀", "신약 후보"],
+    "sure": "보통"
+  },
+  "2026-07-16-5": {
+    "type": "기관발표",
+    "en": ["UNIST", "Institute for Basic Science", "cell death", "apoptosis"],
+    "drugs": [],
+    "orgs": ["UNIST", "Institute for Basic Science"],
+    "ko": ["세포 죽음", "암", "유니스트"],
+    "sure": "높음"
+  },
+  "2026-07-17-3": {
+    "type": "임상",
+    "en": ["sacituzumab tirumotecan", "Merck", "Kelun-Biotech", "TROP2"],
+    "drugs": ["sacituzumab tirumotecan"],
+    "orgs": ["Merck", "Sichuan Kelun-Biotech Biopharmaceutical"],
+    "ko": ["항체-약물접합체", "공동개발", "사시투주맙"],
+    "sure": "보통"
+  },
+  "2026-07-17-4": {
+    "type": "임상",
+    "en": ["PARIS inhibitor", "Parkinson's disease", "phase 1", "ZNF746"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["옙바이오", "파킨슨병", "임상1상 승인"],
+    "sure": "낮음"
+  },
+  "2026-07-18-1": {
+    "type": "동향",
+    "en": ["plastic debris", "invasive species", "rafting", "marine ecosystem"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["플라스틱", "외래종", "해양 생태계"],
+    "sure": "높음"
+  },
+  "2026-07-18-4": {
+    "type": "동향",
+    "en": ["CRISPR", "AI-designed protein", "Cas9", "gene editing"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["크리스퍼", "인공지능 설계", "유전자 편집"],
+    "sure": "높음"
+  },
+  "2026-07-19-1": {
+    "type": "동향",
+    "en": ["AI drug discovery", "preclinical", "nonclinical infrastructure"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["인공지능 신약", "전임상", "인프라"],
+    "sure": "높음"
+  },
+  "2026-07-19-2": {
+    "type": "동향",
+    "en": ["AI drug discovery", "drug candidate", "success rate"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["인공지능", "신약후보", "성공확률"],
+    "sure": "높음"
+  },
+  "2026-07-19-3": {
+    "type": "동향",
+    "en": ["Seegene", "syndromic PCR", "respiratory pathogen", "pneumonia"],
+    "drugs": [],
+    "orgs": ["Seegene"],
+    "ko": ["씨젠", "신드로믹 검사", "동시검사"],
+    "sure": "높음"
+  },
+  "2026-07-19-4": {
+    "type": "동향",
+    "en": ["big pharma", "Korea biotech", "licensing", "partnership"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["빅파마", "한국 바이오", "기술"],
+    "sure": "보통"
+  },
+  "2026-07-19-5": {
+    "type": "기관발표",
+    "en": ["Korea Institute of Oriental Medicine", "serotonin", "depression", "neural circuit"],
+    "drugs": [],
+    "orgs": ["Korea Institute of Oriental Medicine"],
+    "ko": ["한의학연", "세로토닌", "우울증"],
+    "sure": "높음"
+  },
+  "2026-07-20-1": {
+    "type": "임상",
+    "en": ["diranersen", "Biogen", "tau", "Alzheimer's disease"],
+    "drugs": ["diranersen"],
+    "orgs": ["Biogen"],
+    "ko": ["알츠하이머병", "타우", "인지저하"],
+    "sure": "높음"
+  },
+  "2026-07-21-1": {
+    "type": "동향",
+    "en": ["brain-computer interface", "speech decoding", "paralysis", "intracortical implant"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["뇌-컴퓨터 인터페이스", "마비", "뇌신호"],
+    "sure": "높음"
+  },
+  "2026-07-21-2": {
+    "type": "동향",
+    "en": ["topological biomarker", "breast cancer", "prediction"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["바이오마커", "유방암", "예측"],
+    "sure": "보통"
+  },
+  "2026-07-21-3": {
+    "type": "기관발표",
+    "en": ["B cell", "brain tumor", "glioma immunotherapy"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["뇌종양", "B세포", "면역치료"],
+    "sure": "보통"
+  },
+  "2026-07-21-5": {
+    "type": "거래",
+    "en": ["LigaChem Biosciences", "cancer vaccine", "HNP", "research collaboration"],
+    "drugs": [],
+    "orgs": ["LigaChem Biosciences"],
+    "ko": ["브리즈바이오", "리가켐", "공동연구 계약"],
+    "sure": "낮음"
+  },
+  "2026-07-22-1": {
+    "type": "동향",
+    "en": ["Alzheimer's disease", "drug pipeline", "clinical trials", "next-generation therapy"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["알츠하이머", "신약 개발", "치료제 경쟁"],
+    "sure": "높음"
+  },
+  "2026-07-22-3": {
+    "type": "동향",
+    "en": ["International Biology Olympiad", "gold medal", "Korea"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["국제생물올림피아드", "금메달", "생명과학"],
+    "sure": "높음"
+  },
+  "2026-07-22-4": {
+    "type": "동향",
+    "en": ["digital therapeutics", "prescription digital therapeutic", "combination product", "mobile app"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["디지털융합의약품", "앱 병용", "약효"],
+    "sure": "보통"
+  },
+  "2026-07-22-5": {
+    "type": "동향",
+    "en": ["influenza virus", "host cell", "infection", "virus-host interaction"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["독감 바이러스", "숙주세포", "감염"],
+    "sure": "높음"
+  },
+  "2026-07-23-1": {
+    "type": "동향",
+    "en": ["cell and gene therapy", "manufacturing", "CDMO", "industry trend"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["세포치료제", "유전자치료제", "산업화"],
+    "sure": "높음"
+  },
+  "2026-07-23-2": {
+    "type": "정책",
+    "en": ["regenerative medicine", "stem cell therapy", "Korea", "five-year plan"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["재생의료", "줄기세포치료", "5개년 계획"],
+    "sure": "높음"
+  },
+  "2026-07-23-3": {
+    "type": "정책",
+    "en": ["Samsung Bioepis", "Seoul", "startup", "drug development"],
+    "drugs": [],
+    "orgs": ["Samsung Bioepis", "Seoul Metropolitan Government"],
+    "ko": ["서울시", "삼성바이오에피스", "스타트업 육성"],
+    "sure": "높음"
+  },
+  "2026-07-23-4": {
+    "type": "기관발표",
+    "en": ["KAIST", "colorectal cancer", "blood test", "recurrence", "metastasis"],
+    "drugs": [],
+    "orgs": ["KAIST"],
+    "ko": ["대장암", "혈액검사", "재발 예측"],
+    "sure": "높음"
+  },
+  "2026-07-23-5": {
+    "type": "기관발표",
+    "en": ["extracellular vesicles", "cancer immunotherapy", "tumor cell"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["세포외소포체", "항암 면역", "암세포"],
+    "sure": "보통"
+  },
+  "2026-07-24-1": {
+    "type": "동향",
+    "en": ["Korea biotech", "phase 3", "commercialization", "new drug"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["K-바이오", "임상 3상", "상업화"],
+    "sure": "높음"
+  },
+  "2026-07-24-2": {
+    "type": "기관발표",
+    "en": ["rituximab", "Samsung Medical Center", "lymphoma", "drug resistance"],
+    "drugs": ["rituximab"],
+    "orgs": ["Samsung Medical Center"],
+    "ko": ["리툭시맙", "림프종", "내성 기전"],
+    "sure": "높음"
+  },
+  "2026-07-24-3": {
+    "type": "동향",
+    "en": ["brain-computer interface", "intracortical electrode", "tactile feedback", "tetraplegia"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["뇌 전극 이식", "사지마비", "촉감"],
+    "sure": "높음"
+  },
+  "2026-07-24-4": {
+    "type": "정책",
+    "en": ["Korea Pharmaceutical and Bio-Pharma Manufacturers Association", "AI drug discovery", "workforce training"],
+    "drugs": [],
+    "orgs": ["Korea Pharmaceutical and Bio-Pharma Manufacturers Association"],
+    "ko": ["제약바이오협회", "AI 신약개발", "인재 양성"],
+    "sure": "보통"
+  },
+  "2026-07-24-5": {
+    "type": "기관발표",
+    "en": ["plant cell wall", "damage sensor", "plant immunity", "Arabidopsis"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["식물", "세포벽 손상", "감지체"],
+    "sure": "보통"
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "2026-09-11-3": {
+    "type": "동향",
+    "en": ["artificial intelligence", "drug discovery", "candidate compounds"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["인공지능", "신약개발", "후보물질"],
+    "sure": "보통"
+  },
+  "2026-09-11-5": {
+    "type": "기관발표",
+    "en": ["CRISPR", "gene editing", "pig kidney cells"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["유전자 가위", "돼지 신장세포"],
+    "sure": "보통"
+  },
+  "2026-09-12-1": {
+    "type": "기관발표",
+    "en": ["Korea University", "fatty liver disease", "hepatocellular carcinoma"],
+    "drugs": [],
+    "orgs": ["Korea University"],
+    "ko": ["고려대", "지방간", "간암"],
+    "sure": "높음"
+  },
+  "2026-09-12-2": {
+    "type": "기관발표",
+    "en": ["DNA folding", "chromatin", "cell nucleus"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["DNA 접힘", "세포핵", "염색질"],
+    "sure": "보통"
+  },
+  "2026-09-12-3": {
+    "type": "임상",
+    "en": ["SK Biopharmaceuticals", "epilepsy", "clinical hold"],
+    "drugs": [],
+    "orgs": ["SK Biopharmaceuticals"],
+    "ko": ["SK바이오팜", "뇌전증", "임상 보류"],
+    "sure": "보통"
+  },
+  "2026-09-12-5": {
+    "type": "동향",
+    "en": ["Streptococcus pneumoniae", "pneumococcal vaccine", "adults"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["폐렴균", "성인 백신", "예방접종"],
+    "sure": "보통"
+  },
+  "2026-09-13-1": {
+    "type": "거래",
+    "en": ["Samsung Biologics", "contract manufacturing", "biologics"],
+    "drugs": [],
+    "orgs": ["Samsung Biologics"],
+    "ko": ["삼성바이오로직스", "위탁생산", "계약"],
+    "sure": "높음"
+  },
+  "2026-09-13-4": {
+    "type": "동향",
+    "en": ["UCLA", "cord blood", "T cells", "cancer immunotherapy"],
+    "drugs": [],
+    "orgs": ["UCLA"],
+    "ko": ["제대혈", "T세포", "항암"],
+    "sure": "높음"
+  },
+  "2026-09-13-5": {
+    "type": "동향",
+    "en": ["fossil feather", "coprolite", "Cretaceous", "bird evolution"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["깃털 화석", "공룡 배설물", "조류 진화"],
+    "sure": "보통"
+  },
+  "2026-09-14-3": {
+    "type": "임상",
+    "en": ["tarlatamab", "Imdelltra", "Amgen", "small cell lung cancer", "subcutaneous"],
+    "drugs": ["tarlatamab", "Imdelltra"],
+    "orgs": ["Amgen"],
+    "ko": ["임델트라", "피하주사", "소세포폐암"],
+    "sure": "높음"
+  },
+  "2026-09-14-4": {
+    "type": "임상",
+    "en": ["tambotatug pelitecan", "Roche", "MediLink Therapeutics", "B7-H3", "antibody-drug conjugate"],
+    "drugs": ["tambotatug pelitecan"],
+    "orgs": ["Roche", "MediLink Therapeutics"],
+    "ko": ["로슈", "메디링크", "항체-약물접합체"],
+    "sure": "보통"
+  },
+  "2026-09-14-5": {
+    "type": "동향",
+    "en": ["NASA", "plastic waste", "edible protein", "biomanufacturing"],
+    "drugs": [],
+    "orgs": ["NASA"],
+    "ko": ["플라스틱 폐기물", "식용", "미생물"],
+    "sure": "보통"
+  },
+  "2026-09-15-1": {
+    "type": "기관발표",
+    "en": ["KAIST", "microneedle", "electroceutical", "pain management"],
+    "drugs": [],
+    "orgs": ["KAIST"],
+    "ko": ["KAIST", "마이크로니들", "전자약"],
+    "sure": "높음"
+  },
+  "2026-09-15-2": {
+    "type": "기관발표",
+    "en": ["RNA transport", "neuron growth", "axon"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["RNA 운반", "신경세포 성장"],
+    "sure": "보통"
+  },
+  "2026-09-15-3": {
+    "type": "동향",
+    "en": ["microRNA", "liquid biopsy", "molecular diagnostics", "Roche"],
+    "drugs": [],
+    "orgs": ["Roche"],
+    "ko": ["miRNA", "분자진단", "데모데이"],
+    "sure": "보통"
+  },
+  "2026-09-15-4": {
+    "type": "임상",
+    "en": ["YH42946", "Yuhan Corporation", "targeted cancer therapy", "phase 2"],
+    "drugs": ["YH42946"],
+    "orgs": ["Yuhan Corporation"],
+    "ko": ["유한양행", "표적항암제", "임상 2상"],
+    "sure": "높음"
+  },
+  "2026-09-15-5": {
+    "type": "정책",
+    "en": ["Huons", "national R&D project", "drug development"],
+    "drugs": [],
+    "orgs": ["Huons"],
+    "ko": ["휴온스", "국책과제", "신약"],
+    "sure": "높음"
+  },
+  "2026-09-16-3": {
+    "type": "기관발표",
+    "en": ["hemostatic biomaterial", "antifogging coating", "wound healing"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["지혈", "바이오소재", "다기능"],
+    "sure": "보통"
+  },
+  "2026-09-16-4": {
+    "type": "기관발표",
+    "en": ["KIST", "microglia", "Alzheimer's disease", "amyloid clearance"],
+    "drugs": [],
+    "orgs": ["KIST"],
+    "ko": ["KIST", "치매", "미세아교세포"],
+    "sure": "높음"
+  },
+  "2026-09-16-5": {
+    "type": "임상",
+    "en": ["Yuhan Corporation", "HER2", "brain metastases", "oral inhibitor"],
+    "drugs": [],
+    "orgs": ["Yuhan Corporation"],
+    "ko": ["유한양행", "HER2", "뇌전이"],
+    "sure": "보통"
+  },
+  "2026-09-18-1": {
+    "type": "기관발표",
+    "en": ["autism spectrum disorder", "molecular map", "subtypes", "precision medicine"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["자폐", "분자 지도", "정밀치료"],
+    "sure": "보통"
+  },
+  "2026-09-18-2": {
+    "type": "동향",
+    "en": ["next-generation sequencing", "rare disease", "genomic diagnosis"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["NGS", "희귀질환", "유전체 분석"],
+    "sure": "보통"
+  },
+  "2026-09-18-3": {
+    "type": "동향",
+    "en": ["AstraZeneca", "cancer elimination", "oncology strategy"],
+    "drugs": [],
+    "orgs": ["AstraZeneca"],
+    "ko": ["아스트라제네카", "암 정복", "해외동향"],
+    "sure": "높음"
+  },
+  "2026-09-18-4": {
+    "type": "정책",
+    "en": ["Korea Drug Development Fund", "national drug development program", "global new drug"],
+    "drugs": [],
+    "orgs": ["Korea Drug Development Fund"],
+    "ko": ["국가신약개발사업", "과제", "글로벌 신약"],
+    "sure": "보통"
+  },
+  "2026-09-18-5": {
+    "type": "동향",
+    "en": ["stem cell industry", "regenerative medicine", "regulation"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["줄기세포", "산업", "안전"],
+    "sure": "보통"
+  },
+  "2026-09-19-1": {
+    "type": "동향",
+    "en": ["advanced regenerative medicine", "clinical trials", "Korea"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["첨단재생의료", "임상 동향"],
+    "sure": "보통"
+  },
+  "2026-09-19-2": {
+    "type": "거래",
+    "en": ["Celltrion", "investment agreement", "bio industry"],
+    "drugs": [],
+    "orgs": ["Celltrion"],
+    "ko": ["충북도", "셀트리온", "투자 협력"],
+    "sure": "높음"
+  },
+  "2026-09-19-3": {
+    "type": "동향",
+    "en": ["autism spectrum disorder", "molecular subtypes", "treatment strategy"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["자폐", "분자 지도", "치료 전략"],
+    "sure": "보통"
+  },
+  "2026-09-19-4": {
+    "type": "기관발표",
+    "en": ["Catholic University of Korea", "polymeric ATP", "cardiomyocyte", "cryopreservation"],
+    "drugs": [],
+    "orgs": ["The Catholic University of Korea"],
+    "ko": ["가톨릭대", "심근세포", "동결"],
+    "sure": "높음"
+  },
+  "2026-09-19-5": {
+    "type": "거래",
+    "en": ["Cosmax", "stem cell conditioned media", "cosmetics ODM"],
+    "drugs": [],
+    "orgs": ["Cosmax"],
+    "ko": ["제네셀", "코스맥스", "줄기세포 배양액"],
+    "sure": "보통"
+  },
+  "2026-09-20-2": {
+    "type": "동향",
+    "en": ["semaglutide", "Ozempic", "obesity", "GLP-1"],
+    "drugs": ["semaglutide", "Ozempic"],
+    "orgs": [],
+    "ko": ["오젬픽", "체중 감량", "당뇨"],
+    "sure": "높음"
+  },
+  "2026-09-20-4": {
+    "type": "동향",
+    "en": ["heat wave", "drought", "heavy rainfall", "compound disaster", "Korea"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["폭염", "가뭄", "복합재해"],
+    "sure": "보통"
+  },
+  "2026-09-22-2": {
+    "type": "동향",
+    "en": ["brain development", "neural tube", "embryo", "neuroscience"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["뇌 발생", "실험", "신경과학"],
+    "sure": "보통"
+  },
+  "2026-09-22-3": {
+    "type": "정책",
+    "en": ["MT-501", "Curacle", "MabTics", "Tie2", "vasculitis"],
+    "drugs": ["MT-501"],
+    "orgs": ["Curacle", "MabTics", "Ministry of SMEs and Startups"],
+    "ko": ["큐라클", "맵틱스", "국가연구개발"],
+    "sure": "높음"
+  },
+  "2026-09-22-4": {
+    "type": "동향",
+    "en": ["ImmuneOncia", "CD47", "PD-L1", "bispecific antibody"],
+    "drugs": [],
+    "orgs": ["ImmuneOncia Therapeutics"],
+    "ko": ["이뮨온시아", "특허", "면역항암제"],
+    "sure": "보통"
+  },
+  "2026-09-23-1": {
+    "type": "동향",
+    "en": ["artificial intelligence", "biomarker discovery", "drug response prediction"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["AI", "바이오마커", "정밀의료"],
+    "sure": "보통"
+  },
+  "2026-09-23-2": {
+    "type": "동향",
+    "en": ["artificial intelligence", "drug discovery", "clinical development"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["AI", "신약개발", "후보물질"],
+    "sure": "보통"
+  },
+  "2026-09-23-4": {
+    "type": "동향",
+    "en": ["organoid", "drug development", "disease model"],
+    "drugs": [],
+    "orgs": [],
+    "ko": ["오가노이드", "신약", "치료제"],
+    "sure": "보통"
+  },
+  "2026-09-23-5": {
+    "type": "동향",
+    "en": ["SCL", "T cell response prediction", "artificial intelligence", "US patent"],
+    "drugs": [],
+    "orgs": ["SCL"],
+    "ko": ["네오젠로직", "T세포 반응", "특허"],
+    "sure": "낮음"
+  }
+}

@@ -1,0 +1,314 @@
+{
+ "2026-08-06-1": {
+   "type": "동향",
+   "en": ["hypoimmunogenic", "stem cell", "universal cell therapy", "immune evasion"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["저면역원성", "줄기세포", "세포치료"],
+   "sure": "높음"
+ },
+ "2026-08-06-2": {
+   "type": "동향",
+   "en": ["All of Us", "NIH", "multiomics", "precision medicine"],
+   "drugs": [],
+   "orgs": ["National Institutes of Health"],
+   "ko": ["정밀의료", "멀티오믹스", "연구 인프라"],
+   "sure": "높음"
+ },
+ "2026-08-06-4": {
+   "type": "기관발표",
+   "en": ["SFTS virus", "severe fever with thrombocytopenia syndrome", "companion animal", "whole genome sequencing"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["SFTS", "반려동물", "유전체 분석"],
+   "sure": "높음"
+ },
+ "2026-08-06-5": {
+   "type": "기관발표",
+   "en": ["KIST", "brain-computer interface", "Parkinson disease", "dementia"],
+   "drugs": [],
+   "orgs": ["Korea Institute of Science and Technology"],
+   "ko": ["파킨슨", "치매", "뇌세포"],
+   "sure": "높음"
+ },
+ "2026-08-07-1": {
+   "type": "동향",
+   "en": ["immune checkpoint inhibitor", "tumor microenvironment", "combination therapy"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["종양미세환경", "면역관문억제제", "병용요법"],
+   "sure": "높음"
+ },
+ "2026-08-07-2": {
+   "type": "동향",
+   "en": ["biopharmaceutical", "clinical trial approval", "Korea", "MFDS"],
+   "drugs": [],
+   "orgs": ["Ministry of Food and Drug Safety"],
+   "ko": ["바이오의약품", "임상 현황", "국내"],
+   "sure": "높음"
+ },
+ "2026-08-07-3": {
+   "type": "허가",
+   "en": ["mRNA-1010", "Moderna", "influenza vaccine", "seasonal flu"],
+   "drugs": ["mRNA-1010"],
+   "orgs": ["Moderna"],
+   "ko": ["독감백신", "모더나", "FDA 승인"],
+   "sure": "높음"
+ },
+ "2026-08-08-1": {
+   "type": "동향",
+   "en": ["AI-generated virus", "bacteriophage", "synthetic biology", "biosecurity"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["인공지능", "바이러스", "생명공학 위협"],
+   "sure": "보통"
+ },
+ "2026-08-08-4": {
+   "type": "허가",
+   "en": ["vusolimogene oderparepvec", "RP1", "Replimune", "oncolytic virus"],
+   "drugs": ["vusolimogene oderparepvec", "RP1"],
+   "orgs": ["Replimune"],
+   "ko": ["항암바이러스", "레플리뮨", "FDA 허가"],
+   "sure": "높음"
+ },
+ "2026-08-08-5": {
+   "type": "허가",
+   "en": ["mRNA-1010", "Moderna", "influenza vaccine", "marketing approval"],
+   "drugs": ["mRNA-1010"],
+   "orgs": ["Moderna"],
+   "ko": ["모더나", "독감백신", "시판허가"],
+   "sure": "높음"
+ },
+ "2026-08-09-1": {
+   "type": "동향",
+   "en": ["biopharmaceutical", "clinical trial approval", "Korea", "MFDS"],
+   "drugs": [],
+   "orgs": ["Ministry of Food and Drug Safety"],
+   "ko": ["바이오의약품", "임상 현황", "국내"],
+   "sure": "높음"
+ },
+ "2026-08-09-3": {
+   "type": "허가",
+   "en": ["nanozyme", "subarachnoid hemorrhage", "fast track designation"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["세닉스", "나노자임", "지주막하출혈"],
+   "sure": "낮음"
+ },
+ "2026-08-10-1": {
+   "type": "허가",
+   "en": ["oveporexton", "TAK-861", "Takeda", "narcolepsy"],
+   "drugs": ["oveporexton", "TAK-861"],
+   "orgs": ["Takeda"],
+   "ko": ["기면증", "다케다", "오렉신"],
+   "sure": "높음"
+ },
+ "2026-08-10-5": {
+   "type": "동향",
+   "en": ["alcohol consumption", "wine", "beer", "spirits", "cohort study"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["음주", "와인", "건강 영향"],
+   "sure": "높음"
+ },
+ "2026-08-11-1": {
+   "type": "동향",
+   "en": ["diploid genome", "haplotype phasing", "parental inheritance", "whole genome sequencing"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["유전체 지도", "부모 유전자", "해독"],
+   "sure": "보통"
+ },
+ "2026-08-11-2": {
+   "type": "동향",
+   "en": ["gene editing", "cancer mutation", "base editing", "targeted cancer therapy"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["돌연변이", "4세대 항암", "부작용"],
+   "sure": "보통"
+ },
+ "2026-08-11-3": {
+   "type": "기관발표",
+   "en": ["POSTECH", "Konkuk University", "photobiomodulation", "wound healing patch", "tissue regeneration"],
+   "drugs": [],
+   "orgs": ["POSTECH", "Konkuk University"],
+   "ko": ["상처 치료", "조직 재생", "패치"],
+   "sure": "높음"
+ },
+ "2026-08-11-4": {
+   "type": "동향",
+   "en": ["genomic data", "China", "genetic testing", "low-cost sequencing"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["유전정보", "중국 기업", "유전체 분석"],
+   "sure": "보통"
+ },
+ "2026-08-12-1": {
+   "type": "동향",
+   "en": ["RNA therapeutics", "siRNA", "antisense oligonucleotide", "mRNA"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["RNA 치료제", "차세대", "기술 동향"],
+   "sure": "높음"
+ },
+ "2026-08-12-2": {
+   "type": "기관발표",
+   "en": ["gut microbiome", "oral nanomedicine", "anticancer nanoparticle"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["장내 미생물", "나노약물", "먹는 항암제"],
+   "sure": "보통"
+ },
+ "2026-08-12-3": {
+   "type": "동향",
+   "en": ["AI drug discovery", "China", "United States", "pharmaceutical competition"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["AI 신약개발", "중국", "생존 전략"],
+   "sure": "높음"
+ },
+ "2026-08-12-4": {
+   "type": "기관발표",
+   "en": ["Parkinson disease", "drug repurposing", "cardiovascular drug"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["파킨슨병", "약물 재창출", "심혈관 치료 물질"],
+   "sure": "낮음"
+ },
+ "2026-08-12-5": {
+   "type": "동향",
+   "en": ["maternal immunization", "pregnancy vaccination", "maternal antibody", "infant immunity"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["임신부 예방접종", "모체 항체", "면역 공백"],
+   "sure": "보통"
+ },
+ "2026-08-13-2": {
+   "type": "동향",
+   "en": ["cell-free protein synthesis", "biomanufacturing", "AI", "therapeutic protein"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["무세포 바이오제조", "치료용 단백질", "자율 실험"],
+   "sure": "높음"
+ },
+ "2026-08-13-3": {
+   "type": "동향",
+   "en": ["genetically modified organism", "GM crop", "global cultivation area", "biotech crops"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["유전자변형생물체", "재배동향", "세계"],
+   "sure": "높음"
+ },
+ "2026-08-13-5": {
+   "type": "정책",
+   "en": ["AI drug discovery center", "Daegu", "Korea", "government project"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["AI 신약개발", "대구", "거점"],
+   "sure": "보통"
+ },
+ "2026-08-14-2": {
+   "type": "동향",
+   "en": ["CRISPR", "gene editing", "cancer cell targeting", "next-generation cancer therapy"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["유전자 가위", "암세포", "차세대 항암"],
+   "sure": "보통"
+ },
+ "2026-08-14-3": {
+   "type": "동향",
+   "en": ["CAR-T", "gout", "Korea", "new drug export"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["CAR-T", "통풍약", "K신약"],
+   "sure": "낮음"
+ },
+ "2026-08-14-4": {
+   "type": "동향",
+   "en": ["Alzheimer disease", "blood biomarker", "p-tau217", "early diagnosis"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["치매", "혈액검사", "알츠하이머 신약"],
+   "sure": "보통"
+ },
+ "2026-08-14-5": {
+   "type": "정책",
+   "en": ["mRNA vaccine", "pandemic preparedness", "Korea", "government funding"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["mRNA 백신", "팬데믹 대응", "정부"],
+   "sure": "높음"
+ },
+ "2026-08-15-1": {
+   "type": "동향",
+   "en": ["CAR-T cell therapy", "market insight", "cell therapy market"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["CAR-T", "세포 치료제", "시장 분석"],
+   "sure": "높음"
+ },
+ "2026-08-15-2": {
+   "type": "동향",
+   "en": ["FDA approval", "Korean pharmaceutical", "new drug development"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["K제약바이오", "FDA 허가", "신약 개발"],
+   "sure": "높음"
+ },
+ "2026-08-15-3": {
+   "type": "허가",
+   "en": ["myelofibrosis", "orphan drug designation", "MFDS", "Korea approval"],
+   "drugs": [],
+   "orgs": ["Ministry of Food and Drug Safety"],
+   "ko": ["식약처", "골수섬유증", "희귀의약품"],
+   "sure": "낮음"
+ },
+ "2026-08-15-4": {
+   "type": "기관발표",
+   "en": ["Seoul National University", "obesity drug candidate", "anti-obesity", "drug discovery"],
+   "drugs": [],
+   "orgs": ["Seoul National University"],
+   "ko": ["경과원", "비만치료제", "후보물질"],
+   "sure": "보통"
+ },
+ "2026-08-15-5": {
+   "type": "기관발표",
+   "en": ["mRNA stability", "RNA protection", "viral RNA element", "mRNA half-life"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["mRNA 수명", "RNA 보호", "바이러스"],
+   "sure": "보통"
+ },
+ "2026-08-16-1": {
+   "type": "임상",
+   "en": ["autologous immune cell therapy", "solid tumor", "first-in-human", "tumor infiltrating lymphocyte"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["면역세포", "고형암", "첫 투여"],
+   "sure": "보통"
+ },
+ "2026-08-16-3": {
+   "type": "허가",
+   "en": ["zipalertinib", "Taiho Pharmaceutical", "EGFR exon 20 insertion", "non-small cell lung cancer"],
+   "drugs": ["zipalertinib"],
+   "orgs": ["Taiho Pharmaceutical", "Otsuka"],
+   "ko": ["지파레티닙", "EGFR 엑손20", "오츠카"],
+   "sure": "높음"
+ },
+ "2026-08-17-5": {
+   "type": "동향",
+   "en": ["El Nino", "ENSO forecast", "global temperature record"],
+   "drugs": [],
+   "orgs": [],
+   "ko": ["엘니뇨", "기온", "전망"],
+   "sure": "높음"
+ },
+ "2026-08-18-2": {
+   "type": "임상",
+   "en": ["volrustomig", "AstraZeneca", "PD-1 CTLA-4 bispecific", "non-small cell lung cancer", "phase 3"],
+   "drugs": ["volrustomig"],
+   "orgs": ["AstraZeneca"],
+   "ko": ["볼루스토미그", "폐암", "임상3상 실패"],
+   "sure": "높음"
+ }
+}

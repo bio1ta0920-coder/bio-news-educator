@@ -29,6 +29,9 @@ GRADE_A, GRADE_B, GRADE_C = "가", "나", "다"
 KIND_EXPLAINED = "풀이 글"
 KIND_TOPIC = "소재 글"
 KIND_CARD = "소식 카드"
+# 2026-12-11 Founder 지시로 늘린 종류. 뿌리 논문이 없는 기업·산업 소식을,
+# 당사자·규제기관이 스스로 낸 공식 기록(임상시험 등록·허가 기록·공공 보도자료)을 원자료로 삼아 쓴다.
+KIND_INDUSTRY = "산업 소식"
 
 # 뿌리를 못 찾은 소식은 글로 내보내지 않는다 (Founder 결정 2026-12-11).
 # 제목과 링크만 남은 글은 읽을 것이 없어 아카이브를 묽게 만든다.
@@ -616,7 +619,8 @@ def attribution(root: dict, kind: str) -> dict:
         "published": root.get("published", ""),
         "url": root.get("landing_url") or root.get("url", ""),
         "doi": root.get("doi", ""),
-        "license": root.get("license", "") if kind == KIND_EXPLAINED else "이용 조건 미확인 — 서지 정보와 초록의 사실만 사용",
+        "license": root.get("license", "") if kind in (KIND_EXPLAINED, KIND_INDUSTRY)
+        else "이용 조건 미확인 — 서지 정보와 초록의 사실만 사용",
         "rights_evidence": root.get("evidence", []),
         "checked_on": root.get("checked_on", ""),
         "notice": REWRITE_NOTICE,
