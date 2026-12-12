@@ -291,3 +291,44 @@ AI 에이전트가 "이 회사는 뭐야?"에 답할 근거도 이 칸이다 —
 4. 분야 **이름을 바꿀 때만** 글 파일의 `bio_field` 를 함께 고쳐야 한다. 안 고치면 그 글이 `아직 갈래 없음` 으로 떨어지고, `tools/field_report.py` 맨 아래 줄에 드러난다.
 
 **레포트를 뽑을 때.** 분야만 쪼개는 것보다 **큰 갈래 × 글 종류**가 쓸모 있다. 소재 글은 탐구 거리, 풀이 글은 개념, 산업 소식은 진로·산업 쪽이다. 위 표의 세 숫자가 그 칸이다.
+
+## 아카이브 — 448편을 사이트가 읽는 꼴로 (2026-12-12)
+
+새 글의 칸 이름은 원자료 중심으로 새로 지었지만, 사이트(ribosome-paper)는 아직 옛 이름으로
+화면을 그린다. 그래서 **새 이름은 그대로 두고, 지금 화면이 찾는 옛 이름을 같은 내용으로 하나 더
+넣는다.** 글자는 바꾸지 않고, 없던 것은 만들지 않는다.
+
+```
+PYTHONPATH=. python tools/build_archive.py
+```
+
+| 만드는 것 | 무엇 |
+|---|---|
+| `source_first_out/archive/data/<날짜>.json` | 사이트가 날마다 받아 읽는 글 목록 (192개 — 글 없는 날은 빈 목록) |
+| `source_first_out/archive/index.json` | 448편 한 줄 목록 (갈래·분야·종류·미리보기) |
+| `source_first_out/archive/index.html` | 살구쌤이 훑어볼 한 쪽 (큰 갈래 → 세부 분야 → 날짜) |
+
+날짜별 파일은 19MB라 git에 넣지 않는다(`.gitignore`). 위 한 줄로 언제든 다시 만든다.
+
+### 옮긴 칸
+
+| 새 이름 | 옛 이름 (화면이 찾는 것) |
+|---|---|
+| `what_happened` | `summary` — 목록 카드 미리보기. 언론 기사 요약이 아니라 원자료에서 쓴 글이다 |
+| `science_story` | `historical_story` |
+| `fact_check.verified_claims / uncertain_claims` | `fact_check.verified / uncertain` |
+| `ethical_issues` | `ethics` |
+| `career_exploration.related_jobs / university_departments / teamwork` | `career.jobs / departments / researcher_story` |
+| `student_checklist.common_misconceptions` | `checklist.misconceptions` |
+| `industry_map.ecosystem / organizations / money_and_scale` | `industry.overview / companies / market_insight` |
+| `achievement_standards.primary_subject` | `curriculum_2022[]` (과목·영역. 내용요소는 끼워 맞추지 않고 비워 둠) |
+| `achievement_standards.cross_subject` | `cross_courses[]`, `cross_subject[]` |
+| `attribution.journal_or_publisher / url` | 맨 위 칸 `source` / `url` |
+
+`tests/test_archive.py` 가 이 표를 지킨다. 한 칸이라도 빠지면 그 꼭지가 화면에서
+"자료를 준비 중입니다"로 비어 보이므로, 칸 이름을 바꿀 때는 이 검사를 먼저 고친다.
+
+### 아직 사이트 쪽 일 (여기서 고치지 않음)
+
+`src/lib/source-first.mjs` 의 종류 목록에 **`산업 소식`이 없다.** 63편이 종류 표가 없는
+채로 나온다. 내용·링크·교과 연결은 모두 정상이다.

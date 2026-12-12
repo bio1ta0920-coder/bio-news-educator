@@ -14,3 +14,7 @@ venv/
 
 # 관리자 전용 분석·카카오 인증·발송 이력 (공개 저장소/Pages 제외)
 private_reports/
+
+# 아카이브의 날짜별 글 파일(19MB). regenerated/ 에서 한 번에 다시 만든다:
+#   PYTHONPATH=. python tools/build_archive.py
+source_first_out/archive/data/
