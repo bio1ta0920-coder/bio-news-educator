@@ -4936,5 +4936,32 @@
       "page_file": "2026-12-11-5.html",
       "subject": "면역학·면역치료"
     }
+  ],
+  "2026-12-12": [
+    {
+      "title": "Diabetes study reveals the hidden cost of keeping blood sugar too steady",
+      "page_file": "2026-12-12-1.html",
+      "subject": "내분비·대사질환"
+    },
+    {
+      "title": "Tracking microplastics in wild ecosystems",
+      "page_file": "2026-12-12-2.html",
+      "subject": "생태학·환경과학"
+    },
+    {
+      "title": "This 345-million-year-old fossil had scientists fooled for decades",
+      "page_file": "2026-12-12-3.html",
+      "subject": "진화·고생물학"
+    },
+    {
+      "title": "New AlphaFold model maps hidden chemical signals in cells",
+      "page_file": "2026-12-12-4.html",
+      "subject": "합성생물학·AI생물정보학"
+    },
+    {
+      "title": "AI reveals a hidden weakness in the deadliest form of brain cancer",
+      "page_file": "2026-12-12-5.html",
+      "subject": "암·종양학"
+    }
   ]
 }
