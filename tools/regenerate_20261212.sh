@@ -11,8 +11,9 @@ cd "$(dirname "$0")/.."
 PY="${PY:-/private/tmp/claude-501/s/444764067196/scratchpad/v312/bin/python}"
 IDS="2026-08-07-4,2026-11-17-3,2026-11-02-3,2026-10-10-3,2026-10-29-5,2026-11-27-5,2026-12-07-5"
 
-if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
-  echo "이 창에 인공지능 키가 없습니다. 키를 넣은 창에서 다시 실행해 주세요."
+# 키는 창에 들어 있거나 이 폴더 .env 에 있으면 된다. 값은 아무 데도 적지 않는다.
+if [ -z "${ANTHROPIC_API_KEY:-}" ] && [ ! -f .env ]; then
+  echo "인공지능 키를 찾지 못했습니다 (창에도, .env 에도 없습니다)."
   exit 2
 fi
 if [ ! -x "$PY" ]; then
@@ -28,7 +29,7 @@ for id in ${IDS//,/ }; do
 done
 echo "옛 글 $(ls "$KEEP" | wc -l | tr -d ' ')편을 $KEEP 로 옮겼습니다 (지우지 않았습니다)."
 
-PYTHONPATH=. "$PY" rebuild_archive.py generate --ids "$IDS"
+PYTHONPATH=. "$PY" tools/_run_generate.py "$IDS" 4
 # '언제 기준의 글인가'를 다시 박는다 (모든 글을 훑지만 바뀐 글만 달라진다)
 PYTHONPATH=. "$PY" tools/add_as_of.py
 PYTHONPATH=. "$PY" tools/build_archive.py

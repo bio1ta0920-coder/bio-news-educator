@@ -364,3 +364,17 @@ PYTHONPATH=. python tools/build_archive.py
 없는 논문이다. (학술지 호 날짜가 온라인 공개보다 늦게 찍히는 가짜 경보와는 날짜로 갈린다.)
 
 앞으로 자료를 모을 때 이 선을 넣으면 두 부리 모두 다시 생기지 않는다.
+
+### 글은 세션이 쓴다 — API 생성은 거절된다 (2026-12-12 확인)
+
+`rebuild_archive.py generate` (인공지능 API)로 세 편을 돌려 보았더니 **세 편 모두 refusal**로
+떨어져 소식 카드가 되었다. 원자료를 길게 읽고 풀어 쓰는 일이라 그런 것으로 보인다.
+그래서 글 458편이 모두 `written_by: session (API 없이, 자동 생성과 같은 지침)` 이다.
+
+**글을 쓰거나 다시 쓸 때는 세션이 직접 쓴다.** 길은 이렇다.
+1. `source_first_out/cache/roots/<번호>.json` 의 본문·초록을 읽는다
+2. `processor.py` 의 `JSON_SCHEMA_BLOCK` 과 지침들을 그대로 따라 글을 쓴다
+3. `source_first_out/regenerated/<번호>.draft.json` 에 넣는다
+4. `python rebuild_archive.py finalize --ids <번호>` 로 검사한다 — 양식·새 제목·겹침을
+   자동 생성과 똑같은 규칙으로 보고, 통과하면 `attribution`·`kind`·`press`·태그를 붙여 준다
+5. `python tools/add_as_of.py` 로 '언제 기준의 글인가'를 박는다
