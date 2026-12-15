@@ -5017,5 +5017,32 @@
       "page_file": "2026-12-14-5.html",
       "subject": "면역학·면역치료"
     }
+  ],
+  "2026-12-16": [
+    {
+      "title": "5 things Stanford scientists say you’re getting wrong about protein",
+      "page_file": "2026-12-16-1.html",
+      "subject": "영양학·대사"
+    },
+    {
+      "title": "Bizarre “fire amoeba” thrives at temperatures once thought impossible for complex life",
+      "page_file": "2026-12-16-2.html",
+      "subject": "진화·고생물학"
+    },
+    {
+      "title": "CRISPR was meant to transform medicine. What’s holding it back?",
+      "page_file": "2026-12-16-3.html",
+      "subject": "유전자편집·유전자치료"
+    },
+    {
+      "title": "큐로셀, CAR-T '림카토' 3년 OS 장기추적 \"업데이트\"",
+      "page_file": "2026-12-16-4.html",
+      "subject": "면역학·면역치료"
+    },
+    {
+      "title": "암 잡는 T세포 전투력 비밀은 '세포 속 구름다리'",
+      "page_file": "2026-12-16-5.html",
+      "subject": "면역학·면역치료"
+    }
   ]
 }
