@@ -1,0 +1,83 @@
+name: 리보솜 페이퍼 매일 글 만들기
+
+# 원자료에서 새로 쓴 글을 paper_feed/data 에만 만든다. 나침반이 쓰는 docs/ 는 daily_bio_news.yml 이 따로 만든다.
+on:
+  # 시험을 마치고 허락받은 뒤에 켠다
+  # schedule:
+  #   - cron: "30 20 * * *"   # 한국 시간 새벽 5시 30분
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "지난 날짜를 채울 때만 적기 (예: 2026-12-12)"
+        required: false
+      dry_run:
+        description: "시험만 하고 저장하지 않기"
+        type: boolean
+        default: true
+      limit:
+        description: "시험할 때 쓸 편수"
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-daily
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: 본 소식 목록 되살리기
+        uses: actions/cache/restore@v4
+        with:
+          path: paper_seen.json
+          key: paper-seen-${{ github.run_id }}
+          restore-keys: paper-seen-
+      - name: 시험
+        run: python -m unittest discover -s paper_daily/tests
+      - name: 글 만들기
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DAY: ${{ inputs.date }}
+          DRY: ${{ inputs.dry_run }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          args=()
+          if [ -n "$DAY" ]; then args+=(--date "$DAY"); fi
+          if [ "$DRY" = "true" ]; then args+=(--dry-run --limit "${LIMIT:-3}"); fi
+          python paper_daily/daily.py "${args[@]}"
+      - name: 시험 결과 간직하기
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-dry-run
+          path: paper_dry_run.json
+          retention-days: 7
+      - name: 올리기
+        env:
+          DAY: ${{ inputs.date }}
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add paper_feed/data
+          git diff --staged --quiet && exit 0
+          git commit -m "리보솜 페이퍼 글: ${DAY:-$(TZ=Asia/Seoul date +%F)}"
+          git pull --rebase
+          git push
+      - name: 본 소식 목록 간직하기
+        if: ${{ success() && !inputs.dry_run && !inputs.date }}
+        uses: actions/cache/save@v4
+        with:
+          path: paper_seen.json
+          key: paper-seen-${{ github.run_id }}
