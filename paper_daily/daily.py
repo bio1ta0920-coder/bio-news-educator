@@ -17,6 +17,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -39,8 +40,18 @@ class AllFailed(RuntimeError):
     """AI 호출이 모두 실패했다. 빈 날로 적으면 안 된다."""
 
 
+NEWS_ID = re.compile(r"korea\.kr/.*[?&]newsid=(\d+)")
+
+
+def same_root(key):
+    """같은 원자료면 같은 글자가 되게 한다. 정책브리핑 주소는 찾은 날짜가 붙어 날마다 달라지므로 글 번호만 본다."""
+    key = (key or "").lower()
+    hit = NEWS_ID.search(key)
+    return f"korea.kr/newsid={hit.group(1)}" if hit else key
+
+
 def root_key(att):
-    return (att.get("doi") or att.get("landing_url") or att.get("url") or "").lower()
+    return same_root(att.get("doi") or att.get("landing_url") or att.get("url"))
 
 
 def used_roots(feed):
@@ -49,7 +60,7 @@ def used_roots(feed):
     for path in feed.glob("????-??-??.json"):
         for row in json.loads(path.read_text(encoding="utf-8")):
             att = row.get("attribution") or {}
-            keys |= {k.lower() for k in (att.get("doi"), att.get("url")) if k}
+            keys |= {same_root(k) for k in (att.get("doi"), att.get("url")) if k}
     return keys
 
 

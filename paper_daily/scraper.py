@@ -187,6 +187,12 @@ def fetch_url_scraper_entries(scraper_config: dict) -> list[dict]:
             else:
                 url = base_url + href if href.startswith("/") else base_url + "/" + href
 
+            if scraper_config.get("type") == "korea_press":
+                # 목록 주소에는 찾은 날짜와 낱말이 붙는다. 같은 글이 날마다 새 글로 보이지 않게 글 번호만 남긴다.
+                news_id = re.search(r"[?&]newsId=(\d+)", url)
+                if news_id:
+                    url = f"{base_url}/briefing/pressReleaseView.do?newsId={news_id.group(1)}"
+
             title = _clean_scraped_title(a_tag.get_text(strip=True))
 
             # 유료 기사 건너뜀 (바이오스펙테이터)

@@ -98,6 +98,15 @@ class Daily(unittest.TestCase):
         rows, _ = self.go([news(n) for n in range(9)], limit=2, assess=lambda a: asked.append(1) or assess(a))
         self.assertEqual((len(asked), len(rows)), (8, 2))
 
+    def test_same_press_release_found_on_another_day_is_not_written_twice(self):
+        old = "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794157&startDate=2025-12-18&endDate=2026-12-18&srchWord=a"
+        new = "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156794157&startDate=2025-12-19&endDate=2026-12-19&srchWord=b"
+        (self.feed / "2026-12-01.json").write_text(json.dumps([{"attribution": {"doi": "", "url": old}}]))
+
+        def gov(item):
+            return {"kind": sf.KIND_TOPIC, "kind_reason": "", "root": {"doi": "", "url": new, "title": "보도자료"}}
+        self.assertEqual(self.go([news(1)], find=gov)[0], [])
+
     def test_same_paper_is_not_written_twice(self):
         (self.feed / "2026-12-01.json").write_text(json.dumps([{"attribution": {"doi": "10.1234/1", "url": "x"}}]))
         rows, _ = self.go([news(1), news(2), news(3, doi_no=2)])
